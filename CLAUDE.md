@@ -34,7 +34,7 @@ Push to `main` → `.github/workflows/deploy.yml` builds and deploys. The workfl
 |---|---|---|
 | News | `src/content/news/*.md` | `title`, `date`, `description`, `image`, `image_alt`, `author` — see `_template.md` |
 | Events | `src/content/events/*.md` | `date`, `end_date`, `time`, `location`, `organiser` (`clariah`/`partner`), `registration_url`, `image` — see `_template.md` |
-| People (Organisation page) | `src/content/people/*.md` | `group`: `supervisory-board`, `management-board`, `coordination-team`, `former`; body = 1–3 plain-language sentences, no acronyms |
+| People (Organisation page) | `src/content/people/*.md` | `group`: `supervisory-board`, `management-board`, `european-coordination`, `coordination-team`, `former`; optional `orcid`; body = 1–3 plain-language sentences, no acronyms |
 | Fellows | `src/content/fellows/*.md` | see `_template.md` |
 | Partners | `src/data/partners.ts` | logos in `public/images/partners/` |
 | Newsletter archive | `src/data/newsletters.ts` | PDFs in `public/images/files/` |
