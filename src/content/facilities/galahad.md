@@ -3,6 +3,7 @@ name: "Galahad"
 kind: research-environment
 activities: [enriching, analyzing]
 last_reviewed: 2026-12-04
+same_as: ["https://tools.clariah.nl/galahad"]
 category: thematic
 hosts: [int]
 domain: "Language and historical Dutch"

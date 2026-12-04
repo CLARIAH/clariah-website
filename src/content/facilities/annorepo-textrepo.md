@@ -3,6 +3,7 @@ name: "AnnoRepo and TextRepo"
 kind: infrastructure-service
 activities: [enriching, storing]
 last_reviewed: 2026-12-04
+same_as: ["https://tools.clariah.nl/annorepo"]
 category: generic
 hosts: [huc]
 summary: "Services for storing texts and the annotations made on them, using open standards."

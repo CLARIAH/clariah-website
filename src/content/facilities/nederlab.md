@@ -3,6 +3,7 @@ name: "Nederlab"
 kind: research-environment
 activities: [capturing, analyzing]
 last_reviewed: 2026-12-04
+same_as: ["https://tools.clariah.nl/nederlab-portal"]
 category: thematic
 hosts: [huc]
 domain: "Language, literature and history"

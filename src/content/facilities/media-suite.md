@@ -3,7 +3,7 @@ name: "Media Suite"
 kind: research-environment
 activities: [capturing, enriching, analyzing]
 access: login
-same_as: ["https://mediasuite.clariah.nl/vocab#MediaSuite"]
+same_as: ["https://mediasuite.clariah.nl/vocab#MediaSuite", "https://tools.clariah.nl/mediasuite-website"]
 last_reviewed: 2026-12-04
 category: thematic
 hosts: [nisv]
