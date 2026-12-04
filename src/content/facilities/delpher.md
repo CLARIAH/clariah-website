@@ -1,6 +1,9 @@
 ---
 name: "Delpher"
-type: service
+kind: research-environment
+activities: [capturing]
+access: open
+last_reviewed: 2026-12-04
 category: thematic
 hosts: [kb]
 domain: "Text and historical sources"

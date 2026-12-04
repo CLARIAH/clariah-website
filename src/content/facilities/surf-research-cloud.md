@@ -1,6 +1,9 @@
 ---
 name: "SURF Research Cloud"
-type: service
+kind: research-environment
+activities: [analyzing]
+access: login
+last_reviewed: 2026-12-04
 category: generic
 hosts: [surf]
 summary: "Ready-to-use virtual research environments with computing power and storage."

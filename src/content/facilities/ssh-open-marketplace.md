@@ -1,6 +1,9 @@
 ---
 name: "SSH Open Marketplace"
-type: catalogue
+kind: catalogue
+activities: [capturing]
+access: open
+last_reviewed: 2026-12-04
 category: discovery
 hosts: []
 host_note: "EOSC / SSHOC"

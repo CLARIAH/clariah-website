@@ -1,6 +1,8 @@
 ---
 name: "Nederlab"
-type: service
+kind: research-environment
+activities: [capturing, analyzing]
+last_reviewed: 2026-12-04
 category: thematic
 hosts: [huc]
 domain: "Language, literature and history"

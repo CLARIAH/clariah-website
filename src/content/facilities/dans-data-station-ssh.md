@@ -1,6 +1,9 @@
 ---
 name: "DANS Data Station Social Sciences and Humanities"
-type: service
+kind: repository
+activities: [storing, disseminating, capturing]
+access: open
+last_reviewed: 2026-12-04
 category: generic
 hosts: [dans]
 summary: "A trusted repository for depositing and finding research data in the social sciences and humanities."

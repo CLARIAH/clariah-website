@@ -1,6 +1,9 @@
 ---
 name: "CLARIN Virtual Language Observatory"
-type: catalogue
+kind: catalogue
+activities: [capturing]
+access: open
+last_reviewed: 2026-12-04
 category: discovery
 hosts: [clarin]
 summary: "A European catalogue of language resources and tools."

@@ -24,6 +24,8 @@ const themes = resolve(d.maps.themes, p.themes);
 const facilities = resolve(d.maps.facilities, p.facilities);
 const contacts = [...resolve(d.maps.people, p.contacts), ...rel.people.filter((x) => !p.contacts.some((c) => c.id === x.id))];
 const parent = resolve(d.maps.projects, p.parent)[0];
+const lead = resolve(d.maps.organisations, p.lead)[0];
+const clariahLead = resolve(d.maps.people, p.clariah_lead)[0];
 const upcoming = rel.events.filter((e) => isUpcoming(e.data.date, e.data.end_date)).reverse();
 const past = rel.events.filter((e) => !isUpcoming(e.data.date, e.data.end_date)).slice(0, 3);
 const heading = p.kind === 'programme' && item.id !== 'pdi-ssh' ? `CLARIAH in ${p.title.replace(/^The /, 'the ')}` : p.title;
@@ -39,6 +41,8 @@ const ld = await projectLd(item);
   <p class="lead">{p.summary}</p>
 
   <dl class="facts">
+    {lead && <div><dt>Consortium lead</dt><dd>{lead.data.name}</dd></div>}
+    {clariahLead && <div><dt>Co-PI for CLARIAH</dt><dd><a href={url(`about/organisation/#${clariahLead.id}`)}>{clariahLead.data.name}</a></dd></div>}
     {funder && <div><dt>Funder</dt><dd>{orgLabel(funder)}{p.scheme && <span class="muted"> · {p.scheme}</span>}</dd></div>}
     {p.start && <div><dt>Period</dt><dd>{p.start}–{p.end ?? ''}</dd></div>}
     {withOrgs.length > 0 && <div><dt>Together with</dt><dd>{withOrgs.map((o, i) => <>{i > 0 && ', '}<a href={o.data.url}>{orgLabel(o)}</a></>)}</dd></div>}

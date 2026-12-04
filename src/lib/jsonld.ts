@@ -8,13 +8,26 @@ import { site as siteInfo } from '../data/site';
 const SITE = (import.meta.env.SITE ?? 'https://clariah.nl').replace(/\/$/, '');
 const BASE = (import.meta.env.BASE_URL ?? '/').replace(/\/?$/, '/');
 
-/** Absolute URL for an internal path, e.g. abs('projects/sshoc-nl/'). */
+/** Absolute URL for an internal path, e.g. abs('projects/sshoc-nl/'). Where the page lives now. */
 export const abs = (path = '') => (/^https?:/.test(path) ? path : SITE + BASE + path.replace(/^\//, ''));
+
+/**
+ * Stable identifier base for @id. Independent of where the site is hosted (GitHub Pages now,
+ * clariah.nl later), so identifiers used by a chatbot, MCP server or other graphs never change.
+ * Later this can become a w3id.org namespace (e.g. https://w3id.org/clariah/) that redirects here,
+ * in line with the persistent-identifier plan of the Media Suite knowledge base.
+ */
+export const ID_BASE = 'https://clariah.nl/';
+const pid = (path = '') => ID_BASE + path.replace(/^\//, '');
+
+/** Vocabulary shared with the Media Suite knowledge base (vocab/clariah-vocab.ttl). */
+export const CLARIAH_VOCAB = 'https://roelandordelman.github.io/mediasuite-knowledge-base/vocab#';
+export const TADIRAH = 'https://vocabs.dariah.eu/tadirah/';
 const ymd = (d?: Date) => (d ? d.toISOString().slice(0, 10) : undefined);
 const clean = <T extends Record<string, unknown>>(o: T): T =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== '' && !(Array.isArray(v) && v.length === 0))) as T;
 
-export const CLARIAH_ID = abs('#organization');
+export const CLARIAH_ID = pid('#organization');
 
 export function clariahLd() {
   return clean({
@@ -31,11 +44,13 @@ export function clariahLd() {
 }
 
 // ---------- ids ----------
-export const orgId = (id: string) => abs(`about/partners/#${id}`);
-export const personId = (id: string) => abs(`about/organisation/#${id}`);
-export const projectId = (id: string) => abs(`projects/${id}/`);
-export const themeId = (id: string) => abs(`projects/#${id}`);
-export const facilityId = (id: string) => abs(`facilities/#${id}`);
+export const orgId = (id: string) => pid(`about/partners/#${id}`);
+export const personId = (id: string) => pid(`about/organisation/#${id}`);
+export const projectId = (id: string) => pid(`projects/${id}/`);
+export const themeId = (id: string) => pid(`projects/#${id}`);
+export const facilityId = (id: string) => pid(`facilities/#${id}`);
+const ymdOpt = (d?: Date) => (d ? d.toISOString().slice(0, 10) : undefined);
+const role = (roleName: string, id: string) => ({ '@type': 'OrganizationRole', roleName, member: { '@id': id } });
 
 // ---------- builders ----------
 const orgType: Record<string, string> = {
@@ -94,15 +109,22 @@ export async function projectLd(p: CollectionEntry<'projects'>) {
     name: d.title,
     alternateName: d.acronym,
     description: d.summary,
-    url: projectId(p.id),
+    url: abs(`projects/${p.id}/`),
     sameAs: d.website ? [d.website] : undefined,
+    dateModified: ymdOpt(d.last_reviewed),
     identifier: [d.grant_id ? `NWO:${d.grant_id}` : undefined, d.raid].filter(Boolean),
     parentOrganization: d.parent ? { '@id': projectId(d.parent.id) } : undefined,
     funder: funder ? { '@id': orgId(funder.id), name: funder.data.name } : undefined,
     funding: d.scheme ? { '@type': 'Grant', name: d.scheme, identifier: d.grant_id } : undefined,
     foundingDate: d.start ? String(d.start) : undefined,
     dissolutionDate: d.end ? String(d.end) : undefined,
-    member: [{ '@id': CLARIAH_ID }, ...d.with.map((r) => ({ '@id': orgId(r.id) })), ...d.partners.map((r) => ({ '@id': orgId(r.id) }))],
+    member: [
+      { '@id': CLARIAH_ID },
+      ...(d.lead ? [role('Consortium lead', orgId(d.lead.id))] : []),
+      ...(d.clariah_lead ? [role('Co-PI on behalf of CLARIAH', personId(d.clariah_lead.id))] : []),
+      ...d.with.map((r) => ({ '@id': orgId(r.id) })),
+      ...d.partners.map((r) => ({ '@id': orgId(r.id) })),
+    ],
     knowsAbout: d.themes.map((r) => ({ '@id': themeId(r.id) })),
     owns: d.facilities.map((r) => ({ '@id': facilityId(r.id) })),
     contactPoint: d.contacts.map((r) => ({ '@id': personId(r.id) })),
@@ -115,30 +137,51 @@ export function themeLd(t: CollectionEntry<'themes'>) {
     '@id': themeId(t.id),
     name: t.data.title,
     description: t.data.summary,
-    inDefinedTermSet: abs('projects/#themes'),
+    inDefinedTermSet: pid('projects/#themes'),
+    url: abs(`projects/#${t.id}`),
   });
 }
 
-const facilityType: Record<string, string> = {
-  service: 'Service',
-  software: 'SoftwareApplication',
-  dataset: 'Dataset',
-  catalogue: 'DataCatalog',
+// schema.org type + the matching class in the shared CLARIAH vocabulary (Media Suite knowledge base).
+const facilityType: Record<string, [string, string | undefined]> = {
+  'research-environment': ['SoftwareApplication', CLARIAH_VOCAB + 'ResearchEnvironment'],
+  'infrastructure-service': ['WebAPI', CLARIAH_VOCAB + 'InfrastructureService'],
+  repository: ['DataCatalog', undefined],
+  catalogue: ['DataCatalog', undefined],
+  dataset: ['Dataset', undefined],
+};
+const accessRight: Record<string, [string, string]> = {
+  open: ['http://publications.europa.eu/resource/authority/access-right/PUBLIC', 'Open to everyone'],
+  login: ['http://publications.europa.eu/resource/authority/access-right/PUBLIC', 'Free, after logging in (e.g. with an institutional account)'],
+  restricted: ['http://publications.europa.eu/resource/authority/access-right/RESTRICTED', 'Access on request, under conditions set by the data provider'],
 };
 
 export function facilityLd(f: CollectionEntry<'facilities'>) {
   const d = f.data;
+  const [type, vocabClass] = facilityType[d.kind];
   return clean({
-    '@type': facilityType[d.type],
+    '@type': type,
     '@id': facilityId(f.id),
+    additionalType: vocabClass,
     name: d.name,
     description: d.summary,
     url: d.url,
+    sameAs: d.same_as,
+    dateModified: ymdOpt(d.last_reviewed),
+    keywords: d.activities.map((a) => ({
+      '@type': 'DefinedTerm',
+      '@id': TADIRAH + a,
+      name: a.charAt(0).toUpperCase() + a.slice(1),
+      inDefinedTermSet: TADIRAH,
+    })),
+    conditionsOfAccess: d.access ? accessRight[d.access][1] : undefined,
+    usageInfo: d.access ? accessRight[d.access][0] : undefined,
     provider: d.hosts.map((r) => ({ '@id': orgId(r.id) })),
     audience: d.domain ? { '@type': 'Audience', audienceType: d.domain } : undefined,
     featureList: d.can_do,
     category: d.category,
     isPartOf: { '@id': CLARIAH_ID },
+    mainEntityOfPage: abs(`facilities/#${f.id}`),
   });
 }
 
@@ -146,7 +189,7 @@ export function eventLd(e: CollectionEntry<'events'>) {
   const d = e.data;
   return clean({
     '@type': 'Event',
-    '@id': abs(`events/${e.id}/`),
+    '@id': pid(`events/${e.id}/`),
     name: d.title,
     description: d.description,
     startDate: ymd(d.date),
@@ -172,7 +215,7 @@ export function newsLd(n: CollectionEntry<'news'>) {
   const d = n.data;
   return clean({
     '@type': 'NewsArticle',
-    '@id': abs(`news/${n.id}/`),
+    '@id': pid(`news/${n.id}/`),
     headline: d.title,
     description: d.description,
     datePublished: ymd(d.date),
@@ -189,7 +232,7 @@ export function fundingLd(c: CollectionEntry<'funding'>) {
   const d = c.data;
   return clean({
     '@type': 'Grant',
-    '@id': abs(`funding/#${c.id}`),
+    '@id': pid(`funding/#${c.id}`),
     name: d.title,
     description: d.relevance,
     url: abs(d.url),

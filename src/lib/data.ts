@@ -14,7 +14,7 @@ const byOrder = <T extends { data: { order?: number } }>(a: T, b: T) => (a.data.
 let cache: Awaited<ReturnType<typeof load>> | undefined;
 
 async function load() {
-  const [organisations, people, projects, themes, facilities, news, events, funding] = await Promise.all([
+  let [organisations, people, projects, themes, facilities, news, events, funding] = await Promise.all([
     getCollection('organisations'),
     getCollection('people'),
     getCollection('projects'),
@@ -24,6 +24,11 @@ async function load() {
     getCollection('events'),
     getCollection('funding'),
   ]);
+  // Lifecycle: drafts and retired entries are not published.
+  const live = <T extends { data: { status?: string } }>(xs: T[]) => xs.filter((x) => !['draft', 'retired'].includes(x.data.status ?? 'active'));
+  projects = live(projects);
+  themes = live(themes);
+  facilities = live(facilities);
   organisations.sort(byOrder);
   people.sort(byOrder);
   projects.sort((a, b) => (a.data.kind === 'programme' ? 0 : 1) - (b.data.kind === 'programme' ? 0 : 1) || byOrder(a, b));
@@ -44,6 +49,8 @@ async function load() {
 }
 
 export async function data() {
+  // Cache only in production builds; in dev, content changes must show up immediately.
+  if (import.meta.env.DEV) return load();
   cache ??= await load();
   return cache;
 }

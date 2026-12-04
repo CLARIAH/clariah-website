@@ -1,6 +1,10 @@
 ---
 name: "SANE"
-type: service
+kind: research-environment
+activities: [analyzing]
+access: restricted
+same_as: ["https://sane.surf.nl/"]
+last_reviewed: 2026-12-04
 category: generic
 hosts: [surf]
 host_note: "SURF, with ODISSEI and CLARIAH"

@@ -1,6 +1,10 @@
 ---
 name: "Media Suite"
-type: service
+kind: research-environment
+activities: [capturing, enriching, analyzing]
+access: login
+same_as: ["https://mediasuite.clariah.nl/vocab#MediaSuite"]
+last_reviewed: 2026-12-04
 category: thematic
 hosts: [nisv]
 domain: "Media and audiovisual research"

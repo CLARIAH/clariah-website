@@ -15,8 +15,15 @@ facilities: [sane, dans-data-station-ssh]
 contacts: [richard-zijdeman, vania-ferreira]
 website: "https://sshoc.nl/"
 order: 1
+lead: eur
+clariah_lead: richard-zijdeman
+partners: [dans, iisg, meertens, cbs, uva, uu, vu]
+last_reviewed: 2026-12-04
+sources: ["SSHOC-NL application (2021)", "SSH-RI Task Plans 2027"]
 ---
 SSHOC-NL brings the national infrastructures for the social sciences (ODISSEI) and the arts and humanities (CLARIAH) together in one project on the national roadmap for large-scale research infrastructures. The two infrastructures share a joint board that oversees all tasks; each tells the story of its own part to its own community.
+
+SSHOC-NL makes it possible to securely and ethically link and analyse a wide range of data, such as historical records, texts, images, survey data and social media data, so that researchers can study pressing societal questions such as polarisation, social inequality and our changing environment. It also works on common standards and vocabularies for the social sciences and humanities as a whole. The consortium is led by Erasmus University Rotterdam.
 
 ## CLARIAH in SSHOC-NL
 

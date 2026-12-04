@@ -32,6 +32,8 @@ export const GET: APIRoute = async () => {
     const x = p.data;
     L.push(`### ${x.title}`, '', `URL: ${abs(`projects/${p.id}/`)}`);
     const facts = [
+      x.lead && `Consortium lead: ${org(x.lead)}`,
+      x.clariah_lead && `Co-PI on behalf of CLARIAH: ${resolve(d.maps.people, x.clariah_lead).map((p) => p.data.name).join('')}`,
       x.funder && `Funder: ${org(x.funder)}${x.scheme ? ` (${x.scheme})` : ''}`,
       x.start && `Period: ${x.start}–${x.end ?? ''}`,
       x.with.length && `Together with: ${org(x.with)}`,
@@ -50,7 +52,8 @@ export const GET: APIRoute = async () => {
 
   L.push('## Core facilities', '');
   for (const f of d.facilities) {
-    L.push(`### ${f.data.name}`, '', `Host: ${f.data.host_note ?? org(f.data.hosts)} · URL: ${f.data.url}`, '', f.data.summary, '', 'What researchers can do:', ...f.data.can_do.map((c) => `- ${c}`), '');
+    const acc = { open: 'open access', login: 'free, with login', restricted: 'access on request' }[f.data.access ?? ''] ;
+    L.push(`### ${f.data.name}`, '', `Host: ${f.data.host_note ?? org(f.data.hosts)} · URL: ${f.data.url}${acc ? ` · Access: ${acc}` : ''}${f.data.activities.length ? ` · Activities (TaDiRaH): ${f.data.activities.join(', ')}` : ''}`, '', f.data.summary, '', 'What researchers can do:', ...f.data.can_do.map((c) => `- ${c}`), '');
   }
 
   L.push('## Upcoming events', '');

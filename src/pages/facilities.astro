@@ -11,7 +11,19 @@ const facilityCategories = {
   discovery: { label: 'Finding data and tools', text: 'Catalogues and registries to find datasets, tools and vocabularies.' },
 } as const;
 const cats = Object.entries(facilityCategories) as [keyof typeof facilityCategories, (typeof facilityCategories)[keyof typeof facilityCategories]][];
+// TaDiRaH top-level research activities, with researcher-friendly labels.
+const activityLabels: Record<string, string> = {
+  capturing: 'Find and collect data',
+  enriching: 'Annotate and enrich',
+  analyzing: 'Analyse',
+  interpreting: 'Interpret',
+  creating: 'Create',
+  storing: 'Store and archive',
+  disseminating: 'Publish and share',
+};
+const accessLabels = { open: 'Open access', login: 'Free, with login', restricted: 'Access on request' } as const;
 const d = await data();
+const usedActivities = Object.keys(activityLabels).filter((a) => d.facilities.some((f) => f.data.activities.includes(a as never)));
 const facilities = await Promise.all(
   d.facilities.map(async (f) => ({
     f,
@@ -29,9 +41,12 @@ const facilities = await Promise.all(
     or the technology best. Together they form the core of what researchers in the humanities use every day.
   </p>
 
-  <div class="filters" role="group" aria-label="Show facilities">
-    <button type="button" data-filter="all" aria-pressed="true">All</button>
-    {cats.map(([k, c]) => <button type="button" data-filter={k} aria-pressed="false">{c.label}</button>)}
+  <div class="filter-row">
+    <p class="filter-label" id="act-label">What do you want to do?</p>
+    <div class="filters" role="group" aria-labelledby="act-label">
+      <button type="button" data-act="all" aria-pressed="true">Everything</button>
+      {usedActivities.map((a) => <button type="button" data-act={a} aria-pressed="false">{activityLabels[a]}</button>)}
+    </div>
   </div>
 
   {cats.map(([k, c]) => (
@@ -40,7 +55,7 @@ const facilities = await Promise.all(
       <p class="cat-text">{c.text}</p>
       <ul class="tiles">
         {facilities.filter(({ f }) => f.data.category === k).map(({ f, hosts, rel }) => (
-          <li class="tile" id={f.id}>
+          <li class="tile" id={f.id} data-acts={f.data.activities.join(' ')}>
             <div class="tile-head">
               {f.data.logo && <img src={url(f.data.logo)} alt="" />}
               <div>
@@ -48,7 +63,10 @@ const facilities = await Promise.all(
                 <p class="host">{f.data.host_note ?? hosts.map((h) => h.data.name).join(', ')}</p>
               </div>
             </div>
-            {f.data.domain && <span class="tag">{f.data.domain}</span>}
+            <div class="badges">
+              {f.data.domain && <span class="tag">{f.data.domain}</span>}
+              {f.data.access && <span class:list={['access', f.data.access]}>{accessLabels[f.data.access]}</span>}
+            </div>
             <p class="summary">{f.data.summary}</p>
             <p class="cando-label">What you can do</p>
             <ul class="cando">{f.data.can_do.map((c) => <li>{c}</li>)}</ul>
@@ -76,16 +94,28 @@ const facilities = await Promise.all(
   const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
   buttons.forEach((b) =>
     b.addEventListener('click', () => {
+      const act = b.dataset.act!;
       buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      document.querySelectorAll<HTMLElement>('.cat').forEach((s) => {
-        s.hidden = b.dataset.filter !== 'all' && s.dataset.cat !== b.dataset.filter;
+      document.querySelectorAll<HTMLElement>('.tile').forEach((t) => {
+        t.hidden = act !== 'all' && !(t.dataset.acts ?? '').split(' ').includes(act);
+      });
+      document.querySelectorAll<HTMLElement>('.cat').forEach((sec) => {
+        sec.hidden = !sec.querySelector('.tile:not([hidden])');
       });
     })
   );
 </script>
 
 <style>
-  .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.5rem 0 0.5rem; }
+  .filter-row { margin: 1.5rem 0 0.5rem; }
+  .filter-label { margin: 0 0 0.5rem; font-weight: 700; color: var(--navy); }
+  .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .tile[hidden] { display: none; }
+  .badges { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .access { font-size: 0.72rem; font-weight: 700; padding: 0.2em 0.6em; border-radius: 4px; }
+  .access.open { background: #e3f4ea; color: #1a6b38; }
+  .access.login { background: #fff4d6; color: #7a5600; }
+  .access.restricted { background: #fde8ef; color: #a5163f; }
   .filters button {
     font: inherit; font-size: 0.92rem; font-weight: 600; padding: 0.45em 1em; border-radius: 999px;
     border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer;
@@ -103,7 +133,6 @@ const facilities = await Promise.all(
   .tile-head img { width: 48px; height: 48px; object-fit: contain; }
   .tile h3 { margin: 0; font-size: 1.15rem; }
   .host { margin: 0.1rem 0 0; font-size: 0.85rem; color: var(--muted); }
-  .tile .tag { align-self: flex-start; }
   .summary { margin: 0.25rem 0 0; font-size: 0.97rem; }
   .cando-label { margin: 0.4rem 0 0; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
   .cando { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; flex: 1; }

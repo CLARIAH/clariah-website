@@ -1,6 +1,8 @@
 ---
 name: "Galahad"
-type: service
+kind: research-environment
+activities: [enriching, analyzing]
+last_reviewed: 2026-12-04
 category: thematic
 hosts: [int]
 domain: "Language and historical Dutch"

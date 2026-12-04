@@ -1,6 +1,9 @@
 ---
 name: "NDE Dataset Register"
-type: catalogue
+kind: catalogue
+activities: [capturing, disseminating]
+access: open
+last_reviewed: 2026-12-04
 category: discovery
 hosts: [nde]
 summary: "A register of datasets from Dutch heritage institutions."

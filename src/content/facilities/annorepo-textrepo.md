@@ -1,6 +1,8 @@
 ---
 name: "AnnoRepo and TextRepo"
-type: software
+kind: infrastructure-service
+activities: [enriching, storing]
+last_reviewed: 2026-12-04
 category: generic
 hosts: [huc]
 summary: "Services for storing texts and the annotations made on them, using open standards."

@@ -1,6 +1,9 @@
 ---
 name: "NDE Network of Terms"
-type: catalogue
+kind: infrastructure-service
+activities: [enriching]
+access: open
+last_reviewed: 2026-12-04
 category: discovery
 hosts: [nde]
 summary: "One place to search terms from many thesauri and reference lists used in the heritage sector."

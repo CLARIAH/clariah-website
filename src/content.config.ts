@@ -6,6 +6,17 @@ import { glob } from 'astro/loaders';
 // Image paths are relative to /public and start with a slash, e.g. "/images/news/photo.jpg".
 const md = (dir: string) => glob({ pattern: '**/[^_]*.md', base: `./src/content/${dir}` });
 
+// Lifecycle and provenance fields shared by authored entities (projects, themes, facilities).
+// Same lifecycle as the Media Suite knowledge base: only `active` (and `deprecated`) entries are published.
+const lifecycle = {
+  status: z.enum(['draft', 'active', 'deprecated', 'retired']).default('active'),
+  last_reviewed: z.coerce.date().optional(), // → schema:dateModified; lets a chatbot judge freshness
+  sources: z.array(z.string()).default([]),   // internal provenance for editors; not published
+};
+
+// TaDiRaH top-level research activities (https://vocabs.dariah.eu/tadirah/).
+export const activities = ['capturing', 'creating', 'enriching', 'analyzing', 'interpreting', 'storing', 'disseminating'] as const;
+
 const organisations = defineCollection({
   loader: glob({ pattern: '**/[^_]*.yaml', base: './src/content/organisations' }),
   schema: z.object({
@@ -46,6 +57,7 @@ const themes = defineCollection({
     summary: z.string(),
     order: z.number().default(99),
     facilities: z.array(reference('facilities')).default([]),
+    ...lifecycle,
   }),
 });
 
@@ -53,8 +65,12 @@ const facilities = defineCollection({
   loader: md('facilities'),
   schema: z.object({
     name: z.string(),
-    type: z.enum(['service', 'software', 'dataset', 'catalogue']),
+    // Entity types aligned with the Media Suite knowledge base vocabulary (clariah-vocab.ttl).
+    kind: z.enum(['research-environment', 'infrastructure-service', 'repository', 'catalogue', 'dataset']),
     category: z.enum(['thematic', 'generic', 'discovery']),
+    activities: z.array(z.enum(activities)).default([]), // TaDiRaH top concepts
+    access: z.enum(['open', 'login', 'restricted']).optional(), // ↔ DCAT-AP access-right PUBLIC / RESTRICTED / NON_PUBLIC
+    same_as: z.array(z.string().url()).default([]), // same entity elsewhere: knowledge base URI, tools.clariah.nl, SSH Open Marketplace, NDE
     hosts: z.array(reference('organisations')).default([]),
     host_note: z.string().optional(), // shown instead of host names when set
     domain: z.string().optional(),
@@ -63,6 +79,7 @@ const facilities = defineCollection({
     url: z.string().url(),
     logo: z.string().optional(),
     order: z.number().default(99),
+    ...lifecycle,
   }),
 });
 
@@ -81,6 +98,8 @@ const projects = defineCollection({
     start: z.number().optional(),
     end: z.number().optional(),
     status: z.enum(['active', 'completed']).default('active'),
+    lead: reference('organisations').optional(),          // consortium lead
+    clariah_lead: reference('people').optional(),         // co-PI on behalf of CLARIAH
     with: z.array(reference('organisations')).default([]),
     partners: z.array(reference('organisations')).default([]),
     themes: z.array(reference('themes')).default([]),
@@ -89,6 +108,7 @@ const projects = defineCollection({
     website: z.string().url().optional(),
     logo: z.string().optional(),
     order: z.number().default(99),
+    ...lifecycle,
   }),
 });
 
