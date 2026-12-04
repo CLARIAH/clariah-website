@@ -1,0 +1,816 @@
+{
+  "@context": [
+    "https://schema.org/",
+    {
+      "clariah": "https://roelandordelman.github.io/mediasuite-knowledge-base/vocab#",
+      "tadirah": "https://vocabs.dariah.eu/tadirah/",
+      "dcat": "http://www.w3.org/ns/dcat#",
+      "dcterms": "http://purl.org/dc/terms/"
+    }
+  ],
+  "@id": "https://mediasuite.clariah.nl/vocab#MediaSuite",
+  "@type": "SoftwareApplication",
+  "additionalType": "clariah:ResearchEnvironment",
+  "schemaVersion": "https://w3id.org/clariah/facility-profile/0.1",
+  "name": "CLARIAH Media Suite",
+  "description": "An online research environment for scholars working with Dutch audiovisual and other media collections, developed and maintained within the CLARIAH infrastructure.",
+  "url": "https://mediasuite.clariah.nl/",
+  "provider": {
+    "@type": "Organization",
+    "name": "Netherlands Institute for Sound & Vision",
+    "url": "https://www.beeldengeluid.nl/",
+    "identifier": "https://ror.org/025ae8628"
+  },
+  "keywords": [
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/capturing",
+      "name": "Capturing",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/enriching",
+      "name": "Enriching",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/analyzing",
+      "name": "Analyzing",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/audioAnnotation",
+      "name": "AudioAnnotation",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/browsing",
+      "name": "Browsing",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/collecting",
+      "name": "Collecting",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/comparing",
+      "name": "Comparing",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/dataIngestion",
+      "name": "DataIngestion",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/dataMining",
+      "name": "DataMining",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/dataVisualization",
+      "name": "DataVisualization",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/defining",
+      "name": "Defining",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/discourseAnalysis",
+      "name": "DiscourseAnalysis",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/exploration",
+      "name": "Exploration",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/informationRetrieval",
+      "name": "InformationRetrieval",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/linkedOpenData",
+      "name": "LinkedOpenData",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/managing",
+      "name": "Managing",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/patternRecognition",
+      "name": "PatternRecognition",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/qualityAssurance",
+      "name": "QualityAssurance",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/querying",
+      "name": "Querying",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/searching",
+      "name": "Searching",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/segmenting",
+      "name": "Segmenting",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/speechRecognizing",
+      "name": "SpeechRecognizing",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/videoEditing",
+      "name": "VideoEditing",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/visualAnalysis",
+      "name": "VisualAnalysis",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://vocabs.dariah.eu/tadirah/visualAnnotation",
+      "name": "VisualAnnotation",
+      "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+    }
+  ],
+  "clariah:accessLevel": "login",
+  "conditionsOfAccess": "Metadata and open collections can be searched without logging in. Researchers and students at Dutch universities log in with their institutional account (SURFconext); others can use eduID. Access to copyright-protected audiovisual content requires affiliation with a rights-holding institution. Analysing protected data in SANE requires an approved request.",
+  "dateModified": "2026-12-04",
+  "sdDatePublished": "2026-12-04T20:28:14+00:00",
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "Media and audiovisual research"
+  },
+  "featureList": [
+    "Search and explore radio, television, film and oral history collections from Sound & Vision, Eye, KB and DANS",
+    "Annotate programmes and fragments, and build personal collections in a workspace",
+    "Search spoken content through automatic speech recognition transcripts",
+    "Compare search results over time and inspect the quality of collection metadata",
+    "Analyse restricted collections securely in SANE"
+  ],
+  "softwareHelp": {
+    "@type": "CreativeWork",
+    "url": "https://mediasuite.clariah.nl/documentation"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "support",
+    "url": "https://mediasuite.clariah.nl/contact"
+  },
+  "clariah:serviceStatus": "production",
+  "isBasedOn": [
+    "https://tools.clariah.nl/mediasuite-website"
+  ],
+  "codeRepository": "https://github.com/beeldengeluid/mediasuite-website",
+  "clariah:providesAccessTo": [
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#DANSOralHistory",
+      "@type": "Dataset",
+      "name": "DANS Oral History Archive",
+      "description": "Oral history interview collections archived at DANS, including the Getuigenverhalen (Witness Testimonies) collection of ~500 interviews (2006–2010).",
+      "url": "https://easy.dans.knaw.nl/ui/datasets/id/easy-dataset:50198",
+      "publisher": {
+        "@id": "https://dans.knaw.nl/"
+      },
+      "dcterms:accessRights": "http://publications.europa.eu/resource/authority/access-right/PUBLIC"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#EYEFilmCollection",
+      "@type": "Dataset",
+      "name": "EYE Film Collection",
+      "description": "Film heritage collections from the EYE Filmmuseum, including 54,000+ films and archival materials.",
+      "url": "https://filmdatabase.eyefilm.nl/en",
+      "publisher": {
+        "@id": "https://www.eyefilm.nl/"
+      },
+      "dcterms:accessRights": "http://publications.europa.eu/resource/authority/access-right/RESTRICTED"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#KBNewspapers",
+      "@type": "Dataset",
+      "name": "KB Newspaper Collection",
+      "description": "Digitised Dutch newspapers (1618–1995) from the Koninklijke Bibliotheek (KB). Open Domain for pre-1879 material; restricted for later dates.",
+      "url": "https://www.kb.nl/en/research-find/datasets/delpher-newspapers",
+      "publisher": {
+        "@id": "https://www.kb.nl/"
+      },
+      "dcterms:accessRights": "http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#MeertensDialectDB",
+      "@type": "Dataset",
+      "name": "Meertens Soundbites Collection",
+      "description": "1,000+ hours of Dutch dialect recordings. Anonymised transcriptions are open; full transcripts are restricted.",
+      "url": "https://www.meertens.knaw.nl/soundbites/",
+      "publisher": {
+        "@id": "https://www.meertens.knaw.nl/"
+      },
+      "dcterms:accessRights": "http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#NISVArchive",
+      "@type": "Dataset",
+      "name": "Sound & Vision Archive",
+      "description": "The main audiovisual archive of the Netherlands Institute for Sound & Vision (NISV), covering Dutch television, radio, and related media from the 1890s to the present.",
+      "url": "https://data.beeldengeluid.nl/datasets/nisv-media-catalog",
+      "publisher": {
+        "@id": "https://www.beeldengeluid.nl/"
+      },
+      "dcterms:accessRights": "http://publications.europa.eu/resource/authority/access-right/RESTRICTED"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#TweedeKamerArchive",
+      "@type": "Dataset",
+      "name": "Tweede Kamer Archive",
+      "publisher": {
+        "@id": "https://www.tweedekamer.nl/"
+      },
+      "dcterms:accessRights": "http://publications.europa.eu/resource/authority/access-right/PUBLIC"
+    }
+  ],
+  "hasPart": [
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#ASRService",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:InfrastructureService",
+      "name": "Automatic Speech Recognition Service",
+      "description": "Generates automatic speech transcripts for audiovisual items in the Sound & Vision collections, creating a searchable text data layer. The underlying speech recognition engine is upgraded regularly as better models become available: started with KALDI_NL (2014), upgraded to Whisper (2023).",
+      "keywords": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/speechRecognizing",
+          "name": "SpeechRecognizing",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        }
+      ]
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#AccessManagement",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:InfrastructureService",
+      "name": "Access Management",
+      "description": "Authentication and authorisation layer controlling who can log in to the Media Suite and what content they can access. Integrates multiple external identity and access management systems depending on user type and access context.",
+      "url": "https://mediasuite.clariah.nl/documentation/faq/who-can-access"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#AnnotationTool",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:ComponentTool",
+      "name": "Annotation Tool",
+      "description": "Allows researchers to create, edit, and export annotations on media items and segments, stored in personal user projects.",
+      "url": "https://mediasuite.clariah.nl/documentation/howtos/annotate",
+      "keywords": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/audioAnnotation",
+          "name": "AudioAnnotation",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/segmenting",
+          "name": "Segmenting",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/visualAnnotation",
+          "name": "VisualAnnotation",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        }
+      ]
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#AskMediaSuite",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:AssistantService",
+      "name": "Ask Media Suite",
+      "description": "A retrieval-augmented generation (RAG) chatbot that helps researchers find information about the CLARIAH Media Suite — its tools, collections, workflows, and research publications. Answers natural-language questions in English using a dual-path retrieval system: a semantic vector search path (narrative questions) and a SPARQL knowledge graph path (factual and relational questions). Developed by the CTO of CLARIAH as a prototype knowledge infrastructure, intended to inform and eventually integrate with broader CLARIAH infrastructure.",
+      "url": "https://roelandordelman.github.io/media-suite-community/",
+      "keywords": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/browsing",
+          "name": "Browsing",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/informationRetrieval",
+          "name": "InformationRetrieval",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        }
+      ]
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#CollectionInspector",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:ComponentTool",
+      "name": "Collection Inspector",
+      "description": "Provides statistical overviews and faceted browsing of collection metadata, including field completeness and value distributions over time. Used to surface 'data fractures': gaps and inconsistencies in metadata caused by different annotation methods, temporal shifts in cataloguing practice, or uneven enrichment coverage (e.g. proportion of items with ASR transcripts or subject tags).",
+      "url": "https://mediasuite.clariah.nl/documentation/howtos/inspect-collections",
+      "keywords": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/browsing",
+          "name": "Browsing",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/dataVisualization",
+          "name": "DataVisualization",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/exploration",
+          "name": "Exploration",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/qualityAssurance",
+          "name": "QualityAssurance",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        }
+      ]
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#CompareTool",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:ComponentTool",
+      "name": "Compare Tool",
+      "description": "Visualises and compares the results of multiple search queries over time, supporting trend analysis across collections.",
+      "url": "https://mediasuite.clariah.nl/documentation/howtos/compare-queries",
+      "keywords": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/comparing",
+          "name": "Comparing",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/dataVisualization",
+          "name": "DataVisualization",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        }
+      ]
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#ExploreTool",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:ComponentTool",
+      "name": "Explore Tool",
+      "description": "Supports open-ended, serendipitous discovery by browsing entities — media objects, people, locations, and concepts — extracted from archived resources and connected via linked data relationships. An exploration path panel tracks the navigation journey and supports bookmarking and annotation. Currently covers Sound & Vision, EYE Film Museum, and Natuurbeelden collections.",
+      "url": "https://mediasuite.clariah.nl/documentation/howtos/explore",
+      "keywords": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/browsing",
+          "name": "Browsing",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/exploration",
+          "name": "Exploration",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/linkedOpenData",
+          "name": "LinkedOpenData",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        }
+      ]
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#FactRankTool",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:ComponentTool",
+      "name": "FactRank Tool",
+      "description": "Assists researchers in finding fact-checkable statements within a selection of Dutch talk shows (from January 2024). Researchers query by keyword, date range, and programme, and use a score slider to filter by check-worthiness. Statements are derived from ASR transcripts and subtitles and scored by the FactRank model; clicking a statement opens the Resource Viewer at the relevant timecode.",
+      "url": "https://mediasuite.clariah.nl/labo/documentation/factrank",
+      "keywords": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/discourseAnalysis",
+          "name": "DiscourseAnalysis",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/informationRetrieval",
+          "name": "InformationRetrieval",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        }
+      ],
+      "clariah:serviceStatus": "experimental"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#FragmentCutter",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:ComponentTool",
+      "name": "Fragment Cutter",
+      "description": "Planned tool to enable researchers to define, save, and cite temporal segments of audiovisual items. Implementation under consideration using IIIF (International Image Interoperability Framework) for interoperable fragment addressing.",
+      "url": "https://mediasuite.clariah.nl/documentation",
+      "keywords": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/segmenting",
+          "name": "Segmenting",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/videoEditing",
+          "name": "VideoEditing",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        }
+      ],
+      "clariah:serviceStatus": "planned"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#OpenImagesAPI",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:InfrastructureService",
+      "name": "Open Images API",
+      "description": "Programmatic interface for open access audiovisual content from the Sound & Vision archive. Enables Jupyter notebook-based quantitative analysis without authentication restrictions.",
+      "keywords": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/dataIngestion",
+          "name": "DataIngestion",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/querying",
+          "name": "Querying",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        }
+      ]
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#ReflexivityTool",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:ComponentTool",
+      "name": "Reflexivity Tool",
+      "description": "Supports researchers in documenting and reflecting on their methodological choices, search strategies, and interpretive decisions.",
+      "url": "https://mediasuite.clariah.nl/documentation",
+      "keywords": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/defining",
+          "name": "Defining",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        }
+      ]
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#ResourceViewer",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:ComponentTool",
+      "name": "Resource Viewer",
+      "description": "Enables playback and exploration of individual media items with an interactive zoomable timeline showing ASR transcripts and manual annotations as data layers. Supports bookmarking, fragment annotation, and access to item metadata.",
+      "url": "https://mediasuite.clariah.nl/documentation/howtos/view-resources",
+      "keywords": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/audioAnnotation",
+          "name": "AudioAnnotation",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/browsing",
+          "name": "Browsing",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/segmenting",
+          "name": "Segmenting",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/visualAnnotation",
+          "name": "VisualAnnotation",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        }
+      ]
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#SearchTool",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:ComponentTool",
+      "name": "Search Tool",
+      "description": "Enables querying across Media Suite collections using keyword search, Boolean operators, and metadata filters.",
+      "url": "https://mediasuite.clariah.nl/documentation/howtos/search",
+      "keywords": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/dataVisualization",
+          "name": "DataVisualization",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/querying",
+          "name": "Querying",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/searching",
+          "name": "Searching",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        }
+      ]
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#SimilarityTool",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:ComponentTool",
+      "name": "Similarity Tool",
+      "description": "Experimental tool for finding visually similar audiovisual content within the Sound & Vision collection using keyframe images. Accessed via the 'Only resources with keyframes' filter in the Search Tool; results are then inspected in the Similarity Tool. Coverage is limited to the portion of the archive that has been processed for keyframes, which requires significant compute.",
+      "url": "https://mediasuite.clariah.nl/documentation/howtos/search",
+      "keywords": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/informationRetrieval",
+          "name": "InformationRetrieval",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/patternRecognition",
+          "name": "PatternRecognition",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/visualAnalysis",
+          "name": "VisualAnalysis",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        }
+      ],
+      "clariah:serviceStatus": "experimental"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#StatisticalAnalysis",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:ComponentTool",
+      "name": "Statistical Analysis Tool",
+      "description": "Provides built-in aggregate statistics and visualisations over search results within the Media Suite interface, including frequency distributions and co-occurrence patterns. Note: this covers in-platform statistical views only. Full quantitative analysis — running Jupyter notebooks against the API, or analysing restricted data in SANE or on-premise — is a workflow pattern involving multiple tools and environments, not a single tool.",
+      "url": "https://mediasuite.clariah.nl/documentation",
+      "keywords": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/dataMining",
+          "name": "DataMining",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/dataVisualization",
+          "name": "DataVisualization",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        }
+      ]
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#VisualSimilarityService",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:InfrastructureService",
+      "name": "Visual Similarity Service",
+      "description": "Extracts visual keyframe embeddings from video and enables similarity-based retrieval across the audiovisual archive. Powers the Similarity Tool.",
+      "keywords": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/patternRecognition",
+          "name": "PatternRecognition",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        }
+      ]
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#Workspace",
+      "@type": "SoftwareApplication",
+      "additionalType": "clariah:ComponentTool",
+      "name": "Workspace",
+      "description": "Personal research workspace where researchers manage user projects, save bookmarked items, and store annotations. Subsumes the Bookmarking and User Project functionalities.",
+      "url": "https://mediasuite.clariah.nl/documentation/howtos/bookmark",
+      "keywords": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/collecting",
+          "name": "Collecting",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://vocabs.dariah.eu/tadirah/managing",
+          "name": "Managing",
+          "inDefinedTermSet": "https://vocabs.dariah.eu/tadirah/"
+        }
+      ]
+    }
+  ],
+  "clariah:workflows": [
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#ASRTranscriptResearchWorkflow",
+      "@type": "HowTo",
+      "name": "Research using automatic speech recognition transcripts",
+      "description": "Using the ASR data layer to search spoken content in audiovisual collections, identify relevant segments, and annotate speech patterns.",
+      "clariah:workflowStatus": "Fully supported"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#CollectionInspectionSubWorkflow",
+      "@type": "HowTo",
+      "name": "Collection inspection and data fracture analysis",
+      "description": "Investigating metadata field completeness and enrichment coverage in a collection before or during a research workflow, in order to surface 'data fractures': gaps and inconsistencies caused by different annotation methods (archivist vs. AI vs. programme maker), temporal shifts in cataloguing practice, or uneven resource allocation (e.g. face recognition applied to news but not radio). Essential for tool criticism and for making informed methodological choices — e.g. whether to compare absolute hit counts or percentages, or whether ASR coverage is sufficient to support a speech-based corpus study.",
+      "url": "https://data.beeldengeluid.nl/showcases/data-fractures",
+      "clariah:workflowStatus": "Fully supported"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#CrossCollectionComparativeWorkflow",
+      "@type": "HowTo",
+      "name": "Cross-collection comparative analysis",
+      "description": "Comparing search query results across collections and over time to identify trends, differences, and patterns in media coverage.",
+      "clariah:workflowStatus": "Fully supported"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#FactCheckingWorkflow",
+      "@type": "HowTo",
+      "name": "Fact-checking research on broadcast media",
+      "description": "Identifying and investigating check-worthy claims in Dutch talk shows using the FactRank tool, followed by annotation and publication of findings.",
+      "clariah:workflowStatus": "Partially supported"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#FragmentCitationSubWorkflow",
+      "@type": "HowTo",
+      "name": "Fragment citation via IIIF",
+      "description": "Defining a temporal or spatial media fragment, obtaining a stable IIIF URI, and citing it in a publication or annotation.",
+      "clariah:workflowStatus": "Aspirational"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#GenderWorkflow",
+      "@type": "HowTo",
+      "name": "Gender representation analysis using Media Suite and SANE",
+      "description": "Studying gender representation in Dutch broadcast media, combining Media Suite search and annotation with secure analysis in SANE.",
+      "url": "https://mediasuitedatastories.clariah.nl/gender-research-intro/",
+      "clariah:workflowStatus": "Fully supported"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#LinkedDataExplorationWorkflow",
+      "@type": "HowTo",
+      "name": "Serendipitous discovery via linked data",
+      "description": "Open-ended exploration of collections by following linked data connections between entities — people, locations, concepts — to discover unexpected items and relationships.",
+      "clariah:workflowStatus": "Partially supported"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#OnDemandEnrichmentWorkflow",
+      "@type": "HowTo",
+      "name": "Researcher-triggered enrichment on demand",
+      "description": "A researcher identifies a corpus in the Media Suite that lacks sufficient enrichment (e.g. no ASR transcripts for items they want to analyse for spoken content) and triggers a processing service from a researcher-facing catalogue — ASR, computer vision, named entity recognition — on their selected corpus. They are notified when processing is complete and can access the enriched data for further analysis. Generalises to a catalogue of processing services available on demand, backed by compute infrastructure (local, SURF, EU Cloud) and a payment or access-allocation mechanism (institutional affiliation, CLARIAH membership, NWO project budget).",
+      "clariah:workflowStatus": "Aspirational"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#OnPremiseAnalysisWorkflow",
+      "@type": "HowTo",
+      "name": "Quantitative analysis of restricted data on-premise",
+      "description": "For embedded researchers with on-site access by arrangement with Sound & Vision. Selection in the Media Suite; analysis in a local environment at NISV.",
+      "clariah:workflowStatus": "Fully supported"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#OpenDataAnalysisWorkflow",
+      "@type": "HowTo",
+      "name": "Quantitative analysis of open data via API",
+      "description": "Programmatic retrieval of open collection data via the Open Images API or SPARQL endpoint, followed by analysis in a computational notebook.",
+      "clariah:workflowStatus": "Fully supported"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#OralHistoryIngestionWorkflow",
+      "@type": "HowTo",
+      "name": "Oral history ASR, annotation, deposit, and Media Suite ingestion",
+      "description": "Oral historians bring locally held interview recordings to the Media Suite ASR service for transcription, correct the transcript locally, deposit the interview and transcript at DANS, and the collection becomes accessible and searchable via the Media Suite after automated harvesting. Addresses the specific need of oral history researchers to have their own data enriched by CLARIAH infrastructure, preserved in a certified repository, and made discoverable alongside institutionally held collections.",
+      "clariah:workflowStatus": "Aspirational"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#ReplicationWorkflow",
+      "@type": "HowTo",
+      "name": "Replication and provenance tracing from research publication",
+      "description": "Starting from a published research paper that used the Media Suite, reconstructing the original search queries, verifying the corpus, and documenting the methodological chain for reproducibility.",
+      "clariah:workflowStatus": "Aspirational"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#RestrictedDataSANEWorkflow",
+      "@type": "HowTo",
+      "name": "Quantitative analysis of restricted data via SANE",
+      "description": "Selection and sampling in the Media Suite; analysis in SANE where data providers retain full control. Requires SRAM group membership. Prerequisite: complete ms:SANEAccessSubWorkflow first to formalise access and receive the SANE environment.",
+      "clariah:workflowStatus": "Fully supported"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#SearchAnnotateExportWorkflow",
+      "@type": "HowTo",
+      "name": "Search, annotate, and export",
+      "description": "The core Media Suite research loop: search collections, sample items into a personal corpus, annotate, and export results.",
+      "clariah:workflowStatus": "Fully supported"
+    },
+    {
+      "@id": "https://mediasuite.clariah.nl/vocab#SimilarityCorpusWorkflow",
+      "@type": "HowTo",
+      "name": "Similarity-based visual corpus building",
+      "description": "Using the Similarity Tool to find visually similar audiovisual content, building a corpus of related items for visual pattern research.",
+      "clariah:workflowStatus": "Partially supported"
+    }
+  ],
+  "clariah:mcpServer": [
+    {
+      "name": "mediasuite-wiki-agent",
+      "transport": "stdio",
+      "codeRepository": "https://github.com/roelandordelman/mediasuite-wiki-agent",
+      "tools": [
+        "wiki_search",
+        "wiki_metadata"
+      ]
+    }
+  ],
+  "potentialAction": [
+    {
+      "@type": "AskAction",
+      "name": "Ask Media Suite",
+      "target": "https://roelandordelman.github.io/media-suite-community/"
+    }
+  ],
+  "funding": [
+    {
+      "@type": "Grant",
+      "name": "CLARIAH-CORE / CLARIAH-PLUS",
+      "funder": {
+        "@type": "Organization",
+        "name": "NWO"
+      }
+    },
+    {
+      "@type": "Grant",
+      "name": "SSHOC-NL",
+      "funder": {
+        "@type": "Organization",
+        "name": "NWO"
+      }
+    },
+    {
+      "@type": "Grant",
+      "name": "The Macroscope",
+      "funder": {
+        "@type": "Organization",
+        "name": "NWO"
+      }
+    }
+  ]
+}

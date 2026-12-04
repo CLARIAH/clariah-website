@@ -4,6 +4,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { data, resolve } from './data';
 import { site as siteInfo } from '../data/site';
+import { getProfile } from './profiles';
 
 const SITE = (import.meta.env.SITE ?? 'https://clariah.nl').replace(/\/$/, '');
 const BASE = (import.meta.env.BASE_URL ?? '/').replace(/\/?$/, '/');
@@ -159,15 +160,16 @@ const accessRight: Record<string, [string, string]> = {
 export function facilityLd(f: CollectionEntry<'facilities'>) {
   const d = f.data;
   const [type, vocabClass] = facilityType[d.kind];
+  const prof = getProfile(f.id); // the facility's own profile is authoritative where it exists
   return clean({
     '@type': type,
     '@id': facilityId(f.id),
     additionalType: vocabClass,
     name: d.name,
-    description: d.summary,
-    url: d.url,
-    sameAs: d.same_as,
-    isBasedOn: d.software,
+    description: prof?.description ?? d.summary,
+    url: prof?.url ?? d.url,
+    sameAs: [...new Set([...d.same_as, ...(prof ? [prof['@id']] : [])])],
+    isBasedOn: [...new Set([...d.software, ...(prof?.isBasedOn ?? [])])],
     dateModified: ymdOpt(d.last_reviewed),
     keywords: d.activities.map((a) => ({
       '@type': 'DefinedTerm',
@@ -179,10 +181,11 @@ export function facilityLd(f: CollectionEntry<'facilities'>) {
     usageInfo: d.access ? accessRight[d.access][0] : undefined,
     provider: d.hosts.map((r) => ({ '@id': orgId(r.id) })),
     audience: d.domain ? { '@type': 'Audience', audienceType: d.domain } : undefined,
-    featureList: d.can_do,
+    featureList: prof?.featureList ?? d.can_do,
     category: d.category,
     isPartOf: { '@id': CLARIAH_ID },
-    mainEntityOfPage: abs(`facilities/#${f.id}`),
+    mainEntityOfPage: abs(`facilities/${f.id}/`),
+    subjectOf: prof ? { '@type': 'Dataset', name: 'CLARIAH Facility Profile', url: abs(`facilities/${f.id}/profile.json`), dateModified: prof.dateModified } : undefined,
   });
 }
 

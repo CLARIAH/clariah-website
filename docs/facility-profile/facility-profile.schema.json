@@ -1,0 +1,377 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/clariah/facility-profile/0.1/schema.json",
+  "title": "CLARIAH Facility Profile v0.1",
+  "description": "Validates the JSON shape of a CLARIAH Facility Profile (JSON-LD). See README.md.",
+  "type": "object",
+  "required": [
+    "@context",
+    "@id",
+    "@type",
+    "additionalType",
+    "schemaVersion",
+    "name",
+    "description",
+    "url",
+    "provider",
+    "keywords",
+    "clariah:accessLevel",
+    "dateModified"
+  ],
+  "properties": {
+    "@context": {},
+    "@id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "@type": {
+      "enum": [
+        "SoftwareApplication",
+        "WebAPI",
+        "DataCatalog",
+        "Dataset"
+      ]
+    },
+    "additionalType": {
+      "enum": [
+        "clariah:ResearchEnvironment",
+        "clariah:InfrastructureService",
+        "clariah:Repository",
+        "clariah:Catalogue",
+        "clariah:Dataset"
+      ]
+    },
+    "schemaVersion": {
+      "const": "https://w3id.org/clariah/facility-profile/0.1"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "alternateName": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "logo": {
+      "type": "string",
+      "format": "uri"
+    },
+    "provider": {
+      "type": "object",
+      "required": [
+        "@type",
+        "name",
+        "url"
+      ],
+      "properties": {
+        "@type": {
+          "const": "Organization"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "identifier": {
+          "type": "string",
+          "pattern": "^https://ror\\.org/"
+        }
+      }
+    },
+    "keywords": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "@type",
+          "@id"
+        ],
+        "properties": {
+          "@type": {
+            "const": "DefinedTerm"
+          },
+          "@id": {
+            "type": "string",
+            "pattern": "^https://vocabs\\.dariah\\.eu/tadirah/"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "contains": {
+        "properties": {
+          "@id": {
+            "enum": [
+              "https://vocabs.dariah.eu/tadirah/capturing",
+              "https://vocabs.dariah.eu/tadirah/creating",
+              "https://vocabs.dariah.eu/tadirah/enriching",
+              "https://vocabs.dariah.eu/tadirah/analyzing",
+              "https://vocabs.dariah.eu/tadirah/interpreting",
+              "https://vocabs.dariah.eu/tadirah/storing",
+              "https://vocabs.dariah.eu/tadirah/disseminating"
+            ]
+          }
+        }
+      }
+    },
+    "clariah:accessLevel": {
+      "enum": [
+        "open",
+        "login",
+        "restricted"
+      ]
+    },
+    "conditionsOfAccess": {
+      "type": "string"
+    },
+    "dateModified": {
+      "type": "string",
+      "format": "date"
+    },
+    "sdDatePublished": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "object",
+      "properties": {
+        "audienceType": {
+          "type": "string"
+        }
+      }
+    },
+    "featureList": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "softwareHelp": {
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "contactPoint": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "contactType": {
+          "type": "string"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "email"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ]
+        }
+      ]
+    },
+    "clariah:serviceStatus": {
+      "enum": [
+        "production",
+        "beta",
+        "experimental",
+        "planned",
+        "retired"
+      ]
+    },
+    "isBasedOn": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "clariah:providesAccessTo": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "@type",
+          "name"
+        ],
+        "properties": {
+          "@type": {
+            "const": "Dataset"
+          },
+          "@id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "dcterms:accessRights": {
+            "type": "string",
+            "pattern": "^http://publications\\.europa\\.eu/resource/authority/access-right/"
+          },
+          "license": {
+            "type": "string"
+          },
+          "sameAs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "hasPart": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "additionalType",
+          "name"
+        ],
+        "properties": {
+          "additionalType": {
+            "enum": [
+              "clariah:ComponentTool",
+              "clariah:InfrastructureService",
+              "clariah:AssistantService"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "clariah:workflows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "@type",
+          "name"
+        ],
+        "properties": {
+          "@type": {
+            "const": "HowTo"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "clariah:workflowStatus": {
+            "enum": [
+              "Fully supported",
+              "Partially supported",
+              "Aspirational"
+            ]
+          }
+        }
+      }
+    },
+    "clariah:mcpServer": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "transport"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "transport": {
+            "enum": [
+              "stdio",
+              "streamable-http"
+            ]
+          },
+          "endpoint": {
+            "type": "string",
+            "format": "uri"
+          },
+          "codeRepository": {
+            "type": "string",
+            "format": "uri"
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "transport": {
+              "const": "streamable-http"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "endpoint"
+          ]
+        }
+      }
+    },
+    "potentialAction": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "@type",
+          "target"
+        ],
+        "properties": {
+          "@type": {
+            "const": "AskAction"
+          }
+        }
+      }
+    },
+    "funding": {
+      "type": "array"
+    }
+  }
+}

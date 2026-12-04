@@ -1,0 +1,179 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { data, resolve, facilityRelations } from '../../lib/data';
+import { facilityLd } from '../../lib/jsonld';
+import { getProfile, publishedProfile, accessRightLabel } from '../../lib/profiles';
+import { formatDate, url } from '../../lib/base';
+
+export async function getStaticPaths() {
+  const d = await data();
+  return d.facilities.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const f = item.data;
+const d = await data();
+const profile = getProfile(item.id);
+const hosts = resolve(d.maps.organisations, f.hosts);
+const rel = await facilityRelations(item.id);
+
+// The profile is authoritative where it exists; otherwise the website's own entry.
+const description = profile?.description ?? f.summary;
+const features = profile?.featureList ?? f.can_do;
+const access = profile?.['clariah:accessLevel'] ?? f.access;
+const accessLabels = { open: 'Open access', login: 'Free, with login', restricted: 'Access on request' } as const;
+const parts = profile?.hasPart ?? [];
+const groups = [
+  ['clariah:ComponentTool', 'Tools in the environment'],
+  ['clariah:InfrastructureService', 'Services behind it'],
+  ['clariah:AssistantService', 'Assistant'],
+] as const;
+const collections = profile?.['clariah:providesAccessTo'] ?? [];
+const workflows = profile?.['clariah:workflows'] ?? [];
+const mcp = profile?.['clariah:mcpServer'] ?? [];
+const assistant = profile?.potentialAction?.[0];
+const software = [...new Set([...(profile?.isBasedOn ?? []), ...f.software])];
+const statusLabel = { experimental: 'Experimental', planned: 'Planned', beta: 'Beta', retired: 'Retired' } as Record<string, string>;
+const wfClass = (s?: string) => (s === 'Fully supported' ? 'ok' : s === 'Partially supported' ? 'partial' : 'aspirational');
+---
+<BaseLayout title={profile?.name ?? f.name} description={description} sidebar={false}>
+  <JsonLd data={facilityLd(item)} slot="head" />
+  {profile && <script type="application/ld+json" slot="head" set:html={JSON.stringify(publishedProfile(profile)).replace(/</g, '\\u003c')} />}
+
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('facilities/')}>Core facilities</a></nav>
+  <h1>{profile?.name ?? f.name}</h1>
+  <p class="lead">{description}</p>
+
+  <dl class="facts">
+    <div><dt>Hosted by</dt><dd>{f.host_note ?? (profile?.provider.name ?? hosts.map((h) => h.data.name).join(', '))}</dd></div>
+    {access && <div><dt>Access</dt><dd><span class:list={['access', access]}>{accessLabels[access]}</span></dd></div>}
+    {(profile?.audience?.audienceType ?? f.domain) && <div><dt>For</dt><dd>{profile?.audience?.audienceType ?? f.domain}</dd></div>}
+    {profile?.['clariah:serviceStatus'] && <div><dt>Status</dt><dd>{profile['clariah:serviceStatus']}</dd></div>}
+  </dl>
+
+  <div class="btn-row">
+    <a class="btn btn-primary" href={profile?.url ?? f.url}>Go to {f.name}</a>
+    {profile?.softwareHelp && <a class="btn btn-outline" href={profile.softwareHelp.url}>Documentation</a>}
+    {assistant && <a class="btn btn-outline" href={assistant.target}>{assistant.name ?? 'Ask a question'}</a>}
+    {profile?.contactPoint?.url && <a class="btn btn-outline" href={profile.contactPoint.url}>Contact</a>}
+  </div>
+
+  <section>
+    <h2>What you can do</h2>
+    <ul class="features">{features.map((x) => <li>{x}</li>)}</ul>
+    {profile?.conditionsOfAccess && (
+      <div class="callout"><h3>Who can use it</h3><p>{profile.conditionsOfAccess}</p></div>
+    )}
+  </section>
+
+  {collections.length > 0 && (
+    <section>
+      <h2>Collections</h2>
+      <ul class="collections">
+        {collections.map((c) => (
+          <li>
+            <div class="c-head">
+              {c.url ? <a href={c.url}>{c.name}</a> : <strong>{c.name}</strong>}
+              {accessRightLabel(c['dcterms:accessRights']) && <span class:list={['access', accessRightLabel(c['dcterms:accessRights']) === 'Open' ? 'open' : 'restricted']}>{accessRightLabel(c['dcterms:accessRights'])}</span>}
+            </div>
+            {c.description && <p>{c.description}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {parts.length > 0 && groups.map(([type, label]) => {
+    const list = parts.filter((p) => p.additionalType === type);
+    return list.length > 0 && (
+      <section>
+        <h2>{label}</h2>
+        <ul class="parts">
+          {list.map((p) => (
+            <li>
+              <div class="p-head">
+                {p.url ? <a href={p.url}>{p.name}</a> : <strong>{p.name}</strong>}
+                {p['clariah:serviceStatus'] && <span class="status">{statusLabel[p['clariah:serviceStatus']] ?? p['clariah:serviceStatus']}</span>}
+              </div>
+              {p.description && <p>{p.description}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  })}
+
+  {workflows.length > 0 && (
+    <section>
+      <h2>Research workflows</h2>
+      <p class="muted">Typical ways researchers combine the tools, sometimes together with other facilities such as SANE or a data repository.</p>
+      <ul class="workflows">
+        {workflows.map((w) => (
+          <li>
+            <div class="p-head">
+              {w.url ? <a href={w.url}>{w.name}</a> : <strong>{w.name}</strong>}
+              {w['clariah:workflowStatus'] && <span class:list={['wf', wfClass(w['clariah:workflowStatus'])]}>{w['clariah:workflowStatus']}</span>}
+            </div>
+            {w.description && <p>{w.description}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {(rel.projects.length > 0 || software.length > 0 || mcp.length > 0) && (
+    <section>
+      <h2>In the infrastructure</h2>
+      <dl class="infra">
+        {rel.projects.length > 0 && <div><dt>Developed in</dt><dd>{rel.projects.map((p, i) => <>{i > 0 && ', '}<a href={url(`projects/${p.id}/`)}>{p.data.acronym ?? p.data.title}</a></>)}</dd></div>}
+        {software.length > 0 && <div><dt>Software (CLARIAH Tool Store)</dt><dd>{software.map((s, i) => <>{i > 0 && ', '}<a href={s}>{s.replace('https://tools.clariah.nl/', '')}</a></>)}</dd></div>}
+        {mcp.length > 0 && (
+          <div><dt>For AI assistants (MCP)</dt><dd>{mcp.map((m) => (
+            <span class="mcp">{m.endpoint ? <a href={m.endpoint}>{m.name}</a> : m.codeRepository ? <a href={m.codeRepository}>{m.name}</a> : m.name} <span class="muted">({m.transport}{m.tools?.length ? `: ${m.tools.join(', ')}` : ''})</span></span>
+          ))}</dd></div>
+        )}
+      </dl>
+    </section>
+  )}
+
+  <aside class="provenance">
+    {profile ? (
+      <p>
+        This description is maintained by the facility itself, in its
+        <a href={url(`facilities/${item.id}/profile.json`)}>CLARIAH Facility Profile</a>
+        (last reviewed {formatDate(new Date(profile.dateModified))}). The CLARIAH website only adds portfolio context.
+      </p>
+    ) : (
+      <p>This description is maintained by CLARIAH-NL. The facility does not yet publish a CLARIAH Facility Profile.</p>
+    )}
+  </aside>
+</BaseLayout>
+
+<style>
+  .facts {
+    display: grid; gap: 0.75rem 2rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    background: var(--surface); border-radius: var(--radius); padding: 1.1rem 1.3rem; margin: 0 0 1rem;
+  }
+  .facts dt, .infra dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+  .facts dd, .infra dd { margin: 0.15rem 0 0; font-weight: 600; color: var(--navy); }
+  .access { font-size: 0.75rem; font-weight: 700; padding: 0.2em 0.6em; border-radius: 4px; white-space: nowrap; }
+  .access.open { background: #e3f4ea; color: #1a6b38; }
+  .access.login { background: #fff4d6; color: #7a5600; }
+  .access.restricted { background: #fde8ef; color: #a5163f; }
+  .features { padding-left: 1.2rem; }
+  .features li { margin-bottom: 0.35rem; }
+  .collections, .parts, .workflows { list-style: none; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .collections li, .parts li, .workflows li { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem 1.1rem; background: #fff; }
+  .collections p, .parts p, .workflows p { margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+  .c-head, .p-head { display: flex; gap: 0.5rem; align-items: baseline; justify-content: space-between; flex-wrap: wrap; font-weight: 600; }
+  .status { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.15em 0.5em; border-radius: 4px; background: #fff4d6; color: #7a5600; }
+  .wf { font-size: 0.7rem; font-weight: 700; padding: 0.15em 0.5em; border-radius: 4px; white-space: nowrap; }
+  .wf.ok { background: #e3f4ea; color: #1a6b38; }
+  .wf.partial { background: #fff4d6; color: #7a5600; }
+  .wf.aspirational { background: #eceef4; color: var(--muted); }
+  .muted { color: var(--muted); font-weight: 400; }
+  .infra { display: grid; gap: 0.9rem; }
+  .mcp { display: block; }
+  .provenance { margin-top: 3rem; padding: 1rem 1.2rem; border-left: 4px solid var(--teal); background: #effaf7; border-radius: 0 var(--radius) var(--radius) 0; font-size: 0.92rem; }
+  .provenance p { margin: 0; }
+</style>

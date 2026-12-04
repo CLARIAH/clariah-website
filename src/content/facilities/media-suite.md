@@ -6,6 +6,7 @@ access: login
 same_as: ["https://mediasuite.clariah.nl/vocab#MediaSuite"]
 software: ["https://tools.clariah.nl/mediasuite-website"]
 last_reviewed: 2026-12-04
+profile: "https://raw.githubusercontent.com/roelandordelman/mediasuite-knowledge-base/main/profile/clariah-facility.json"
 category: thematic
 hosts: [nisv]
 domain: "Media and audiovisual research"

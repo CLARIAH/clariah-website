@@ -4,6 +4,7 @@ import JsonLd from '../components/JsonLd.astro';
 import { data, resolve, facilityRelations, orgLabel } from '../lib/data';
 import { facilityLd } from '../lib/jsonld';
 import { url } from '../lib/base';
+import { getProfile } from '../lib/profiles';
 
 const facilityCategories = {
   thematic: { label: 'Thematic facilities', text: 'Services built around the collections and methods of a research domain.' },
@@ -29,6 +30,7 @@ const facilities = await Promise.all(
     f,
     hosts: resolve(d.maps.organisations, f.data.hosts),
     rel: await facilityRelations(f.id),
+    profile: getProfile(f.id),
   }))
 );
 ---
@@ -54,7 +56,7 @@ const facilities = await Promise.all(
       <h2>{c.label}</h2>
       <p class="cat-text">{c.text}</p>
       <ul class="tiles">
-        {facilities.filter(({ f }) => f.data.category === k).map(({ f, hosts, rel }) => (
+        {facilities.filter(({ f }) => f.data.category === k).map(({ f, hosts, rel, profile }) => (
           <li class="tile" id={f.id} data-acts={f.data.activities.join(' ')}>
             <div class="tile-head">
               {f.data.logo && <img src={url(f.data.logo)} alt="" />}
@@ -65,15 +67,19 @@ const facilities = await Promise.all(
             </div>
             <div class="badges">
               {f.data.domain && <span class="tag">{f.data.domain}</span>}
-              {f.data.access && <span class:list={['access', f.data.access]}>{accessLabels[f.data.access]}</span>}
+              {(profile?.['clariah:accessLevel'] ?? f.data.access) && <span class:list={['access', profile?.['clariah:accessLevel'] ?? f.data.access]}>{accessLabels[(profile?.['clariah:accessLevel'] ?? f.data.access)!]}</span>}
+              {profile && <span class="profiled" title="Described by the facility itself (CLARIAH Facility Profile)">Facility profile</span>}
             </div>
             <p class="summary">{f.data.summary}</p>
             <p class="cando-label">What you can do</p>
-            <ul class="cando">{f.data.can_do.map((c) => <li>{c}</li>)}</ul>
+            <ul class="cando">{(profile?.featureList ?? f.data.can_do).slice(0, 4).map((c) => <li>{c}</li>)}</ul>
             {rel.projects.length > 0 && (
               <p class="built">Developed in: {rel.projects.map((p, i) => <>{i > 0 && ', '}<a href={url(`projects/${p.id}/`)}>{p.data.acronym ?? p.data.title}</a></>)}</p>
             )}
-            <a class="go" href={f.data.url} target="_blank" rel="noopener noreferrer">Go to {f.data.name} <span aria-hidden="true">↗</span></a>
+            <div class="links">
+              <a class="go" href={url(`facilities/${f.id}/`)}>More about {f.data.name} →</a>
+              <a class="ext-go" href={f.data.url} target="_blank" rel="noopener noreferrer">Go to site <span aria-hidden="true">↗</span></a>
+            </div>
           </li>
         ))}
       </ul>
@@ -139,6 +145,9 @@ const facilities = await Promise.all(
   .cando li { margin-bottom: 0.25rem; }
   .tile { scroll-margin-top: 90px; }
   .built { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--muted); }
+  .profiled { font-size: 0.72rem; font-weight: 700; padding: 0.2em 0.6em; border-radius: 4px; background: #e6f7f4; color: #0b7a6b; }
+  .links { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 0.4rem; }
+  .ext-go { font-size: 0.9rem; text-decoration: none; }
   .go { font-weight: 600; text-decoration: none; margin-top: 0.4rem; }
   .go:hover { text-decoration: underline; }
 </style>

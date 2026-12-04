@@ -4,6 +4,7 @@ import { data, resolve, orgLabel, themeProjects } from '../lib/data';
 import { abs } from '../lib/jsonld';
 import { site } from '../data/site';
 import { formatDate, formatRange, isUpcoming } from '../lib/base';
+import { getProfile } from '../lib/profiles';
 
 const strip = (md = '') => md.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\n{3,}/g, '\n\n').trim();
 
@@ -53,7 +54,17 @@ export const GET: APIRoute = async () => {
   L.push('## Core facilities', '');
   for (const f of d.facilities) {
     const acc = { open: 'open access', login: 'free, with login', restricted: 'access on request' }[f.data.access ?? ''] ;
-    L.push(`### ${f.data.name}`, '', `Host: ${f.data.host_note ?? org(f.data.hosts)} · URL: ${f.data.url}${acc ? ` · Access: ${acc}` : ''}${f.data.activities.length ? ` · Activities (TaDiRaH): ${f.data.activities.join(', ')}` : ''}`, '', f.data.summary, '', 'What researchers can do:', ...f.data.can_do.map((c) => `- ${c}`), '');
+    L.push(`### ${f.data.name}`, '', `Host: ${f.data.host_note ?? org(f.data.hosts)} · URL: ${f.data.url}${acc ? ` · Access: ${acc}` : ''}${f.data.activities.length ? ` · Activities (TaDiRaH): ${f.data.activities.join(', ')}` : ''}`, '', f.data.summary, '', 'What researchers can do:', ...(getProfile(f.id)?.featureList ?? f.data.can_do).map((c) => `- ${c}`), '');
+    const prof = getProfile(f.id);
+    if (prof) {
+      L.push(`Details (from the facility's own CLARIAH Facility Profile, reviewed ${prof.dateModified}): ${abs(`facilities/${f.id}/`)}`);
+      if (prof.conditionsOfAccess) L.push(`Access: ${prof.conditionsOfAccess}`);
+      if (prof['clariah:providesAccessTo']?.length) L.push(`Collections: ${prof['clariah:providesAccessTo'].map((c) => c.name).join('; ')}`);
+      if (prof.hasPart?.length) L.push(`Components: ${prof.hasPart.map((p) => p.name).join('; ')}`);
+      if (prof['clariah:workflows']?.length) L.push(`Research workflows: ${prof['clariah:workflows'].map((w) => w.name).join('; ')}`);
+      if (prof['clariah:mcpServer']?.length) L.push(`MCP servers: ${prof['clariah:mcpServer'].map((m) => `${m.name} (${m.transport})`).join('; ')}`);
+      L.push('');
+    }
   }
 
   L.push('## Upcoming events', '');

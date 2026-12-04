@@ -37,6 +37,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Refresh CLARIAH Facility Profiles from the facilities themselves. If a profile is
+      # unreachable or invalid, the last valid copy in src/data/profiles/ is used.
+      - name: Harvest facility profiles
+        run: |
+          pip install --quiet jsonschema
+          python3 scripts/harvest_profiles.py || echo "Profile harvest reported problems; using cached profiles"
+
       - name: Build site
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
