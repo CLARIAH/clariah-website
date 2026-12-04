@@ -4,7 +4,8 @@ name: "Name of the facility"
 kind: research-environment    # research-environment | infrastructure-service | repository | catalogue | dataset
 activities: [analyzing]       # TaDiRaH: capturing | creating | enriching | analyzing | interpreting | storing | disseminating
 access: open                  # optional: open | login | restricted
-same_as: []                   # optional: same entity elsewhere (knowledge base URI, tools.clariah.nl, SSH Open Marketplace)
+same_as: []                   # optional: the same facility elsewhere (e.g. its own knowledge base URI)
+software: []                  # optional: tools.clariah.nl entries it runs on, e.g. https://tools.clariah.nl/galahad
 status: active                # draft | active | deprecated | retired
 last_reviewed: 2026-12-04
 category: thematic            # thematic | generic | discovery

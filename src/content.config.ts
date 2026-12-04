@@ -70,7 +70,8 @@ const facilities = defineCollection({
     category: z.enum(['thematic', 'generic', 'discovery']),
     activities: z.array(z.enum(activities)).default([]), // TaDiRaH top concepts
     access: z.enum(['open', 'login', 'restricted']).optional(), // ↔ DCAT-AP access-right PUBLIC / RESTRICTED / NON_PUBLIC
-    same_as: z.array(z.string().url()).default([]), // same entity elsewhere: knowledge base URI, tools.clariah.nl, SSH Open Marketplace, NDE
+    same_as: z.array(z.string().url()).default([]), // the SAME entity elsewhere, e.g. the facility's own knowledge base URI
+    software: z.array(z.string().url()).default([]), // software it runs on: tools.clariah.nl entries (codemeta) → schema:isBasedOn
     hosts: z.array(reference('organisations')).default([]),
     host_note: z.string().optional(), // shown instead of host names when set
     domain: z.string().optional(),

@@ -122,7 +122,8 @@ Projects point to themes (`projects.themes`). A theme page lists the projects th
 | `kind` | enum | `@type` + `additionalType` | `research-environment` (SoftwareApplication + `clariah:ResearchEnvironment`), `infrastructure-service` (WebAPI + `clariah:InfrastructureService`), `repository` / `catalogue` (DataCatalog), `dataset` (Dataset) |
 | `activities` | enum[] | `keywords` (DefinedTerm, TaDiRaH URI) | TaDiRaH top concepts: capturing, creating, enriching, analyzing, interpreting, storing, disseminating. Drives the "What do you want to do?" filter |
 | `access` | enum? | `conditionsOfAccess`, `usageInfo` (EU access-right URI) | `open`, `login`, `restricted` (DCAT-AP access-right vocabulary) |
-| `same_as` | url[] | `sameAs` | the same entity elsewhere: knowledge base URI (e.g. `ms:MediaSuite`), tools.clariah.nl, SSH Open Marketplace, NDE |
+| `same_as` | url[] | `sameAs` | the *same* facility elsewhere, e.g. its knowledge base URI (`ms:MediaSuite`) |
+| `software` | url[] | `isBasedOn` | the software the facility runs on, as registered in tools.clariah.nl (codemeta, harvested from source repositories). A facility is a service, not the source code, so this is not `sameAs` |
 | `category` | enum | — | `thematic`, `generic`, `discovery` |
 | `hosts` | ref[] → organisations | `provider` | |
 | `domain` | string? | `audience` / `about` | e.g. "Media and audiovisual research" |

@@ -167,6 +167,7 @@ export function facilityLd(f: CollectionEntry<'facilities'>) {
     description: d.summary,
     url: d.url,
     sameAs: d.same_as,
+    isBasedOn: d.software,
     dateModified: ymdOpt(d.last_reviewed),
     keywords: d.activities.map((a) => ({
       '@type': 'DefinedTerm',
