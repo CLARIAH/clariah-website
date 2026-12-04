@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import { url } from '../lib/base';
+
+const dataTypes = [
+  {
+    title: 'Language and speech',
+    text: 'Corpora of written and spoken Dutch and other languages for linguistic and textual research, from the collections of the Meertens Institute, the Huygens Institute, the Dutch Language Institute and DANS.',
+  },
+  {
+    title: 'Socio-economic history',
+    text: 'Data from the historical archives of governments, companies, trade unions and civil society, and from population registers, censuses, and baptism and marriage records, many available as Linked Open Data.',
+  },
+  {
+    title: 'Audiovisual',
+    text: 'Film, television, radio, photos, vlogs and recorded interviews from the Netherlands Institute for Sound & Vision, Eye Filmmuseum, DANS oral history collections and Open Images.',
+  },
+  {
+    title: 'Text',
+    text: 'Texts from literary studies, history, philosophy, theology and religious studies, from the Dead Sea Scrolls to social media posts about recent events.',
+  },
+];
+---
+<BaseLayout title="Tools, Data & Learn" description="What CLARIAH offers: tools, datasets and learning materials for research in the arts and humanities.">
+  <h1>Tools, Data &amp; Learn</h1>
+  <p class="lead">
+    CLARIAH develops, facilitates and stimulates the use of digital resources for the humanities. This page
+    gives an overview of what is available and where to find it.
+  </p>
+
+  <nav class="jump" aria-label="On this page">
+    <a href="#tools"><img src={url('images/brand/Tools.png')} alt="" width="40" height="40" />Tools</a>
+    <a href="#data"><img src={url('images/brand/Data.png')} alt="" width="40" height="40" />Data</a>
+    <a href="#learn"><img src={url('images/brand/Learn.png')} alt="" width="40" height="40" />Learn</a>
+    <a href="#documents"><span class="doc-icon" aria-hidden="true">📄</span>Documents</a>
+  </nav>
+
+  <section id="tools" class="prose">
+    <h2>Tools</h2>
+    <p>
+      Software and services to digitise, annotate, analyse and present research data. With CLARIAH tools you can:
+    </p>
+    <ul>
+      <li>carry out research tasks faster, more efficiently and more accurately;</li>
+      <li>search, edit, analyse and present large amounts of data;</li>
+      <li>ask research questions that could not be answered before.</li>
+    </ul>
+    <p>
+      Examples are the <a href="https://mediasuite.clariah.nl/">CLARIAH Media Suite</a> for exploring and
+      annotating audiovisual collections, tools for automatic speech recognition, text analysis and
+      OCR correction, and services for publishing and linking data. Much of the software is open source and
+      available on <a href={site.github}>GitHub</a>.
+    </p>
+  </section>
+
+  <section id="data">
+    <div class="prose">
+      <h2>Data</h2>
+      <p>
+        CLARIAH creates, annotates and shares datasets for researchers in the humanities and parts of the social
+        sciences. With CLARIAH data you can explore source material, kick-start exploratory research, link and
+        enrich datasets, and create and share new ones.
+      </p>
+    </div>
+    <ul class="data-grid">
+      {dataTypes.map((d) => (
+        <li><h3>{d.title}</h3><p>{d.text}</p></li>
+      ))}
+    </ul>
+    <p>
+      Looking for heritage datasets? The <a href="https://datasetregister.netwerkdigitaalerfgoed.nl/search.php?lang=en">Dataset Register</a>
+      of the Dutch Digital Heritage Network (NDE) lists datasets from Dutch heritage institutions.
+    </p>
+  </section>
+
+  <section id="learn" class="prose">
+    <h2>Learn</h2>
+    <p>
+      Instruction and support for using CLARIAH resources, and materials for teaching. Learn how to find the right
+      resources and work with them more effectively, bring tools and data into your teaching, and find use cases
+      for inspiration.
+    </p>
+    <ul>
+      <li><a href={url('learn/')}>Education</a>: teaching with CLARIAH data and tools</li>
+      <li><a href={url('learn/summer-school/')}>Summer School</a>: a yearly hands-on programme in digital heritage and humanities</li>
+      <li><a href={url('fellows/')}>Fellowships</a>: time and funding to use CLARIAH in your research or teaching</li>
+      <li><a href="https://mediasuite.clariah.nl/learn/subject-tutorials">Media Suite subject tutorials</a></li>
+    </ul>
+  </section>
+
+  <section id="documents" class="callout">
+    <h2>Documents</h2>
+    <p>
+      Reports, tutorials, teaching materials, presentations and other publications of CLARIAH-NL are collected in
+      the CLARIAH community on Zenodo, an open repository where every document gets a permanent link (DOI).
+    </p>
+    <a class="btn btn-primary" href={site.zenodo}>CLARIAH-NL on Zenodo</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 1rem; }
+  .jump a {
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1rem 0.4rem 0.45rem;
+    border: 1px solid var(--border); border-radius: 999px; text-decoration: none; font-weight: 600; color: var(--navy);
+  }
+  .jump a:hover { border-color: var(--blue); color: var(--blue); }
+  .jump img { width: 32px; height: 32px; }
+  .doc-icon { width: 32px; height: 32px; display: grid; place-items: center; }
+  section { scroll-margin-top: 90px; }
+  .data-grid { list-style: none; padding: 0; margin: 1rem 0 1.5rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .data-grid li { padding: 1rem 1.2rem; background: var(--surface); border-radius: var(--radius); }
+  .data-grid h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+  .data-grid p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+  .callout h2 { margin-top: 0; }
+</style>

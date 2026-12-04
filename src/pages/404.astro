@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/base';
+---
+<BaseLayout title="Page not found" sidebar={false}>
+  <h1>Page not found</h1>
+  <p class="lead">This page does not exist (anymore). The CLARIAH-NL website was recently redesigned, so some old addresses have changed.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href={url('')}>Go to the home page</a>
+    <a class="btn btn-outline" href={url('news/')}>News</a>
+    <a class="btn btn-outline" href={url('events/')}>Events</a>
+  </div>
+</BaseLayout>

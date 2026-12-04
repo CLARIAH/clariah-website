@@ -1,0 +1,11 @@
+---
+// CLARIAH icon as inline SVG (traced from the official icon).
+interface Props { size?: number; inverted?: boolean; }
+const { size = 32, inverted = false } = Astro.props;
+const circle = inverted ? '#ffffff' : '#2350ff';
+const mark = inverted ? '#000c48' : '#ffffff';
+---
+<svg width={size} height={size} viewBox="0 0 946 946" aria-hidden="true" focusable="false">
+  <circle cx="473" cy="473" r="466" fill={circle} />
+  <path fill={mark} d="M273 341 633 155v243L273 584zM301 615l250-128 82 41v262z" />
+</svg>

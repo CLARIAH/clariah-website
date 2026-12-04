@@ -1,0 +1,20 @@
+---
+import type { NewsEntry } from '../lib/collections';
+import { formatDate, url } from '../lib/base';
+import Logo from './Logo.astro';
+interface Props { item: NewsEntry; }
+const { item } = Astro.props;
+const d = item.data;
+---
+<article class="card">
+  {d.image ? (
+    <div class="card-img"><img src={url(d.image)} alt={d.image_alt ?? ''} loading="lazy" /></div>
+  ) : (
+    <div class="card-img placeholder"><Logo size={56} inverted /></div>
+  )}
+  <div class="card-body">
+    <div class="meta"><time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date)}</time></div>
+    <h3><a href={url(`news/${item.id}/`)}>{d.title}</a></h3>
+    {d.description && <p>{d.description}</p>}
+  </div>
+</article>

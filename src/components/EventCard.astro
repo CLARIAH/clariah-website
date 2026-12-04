@@ -1,0 +1,32 @@
+---
+import type { EventEntry } from '../lib/collections';
+import { formatRange, isUpcoming, url } from '../lib/base';
+import Logo from './Logo.astro';
+interface Props { item: EventEntry; }
+const { item } = Astro.props;
+const d = item.data;
+const past = !isUpcoming(d.date, d.end_date);
+---
+<article class:list={['card', 'event-card', { past }]}>
+  {d.image ? (
+    <div class="card-img"><img src={url(d.image)} alt={d.image_alt ?? ''} loading="lazy" /></div>
+  ) : (
+    <div class="card-img placeholder"><Logo size={56} inverted /></div>
+  )}
+  <div class="card-body">
+    <div class="meta">
+      <time datetime={d.date.toISOString().slice(0, 10)}><strong>{formatRange(d.date, d.end_date)}</strong></time>
+      {d.time && <span>{d.time}</span>}
+    </div>
+    <h3><a href={url(`events/${item.id}/`)}>{d.title}</a></h3>
+    {d.location && <p class="loc">{d.location}</p>}
+    <div>
+      {d.organiser === 'partner' ? <span class="tag partner">Partner event</span> : <span class="tag">CLARIAH event</span>}
+    </div>
+  </div>
+</article>
+
+<style>
+  .loc { font-size: 0.9rem; }
+  .event-card.past .card-img img { filter: grayscale(0.4); opacity: 0.9; }
+</style>

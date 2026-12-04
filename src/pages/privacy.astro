@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import { url } from '../lib/base';
+---
+<BaseLayout title="Privacy" description="How CLARIAH-NL handles personal data." sidebar={false}>
+  <div class="prose">
+    <h1>Privacy</h1>
+    <p class="lead">This website does not use cookies, tracking or analytics, and does not load content from third parties.</p>
+
+    <h2>Newsletter</h2>
+    <p>
+      If you <a href={url('newsletter/')}>subscribe to the newsletter</a>, we process the details you provide yourself:
+      your e-mail address, first name and last name, and optionally your salutation, affiliation and fields of interest.
+      We use these details only to send you the newsletter. We do not share them with others. When you unsubscribe,
+      your details are removed straight away.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      You can unsubscribe through the link at the bottom of every newsletter. To view, correct or delete your details,
+      or if you have a question about privacy, e-mail <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+    </p>
+
+    <h2>Links to other websites</h2>
+    <p>
+      This website links to other websites, such as those of our partners. They open in a new window and have their own
+      privacy policies.
+    </p>
+  </div>
+</BaseLayout>

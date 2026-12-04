@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { newsletters } from '../data/newsletters';
+import { url } from '../lib/base';
+---
+<BaseLayout title="Newsletter" description="Subscribe to the CLARIAH-NL newsletter and read previous editions.">
+  <h1>Newsletter</h1>
+  <p class="lead">
+    About once a month, the CLARIAH-NL newsletter brings you news from the infrastructure, upcoming events,
+    calls and stories from the community.
+  </p>
+
+  <section class="subscribe" aria-labelledby="sub">
+    <h2 id="sub">Subscribe</h2>
+    <!-- Form posts to the CLARIAH mailing service (same form as on the old clariah.nl). -->
+    <form method="post" action="https://clariah.email-provider.eu/subscribe/post/index.php" accept-charset="utf-8">
+      <input type="hidden" name="next" value="" />
+      <input type="hidden" name="a" value="4olzg7aznf" />
+      <input type="hidden" name="l" value="vsxq4akqhr" />
+      <div class="field full">
+        <label for="nl-email">E-mail address <span aria-hidden="true">*</span></label>
+        <input id="nl-email" name="tWMn3RH5UC" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="nl-salutation">Salutation <span aria-hidden="true">*</span></label>
+        <select id="nl-salutation" name="rqi5QyuEMZ" required>
+          <option value="">Make a choice</option>
+          <option value="1">Mrs.</option>
+          <option value="2">Mr.</option>
+          <option value="3">Prefer not to say</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="nl-first">First name <span aria-hidden="true">*</span></label>
+        <input id="nl-first" name="tr8ndHTKBt" type="text" autocomplete="given-name" required />
+      </div>
+      <div class="field small">
+        <label for="nl-prefix">Prefix</label>
+        <input id="nl-prefix" name="jIFXFVcPhS" type="text" placeholder="e.g. van der" />
+      </div>
+      <div class="field">
+        <label for="nl-last">Last name <span aria-hidden="true">*</span></label>
+        <input id="nl-last" name="Y3BtJ99Ond" type="text" autocomplete="family-name" required />
+      </div>
+      <div class="field full">
+        <label for="nl-org">Affiliation / organisation</label>
+        <input id="nl-org" name="Rb14SZ0Sxh" type="text" autocomplete="organization" />
+      </div>
+      <div class="field full">
+        <label for="nl-interest">Fields of interest</label>
+        <input id="nl-interest" name="6axv8gcKIn" type="text" />
+      </div>
+      <!-- Spam trap: must stay empty -->
+      <input type="email" name="email" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap" />
+      <div class="field full">
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+        <p class="small-print">
+          We only use your details to send the newsletter. You can unsubscribe at any time.
+          See our <a href={url('privacy/')}>privacy statement</a>.
+        </p>
+      </div>
+    </form>
+  </section>
+
+  <section aria-labelledby="archive">
+    <h2 id="archive">Previous editions</h2>
+    <ul class="archive">
+      {newsletters.map((n) => (
+        <li><a href={n.href.startsWith('/') ? url(n.href) : n.href} target="_blank" rel="noopener noreferrer">{n.title}</a>{n.href.endsWith('.pdf') && <span class="pdf">PDF</span>}</li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .subscribe { background: var(--surface); border-radius: var(--radius); padding: 1.5rem; margin: 2rem 0; }
+  .subscribe h2 { margin-top: 0; }
+  form { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field { display: flex; flex-direction: column; gap: 0.3rem; }
+  .field.full { grid-column: 1 / -1; }
+  @media (max-width: 600px) { form { grid-template-columns: 1fr; } }
+  label { font-weight: 600; font-size: 0.92rem; color: var(--navy); }
+  input, select {
+    font: inherit; font-size: 1rem; padding: 0.6rem 0.75rem; border: 1px solid #c4c9dd; border-radius: 8px; background: #fff;
+  }
+  input:focus, select:focus { border-color: var(--blue); outline: 2px solid var(--blue-soft); }
+  .trap { position: absolute; left: -9999px; }
+  button { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+  .small-print { font-size: 0.85rem; color: var(--muted); margin: 0.5rem 0 0; }
+  .archive { columns: 2 220px; padding-left: 1.2rem; }
+  .archive li { margin-bottom: 0.4rem; break-inside: avoid; }
+  .pdf { font-size: 0.7rem; font-weight: 700; color: var(--muted); border: 1px solid var(--border); border-radius: 3px; padding: 0 0.3em; margin-left: 0.4em; }
+</style>

@@ -1,0 +1,129 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import { url } from '../lib/base';
+
+const fellows = (await getCollection('fellows')).sort(
+  (a, b) => b.data.year - a.data.year || a.data.name.localeCompare(b.data.name)
+);
+const withContent = await Promise.all(fellows.map(async (f) => ({ f, Content: (await render(f)).Content })));
+const years = [...new Set(fellows.map((f) => f.data.year))];
+---
+<BaseLayout title="Fellows" description="CLARIAH Fellowships give researchers and lecturers at Dutch institutions time and funding to work with CLARIAH data, tools and services.">
+  <h1>CLARIAH Fellowships</h1>
+  <p class="lead">
+    CLARIAH Fellowships give researchers and lecturers at Dutch institutions the time and funding to work with
+    CLARIAH data, tools and services in their own research or teaching. In return, fellows help us improve the
+    infrastructure: their experience feeds into requirements, tutorials and documentation that make CLARIAH
+    easier to use for everyone.
+  </p>
+
+  <div class="callout">
+    <p class="label">Next call</p>
+    <h2>The next call will open in February</h2>
+    <p>Dates, budget and proposal templates will be published with the call. Until then, the 2026 call gives a good idea of what to expect.</p>
+    <a class="btn btn-primary" href={url('news/clariah-fellowship-call-2026/')}>Read the 2026 call</a>
+  </div>
+
+  <section>
+    <h2>Our fellows</h2>
+    {fellows.length === 0 ? (
+      <p class="notice">An overview of current and former fellows and their projects will appear here soon.</p>
+    ) : (
+      years.map((y) => (
+        <>
+          <h3 class="year">Fellows {y}</h3>
+          <ul class="fellows">
+            {withContent.filter(({ f }) => f.data.year === y).map(({ f, Content }) => (
+              <li class="fellow">
+                {f.data.photo && <img src={url(f.data.photo)} alt="" width="64" height="64" loading="lazy" />}
+                <div>
+                  <span class:list={['tag', { partner: f.data.type === 'teaching' }]}>{f.data.type === 'research' ? 'Research fellow' : 'Teaching fellow'}</span>
+                  <h4>{f.data.name}</h4>
+                  {f.data.affiliation && <p class="aff">{f.data.affiliation}</p>}
+                  <p class="project">{f.data.project}</p>
+                  <div class="desc"><Content /></div>
+                  {f.data.link && <a href={f.data.link}>Read more</a>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
+    )}
+  </section>
+
+  <div class="prose">
+    <h2>Two types of fellowship</h2>
+    <h3>Research Fellowship</h3>
+    <p>For researchers who want to answer an explicit research question using existing CLARIAH data, tools and/or services. You deliver:</p>
+    <ul>
+      <li>a research article, submitted for publication;</li>
+      <li>a presentation at a conference or peer workshop;</li>
+      <li>a list of requirements, such as user needs, wishes and bugs;</li>
+      <li>a web text, such as a blog post, data story or tutorial.</li>
+    </ul>
+    <h3>Teaching Fellowship</h3>
+    <p>For lecturers at a Dutch university who want to use CLARIAH data, tools and/or services in a bachelor's, master's or research master's course. You deliver:</p>
+    <ul>
+      <li>educational material, including a tutorial that follows the CLARIAH tutorial guidelines;</li>
+      <li>a teaching workshop for peers;</li>
+      <li>a list of requirements, such as user needs, wishes and bugs;</li>
+      <li>a blog post about the teaching experience.</li>
+    </ul>
+
+    <h2>At a glance</h2>
+    <ul>
+      <li><strong>Who can apply:</strong> anyone employed at a Dutch organisation eligible for NWO funding, on a contract that covers the full project period</li>
+      <li><strong>Funding:</strong> up to €20,000 per fellowship, covering up to two months of working time and small material costs</li>
+      <li><strong>Contribution from your organisation:</strong> one person-month in kind</li>
+      <li><strong>Duration:</strong> typically six months</li>
+      <li><strong>Language:</strong> proposals are written in English</li>
+    </ul>
+    <p><em>Conditions can change from year to year. The text of the current call always takes precedence.</em></p>
+
+    <h2>How to apply</h2>
+    <ol>
+      <li>Explore the overview of CLARIAH data, tools and services published with the call.</li>
+      <li>Contact the CLARIAH contact person for the data or tools you want to use. Your proposal should report on this consultation.</li>
+      <li>Write your proposal in English, using the Research or Teaching Fellowship template published with the call.</li>
+      <li>Submit your proposal via EasyChair before the deadline.</li>
+    </ol>
+
+    <h2>Previous calls</h2>
+    <ul>
+      <li><a href={url('news/clariah-fellowship-call-2026/')}>CLARIAH Fellowship Call 2026</a></li>
+      <li><a href={url('events/clariah-fellowship-call-2025/')}>CLARIAH Fellowship Call 2025</a></li>
+    </ul>
+
+    <h2>Resources</h2>
+    <ul>
+      <li><a href="https://zenodo.org/records/19202427">Tutorial guidelines</a> for Teaching Fellows</li>
+      <li><a href={site.zenodo}>CLARIAH community on Zenodo</a>: educational resources and tutorials</li>
+      <li><a href="https://mediasuite.clariah.nl/learn/subject-tutorials">CLARIAH Media Suite subject tutorials</a></li>
+    </ul>
+
+    <h2>About the fellowships</h2>
+    <p>
+      The fellowships are funded through <a href={url('about/strategy/#sshoc-nl')}>SSHOC-NL</a>, which connects
+      CLARIAH-NL with ODISSEI, the Open Data Infrastructure for Social Science and Economic Innovations. SSHOC-NL
+      plans at least one fellowship call each year until the end of 2028.
+    </p>
+    <h3>Questions?</h3>
+    <p>Contact Sabrina Sauer at <a href="mailto:info@clariah.nl">info@clariah.nl</a>.</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .callout .label { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; font-weight: 700; color: var(--accent); margin: 0; }
+  .callout h2 { margin: 0.25rem 0 0.5rem; }
+  .year { color: var(--muted); }
+  .fellows { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .fellow { display: flex; gap: 1rem; padding: 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); }
+  .fellow img { border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .fellow h4 { margin: 0.4rem 0 0; }
+  .aff { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .project { margin: 0.4rem 0; font-weight: 600; color: var(--navy); }
+  .desc :global(p) { margin: 0 0 0.5rem; font-size: 0.93rem; }
+</style>

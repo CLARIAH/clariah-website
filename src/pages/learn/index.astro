@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import { url } from '../../lib/base';
+---
+<BaseLayout title="Education" description="Teaching with CLARIAH: materials, tutorials, teaching fellowships and the Summer School.">
+  <h1>Education</h1>
+  <p class="lead">
+    CLARIAH wants every humanities student and lecturer to know which digital resources exist for their
+    questions, and how to use them. We support teaching with data and tools in bachelor's, master's and
+    research master's programmes.
+  </p>
+
+  <div class="tiles">
+    <a href={url('learn/summer-school/')}>
+      <h2>Summer School</h2>
+      <p>A yearly, hands-on programme in Digital Heritage and Humanities for advanced MA students, PhD candidates and researchers.</p>
+    </a>
+    <a href={url('fellows/')}>
+      <h2>Teaching Fellowships</h2>
+      <p>Funding and time for lecturers who want to use CLARIAH data and tools in a course.</p>
+    </a>
+    <a href={site.zenodo}>
+      <h2>Teaching materials</h2>
+      <p>Tutorials and educational resources from CLARIAH and its fellows, openly available on Zenodo.</p>
+    </a>
+    <a href="https://mediasuite.clariah.nl/learn/subject-tutorials">
+      <h2>Media Suite tutorials</h2>
+      <p>Subject tutorials for working with audiovisual collections in the CLARIAH Media Suite.</p>
+    </a>
+  </div>
+
+  <div class="prose">
+    <h2>For lecturers</h2>
+    <p>
+      Want to bring CLARIAH data or tools into your course? CLARIAH organises workshops for course directors,
+      lecturers and educators, and Teaching Fellows share what they learned in tutorials and peer workshops.
+      Keep an eye on the <a href={url('events/')}>events</a> page, for example
+      <a href={url('events/teaching-through-data-a-practical-afternoon-for-course-directors-lecturers-and-educators/')}>Teaching through Data</a>.
+    </p>
+    <p>
+      Teaching materials made with CLARIAH follow shared <a href="https://zenodo.org/records/19202427">tutorial guidelines</a>,
+      so that others can reuse them.
+    </p>
+
+    <h2>Questions?</h2>
+    <p>
+      Contact <a href="mailto:info@clariah.nl">Christian Olesen</a> or
+      <a href="mailto:info@clariah.nl">Mary-Joy van der Deure</a>.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .tiles { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin: 1.5rem 0 1rem; }
+  .tiles a {
+    display: block; padding: 1.2rem 1.3rem; border: 1px solid var(--border); border-radius: var(--radius);
+    text-decoration: none; color: var(--text); background: #fff; box-shadow: var(--shadow); transition: border-color 0.15s;
+  }
+  .tiles a:hover { border-color: var(--blue); }
+  .tiles h2 { font-size: 1.1rem; margin: 0 0 0.35rem; }
+  .tiles p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+</style>

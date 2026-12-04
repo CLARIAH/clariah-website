@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EventCard from '../../components/EventCard.astro';
+import { getEvents } from '../../lib/collections';
+
+const { upcoming, past } = await getEvents();
+const years = [...new Set(past.map((e) => e.data.date.getUTCFullYear()))];
+---
+<BaseLayout title="Events" description="Events by CLARIAH-NL and its partners: community days, workshops, webinars and the Summer School." sidebar={false}>
+  <h1>Events</h1>
+  <p class="lead">
+    Community days, workshops, webinars and the Summer School, organised by CLARIAH-NL and by our partners
+    in the Netherlands and Europe. Everyone is welcome unless stated otherwise.
+  </p>
+
+  <div class="filters" role="group" aria-label="Show events">
+    <button type="button" data-filter="all" aria-pressed="true">All events</button>
+    <button type="button" data-filter="clariah" aria-pressed="false">CLARIAH events</button>
+    <button type="button" data-filter="partner" aria-pressed="false">Partner events</button>
+  </div>
+
+  <section>
+    <h2>Upcoming</h2>
+    {upcoming.length ? (
+      <div class="cards">
+        {upcoming.map((e) => <div data-organiser={e.data.organiser}><EventCard item={e} /></div>)}
+      </div>
+    ) : (
+      <p>There are no upcoming events at the moment. Subscribe to the newsletter to hear about new events first.</p>
+    )}
+  </section>
+
+  <section>
+    <h2>Past events</h2>
+    {years.map((y) => (
+      <>
+        <h3 class="year">{y}</h3>
+        <div class="cards">
+          {past.filter((e) => e.data.date.getUTCFullYear() === y).map((e) => <div data-organiser={e.data.organiser}><EventCard item={e} /></div>)}
+        </div>
+      </>
+    ))}
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('[data-organiser]').forEach((el) => {
+        el.hidden = f !== 'all' && el.dataset.organiser !== f;
+      });
+    })
+  );
+</script>
+
+<style>
+  .cards { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .cards > div { display: flex; }
+  .cards > div > :global(.card) { flex: 1; }
+  .year { color: var(--muted); font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.5rem 0 0; }
+  .filters button {
+    font: inherit; font-size: 0.92rem; font-weight: 600; padding: 0.45em 1em; border-radius: 999px;
+    border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer;
+  }
+  .filters button[aria-pressed='true'] { background: var(--navy); color: #fff; border-color: var(--navy); }
+</style>

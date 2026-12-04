@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import NewsCard from '../components/NewsCard.astro';
+import Logo from '../components/Logo.astro';
+import { getNews } from '../lib/collections';
+import { url } from '../lib/base';
+
+const news = (await getNews()).slice(0, 4);
+
+const offers = [
+  {
+    title: 'Tools',
+    icon: 'images/brand/Tools.png',
+    text: 'Software and services to digitise, annotate, analyse and present research data, from speech recognition to linked data.',
+    href: 'resources/#tools',
+    more: 'More about tools',
+  },
+  {
+    title: 'Data',
+    icon: 'images/brand/Data.png',
+    text: 'Datasets from handwritten seventeenth-century texts to radio and television archives, newspapers and historical population records.',
+    href: 'resources/#data',
+    more: 'More about data',
+  },
+  {
+    title: 'Learn',
+    icon: 'images/brand/Learn.png',
+    text: 'Tutorials, teaching materials, a yearly Summer School and fellowships that help you use the infrastructure in research and teaching.',
+    href: 'learn/',
+    more: 'Learning and education',
+  },
+];
+
+const audiences = [
+  { title: 'Researchers', text: 'in the arts and humanities who want to work with digital collections, tools and methods.' },
+  { title: 'Lecturers and students', text: 'who want to bring data-driven research into their courses.' },
+  { title: 'Heritage institutions', text: 'that want their collections to be used, enriched and cited in research.' },
+  { title: 'Infrastructure partners', text: 'who develop and host data and services for the humanities.' },
+];
+---
+
+<BaseLayout wide>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">CLARIAH-NL</p>
+        <h1>The Digital Infrastructure for Arts and Humanities in the Netherlands</h1>
+        <p class="hero-sub">Empowering research through data, tools, and collaboration</p>
+        <p class="hero-body">
+          CLARIAH-NL is the national digital infrastructure for the Arts and Humanities in the Netherlands.
+          We support researchers across disciplines by providing access to datasets, advanced tools, and secure
+          environments for data analysis and exploration.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-light" href={url('resources/')}>Explore tools &amp; data</a>
+          <a class="btn btn-ghost" href={url('about/')}>What is CLARIAH?</a>
+        </div>
+      </div>
+      <div class="hero-mark" aria-hidden="true"><Logo size={260} inverted /></div>
+    </div>
+  </section>
+
+  <div class="container page has-sidebar">
+    <div class="page-main">
+      <section aria-labelledby="offer">
+        <h2 id="offer" class="first">What does CLARIAH offer?</h2>
+        <p class="lead">
+          CLARIAH develops, maintains and connects digital resources for humanities research, and helps researchers
+          and lecturers use them. The infrastructure is federated: tools and data are hosted by the partners
+          that built them, and CLARIAH makes them work together.
+        </p>
+        <div class="offer-grid">
+          {offers.map((o) => (
+            <a class="offer" href={url(o.href)}>
+              <img src={url(o.icon)} alt="" width="64" height="64" />
+              <h3>{o.title}</h3>
+              <p>{o.text}</p>
+              <span class="more">{o.more} →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="who">
+        <h2 id="who">Who is CLARIAH for?</h2>
+        <ul class="audience">
+          {audiences.map((a) => (
+            <li><strong>{a.title}</strong> {a.text}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="get-involved" aria-labelledby="involved">
+        <h2 id="involved">Get involved</h2>
+        <div class="involve-grid">
+          <a href={url('fellows/')}>
+            <h3>Fellowships</h3>
+            <p>Funding and time to work with CLARIAH data and tools in your research or teaching.</p>
+          </a>
+          <a href={url('learn/summer-school/')}>
+            <h3>Summer School</h3>
+            <p>A yearly, hands-on programme in digital heritage and humanities in Amsterdam.</p>
+          </a>
+          <a href={url('events/')}>
+            <h3>Events</h3>
+            <p>Community days, workshops and webinars by CLARIAH and its partners.</p>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="latest">
+        <div class="section-head">
+          <h2 id="latest">Latest news</h2>
+          <a href={url('news/')}>All news →</a>
+        </div>
+        <div class="cards two">
+          {news.map((n) => <NewsCard item={n} />)}
+        </div>
+      </section>
+    </div>
+    <Sidebar />
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(circle at 85% 20%, rgba(35, 80, 255, 0.55), transparent 45%),
+      radial-gradient(circle at 10% 110%, rgba(18, 181, 160, 0.35), transparent 40%),
+      var(--navy);
+    color: #fff;
+    overflow: hidden;
+  }
+  .hero-inner { display: grid; gap: 2rem; align-items: center; padding-top: clamp(3rem, 7vw, 5.5rem); padding-bottom: clamp(3rem, 7vw, 5.5rem); }
+  @media (min-width: 900px) { .hero-inner { grid-template-columns: 1fr 300px; } }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; font-size: 0.85rem; color: #9fb2ff; margin: 0 0 1rem; }
+  .hero h1 { color: #fff; font-size: clamp(2.1rem, 5vw, 3.4rem); max-width: 18ch; margin: 0 0 1rem; }
+  .hero-sub { font-size: clamp(1.15rem, 2.2vw, 1.4rem); font-weight: 600; color: #dfe5ff; margin: 0 0 1.25rem; }
+  .hero-body { max-width: 60ch; color: #c9d1f5; font-size: 1.08rem; margin: 0; }
+  .hero-mark { display: none; justify-self: end; opacity: 0.95; }
+  @media (min-width: 900px) { .hero-mark { display: block; } }
+  .btn-ghost { border-color: rgba(255, 255, 255, 0.6); color: #fff; }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+  h2.first { margin-top: 0; }
+  .page-main > section + section { margin-top: 3rem; }
+  .page-main > section > h2:first-child, .page-main > section > .section-head h2 { margin-top: 0; }
+  .offer-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 1.5rem; }
+  .offer {
+    display: flex; flex-direction: column; gap: 0.4rem; padding: 1.4rem;
+    border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; color: var(--text);
+    background: #fff; box-shadow: var(--shadow); transition: transform 0.15s, border-color 0.15s;
+  }
+  .offer:hover { transform: translateY(-2px); border-color: var(--blue); color: var(--text); }
+  .offer img { width: 56px; height: 56px; }
+  .offer h3 { margin: 0.4rem 0 0; }
+  .offer p { margin: 0; font-size: 0.95rem; color: var(--muted); flex: 1; }
+  .offer .more { font-weight: 600; color: var(--blue); font-size: 0.92rem; margin-top: 0.5rem; }
+
+  .audience { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  @media (min-width: 640px) { .audience { grid-template-columns: 1fr 1fr; } }
+  .audience li { padding: 1rem 1.1rem; background: var(--surface); border-radius: var(--radius); font-size: 0.97rem; }
+  .audience strong { display: block; color: var(--navy); }
+
+  .involve-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .involve-grid a {
+    display: block; padding: 1.2rem 1.3rem; border-radius: var(--radius); text-decoration: none;
+    background: linear-gradient(135deg, var(--blue), var(--navy-2)); color: #fff;
+  }
+  .involve-grid a:hover { filter: brightness(1.08); color: #fff; }
+  .involve-grid h3 { color: #fff; margin: 0 0 0.3rem; }
+  .involve-grid p { margin: 0; font-size: 0.93rem; color: #dfe5ff; }
+
+  .cards.two { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+</style>

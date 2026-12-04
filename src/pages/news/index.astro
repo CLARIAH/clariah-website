@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { getNews } from '../../lib/collections';
+import { url } from '../../lib/base';
+
+const news = await getNews();
+const years = [...new Set(news.map((n) => n.data.date.getUTCFullYear()))];
+---
+<BaseLayout title="News" description="News from CLARIAH-NL and the Dutch digital humanities community.">
+  <h1>News</h1>
+  <p class="lead">
+    Updates from CLARIAH-NL: calls, projects, fellowships and what is happening in the community.
+    Want this in your inbox? <a href={url('newsletter/')}>Subscribe to the newsletter</a>.
+  </p>
+  {years.map((y) => (
+    <section>
+      <h2>{y}</h2>
+      <div class="cards">
+        {news.filter((n) => n.data.date.getUTCFullYear() === y).map((n) => <NewsCard item={n} />)}
+      </div>
+    </section>
+  ))}
+</BaseLayout>

@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { formatRange, isUpcoming, url } from '../../lib/base';
+
+const editions = (await getCollection('events'))
+  .filter((e) => e.data.categories.includes('Summer School'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const next = [...editions].reverse().find((e) => isUpcoming(e.data.date, e.data.end_date));
+const previous = editions.filter((e) => e !== next);
+---
+<BaseLayout title="Summer School" description="The CLARIAH Digital Heritage and Humanities Summer School: a yearly hands-on programme at the IISG in Amsterdam.">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('learn/')}>Education</a></nav>
+  <h1>CLARIAH Summer School</h1>
+  <p class="lead">
+    The CLARIAH Digital Heritage and Humanities Summer School is a yearly, hands-on programme for advanced MA
+    students, PhD candidates and researchers. In a few intensive days, you learn to work with the datasets,
+    collections and tools made available through CLARIAH, and apply them to your own research questions.
+  </p>
+
+  {next && (
+    <div class="callout next">
+      <p class="label">Next edition</p>
+      <h2>{formatRange(next.data.date, next.data.end_date)}, {next.data.location?.split(' ')[0] ?? 'Amsterdam'}</h2>
+      <p>Registration opens in early {next.data.date.getUTCFullYear()}. Participation is free of charge.</p>
+      <a class="btn btn-primary" href={url(`events/${next.id}/`)}>{next.data.title}</a>
+    </div>
+  )}
+
+  <div class="prose">
+    <h2>What to expect</h2>
+    <p>
+      Plenary lectures and discussions introduce questions shared across digital heritage and humanities research.
+      The rest of the programme takes place in thematic strands led by experts, where you work with qualitative and
+      quantitative tools and with sources such as broadcast and film collections, oral history collections,
+      newspapers and cultural heritage datasets. You choose one strand:
+    </p>
+    <ul>
+      <li><strong>Research data and ELSI</strong>: working with (cultural heritage) research data, and the ethical, legal and social issues that come with it.</li>
+      <li><strong>Audiovisual collections and media analysis</strong>: exploring and analysing broadcast, film and oral history collections, for example with the CLARIAH Media Suite.</li>
+      <li><strong>Linked data in heritage and humanities</strong>: using linked data to connect, query and enrich heritage and humanities datasets.</li>
+    </ul>
+
+    <h2>At a glance</h2>
+    <ul>
+      <li><strong>Who it is for:</strong> advanced MA students to experienced researchers in history, heritage studies, oral history, media studies and the social sciences</li>
+      <li><strong>Credits:</strong> 3 ECTS for research master's and PhD students</li>
+      <li><strong>Costs:</strong> free of charge</li>
+      <li><strong>Location:</strong> International Institute of Social History (IISG), Cruquiusweg 31, Amsterdam</li>
+    </ul>
+    <p><em>Details can change from year to year. The page of the current edition always takes precedence.</em></p>
+
+    <h2>Previous editions</h2>
+    <ul>
+      {previous.map((e) => (
+        <li><a href={url(`events/${e.id}/`)}>{e.data.title}</a>: {formatRange(e.data.date, e.data.end_date)}</li>
+      ))}
+    </ul>
+
+    <h2>Questions?</h2>
+    <p>
+      Contact <a href="mailto:info@clariah.nl">Christian Olesen</a> or
+      <a href="mailto:info@clariah.nl">Mary-Joy van der Deure</a>.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .next .label { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; font-weight: 700; color: var(--accent); margin: 0; }
+  .next h2 { margin: 0.25rem 0 0.5rem; }
+</style>

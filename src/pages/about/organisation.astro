@@ -1,0 +1,120 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/base';
+
+const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(people.map(async (p) => ({ p, Content: (await render(p)).Content })));
+const groups = [
+  {
+    id: 'supervisory-board',
+    title: 'Supervisory Board',
+    text: 'The Supervisory Board is the highest governing body. It sets the goals of CLARIAH-NL, appoints the Management Board, and approves the annual plans and budget. Its seats represent the humanities faculties, the KNAW and NWO research institutes, the heritage sector and the European research infrastructures.',
+  },
+  {
+    id: 'management-board',
+    title: 'Management Board',
+    text: 'The Management Board runs CLARIAH-NL and carries out the annual plans, including ongoing projects such as SSHOC-NL and the Macroscope. It develops the roadmap together with partners and users.',
+  },
+  {
+    id: 'coordination-team',
+    title: 'Coordination Team',
+    text: 'The Coordination Team, assigned by the Management Board, takes care of the daily operations: communication, events, education, fellowships and project coordination.',
+  },
+] as const;
+const initials = (name: string) =>
+  name.replace(/^(Prof\.|Dr\.|dr\.|\s)+/g, '').split(/\s+/).filter((w) => /^[A-ZÀ-Ý]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
+const former = rendered.filter(({ p }) => p.data.group === 'former');
+---
+<BaseLayout title="Organisation" description="How CLARIAH-NL is organised: Supervisory Board, Management Board and Coordination Team.">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('about/')}>About</a></nav>
+  <h1>Organisation</h1>
+  <p class="lead">
+    CLARIAH-NL is a membership organisation: its members contribute financially and in kind to support the
+    infrastructure. A Supervisory Board holds authority over strategic and budgetary decisions. A Management
+    Board is in charge of operational activities, including ongoing projects such as SSHOC-NL and the
+    Macroscope. Our Coordination Team, assigned by the Management Board, is in charge of daily operations.
+  </p>
+
+  <nav class="toc" aria-label="On this page">
+    {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+    <a href="#community">Forum and community</a>
+  </nav>
+
+  {groups.map((g) => (
+    <section id={g.id}>
+      <h2>{g.title}</h2>
+      <p>{g.text}</p>
+      <ul class="people">
+        {rendered.filter(({ p }) => p.data.group === g.id).map(({ p, Content }) => (
+          <li class="person">
+            {p.data.photo ? (
+              <img class="avatar" src={url(p.data.photo)} alt="" width="72" height="72" loading="lazy" />
+            ) : (
+              <span class="avatar initials" aria-hidden="true">{initials(p.data.name)}</span>
+            )}
+            <div>
+              <h3>{p.data.name}</h3>
+              <p class="role">{p.data.role}</p>
+              {(p.data.affiliation || p.data.represents) && (
+                <p class="aff">
+                  {p.data.affiliation}
+                  {p.data.represents && <><br /><span>Represents: {p.data.represents}</span></>}
+                </p>
+              )}
+              <div class="bio"><Content /></div>
+              {p.data.email && <a class="email" href={`mailto:${p.data.email}`}>{p.data.email}</a>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section id="community" class="prose">
+    <h2>Forum and community</h2>
+    <p>
+      The Management Board is advised by the CLARIAH Forum, made up of members who represent end users, the
+      infrastructure and the heritage sector. Every year, CLARIAH organises a community event where users and
+      stakeholders discuss the roadmap and what researchers need from the infrastructure. Researchers and
+      organisations that are not members can contribute through special interest groups and events.
+      See <a href={url('events/')}>upcoming events</a>.
+    </p>
+  </section>
+
+  {former.length > 0 && (
+    <section class="former">
+      <h2>With thanks</h2>
+      <p>
+        CLARIAH-NL owes many thanks to previous members of the organisation, including
+        {former.map(({ p }, i) => (
+          <>{i > 0 && (i === former.length - 1 ? ' and ' : ', ')}<strong>{p.data.name.replace(/^(Prof\.|Dr\.|dr\.)\s*/g, '')}</strong> ({p.data.role.replace(/^Former /, '')})</>
+        ))}.
+      </p>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .toc { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0.5rem; }
+  .toc a {
+    font-size: 0.9rem; font-weight: 600; text-decoration: none; padding: 0.35em 0.9em;
+    border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--navy);
+  }
+  .toc a:hover { border-color: var(--blue); color: var(--blue); }
+  .people { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .person {
+    display: flex; gap: 1rem; padding: 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: #fff;
+  }
+  .avatar { width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0; object-fit: cover; }
+  .initials {
+    display: grid; place-items: center; background: var(--blue-soft); color: var(--blue-dark);
+    font-weight: 700; font-size: 1.15rem;
+  }
+  .person h3 { margin: 0; font-size: 1.05rem; }
+  .role { margin: 0.1rem 0 0.35rem; font-weight: 600; color: var(--blue-dark); font-size: 0.93rem; }
+  .aff { margin: 0 0 0.5rem; font-size: 0.88rem; color: var(--muted); line-height: 1.4; }
+  .bio :global(p) { margin: 0 0 0.5rem; font-size: 0.93rem; line-height: 1.5; }
+  .email { font-size: 0.88rem; word-break: break-all; }
+  .former { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+</style>

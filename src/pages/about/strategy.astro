@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/base';
+
+const themes = [
+  ['A', 'AI in and for the humanities'],
+  ['B', 'An organised landscape, local and national'],
+  ['C', 'Bringing researchers along'],
+  ['D', 'Data exchange between research and heritage'],
+  ['E', 'Core facilities: portfolio, categories and assurance'],
+  ['F', 'Generic e-infrastructure'],
+  ['G', 'Standards and European embedding'],
+];
+---
+<BaseLayout title="Strategic agenda" description="The CLARIAH Roadmap 2027–2032 and the projects through which CLARIAH-NL develops the infrastructure: SSHOC-NL and the Macroscope.">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('about/')}>About</a></nav>
+  <h1>Strategic agenda</h1>
+  <p class="lead">
+    Where is CLARIAH heading? The Roadmap sets out what the infrastructure should make possible in the
+    coming years. Projects such as SSHOC-NL and the Macroscope are how that work gets done and funded.
+  </p>
+
+  <section class="block" id="roadmap">
+    <h2>CLARIAH Roadmap 2027–2032</h2>
+    <div class="prose">
+      <p>
+        The Roadmap describes what researchers and institutions should be able to do by 2032 that they cannot
+        do now, and which shared facilities, agreements, standards and people are needed to get there. It gives
+        direction to the choices CLARIAH-NL makes: which parts of the infrastructure to develop, which
+        improvements are urgent, which areas of the humanities are underserved, and which funding to pursue.
+      </p>
+      <p>
+        The Roadmap was written in 2026 in consultation with partners and users, including at the
+        <a href={url('events/clariah-community-event-what-are-you-looking-for/')}>Community Connect</a> events,
+        and is adopted by the Supervisory Board in December 2026. It is organised in seven themes:
+      </p>
+    </div>
+    <ol class="themes">
+      {themes.map(([k, t]) => <li><span class="k">{k}</span>{t}</li>)}
+    </ol>
+    <p class="notice">The final Roadmap will be published here after adoption by the Supervisory Board.</p>
+  </section>
+
+  <section class="block" id="sshoc-nl">
+    <h2>SSHOC-NL</h2>
+    <p class="meta"><span>2024–2033</span><span>With ODISSEI</span><span>Funded by NWO</span></p>
+    <div class="prose">
+      <p>
+        SSHOC-NL (Social Sciences and Humanities Open Cloud, the Netherlands) is a joint project of CLARIAH and
+        ODISSEI on the national roadmap for large-scale research infrastructures. It builds shared facilities
+        for the social sciences and humanities: secure environments for working with sensitive data, better ways
+        to find and combine data across disciplines, and support for researchers and lecturers. The
+        <a href={url('fellows/')}>CLARIAH Fellowships</a> are funded through SSHOC-NL.
+      </p>
+      <p><a href="https://www.nwo.nl/en/projects/184036020">SSHOC-NL on the NWO website</a></p>
+    </div>
+  </section>
+
+  <section class="block" id="macroscope">
+    <h2>The Macroscope</h2>
+    <p class="meta"><span>2026–2035</span><span>With ODISSEI</span><span>€16.8 million from NWO</span></p>
+    <div class="prose">
+      <p>
+        The Macroscope is the world's first population-level research infrastructure designed to observe and
+        understand how societies change over time. It allows researchers to securely link and analyse large
+        datasets across social, cultural and digital domains for the entire Dutch population. CLARIAH contributes
+        cultural and historical data, access to audiovisual, library and archival collections, and the
+        interpretive expertise of the humanities. The project brings together 14 Dutch universities and leading
+        institutes, including Statistics Netherlands (CBS), SURF, the KB and the Netherlands Institute for Sound
+        &amp; Vision.
+      </p>
+      <p><a href={url('news/macroscope/')}>Read more about the Macroscope</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .block { padding: 1.5rem 0 1rem; border-top: 1px solid var(--border); margin-top: 1.5rem; }
+  .block h2 { margin-top: 0.5rem; }
+  .meta { margin: -0.25rem 0 1rem; }
+  .meta span { background: var(--surface); padding: 0.15em 0.65em; border-radius: 4px; font-weight: 600; }
+  .themes { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .themes li {
+    display: flex; gap: 0.75rem; align-items: center; padding: 0.75rem 1rem; border: 1px solid var(--border);
+    border-radius: var(--radius); font-weight: 600; color: var(--navy); background: #fff;
+  }
+  .themes .k {
+    display: grid; place-items: center; width: 2rem; height: 2rem; flex-shrink: 0; border-radius: 50%;
+    background: var(--blue); color: #fff; font-weight: 800;
+  }
+</style>

@@ -1,0 +1,91 @@
+---
+import { getEvents, getNews } from '../lib/collections';
+import { formatDate, formatRange, url } from '../lib/base';
+import { site } from '../data/site';
+
+const { upcoming } = await getEvents();
+const clariahEvents = upcoming.filter((e) => e.data.organiser === 'clariah').slice(0, 3);
+const partnerEvents = upcoming.filter((e) => e.data.organiser === 'partner').slice(0, 3);
+const news = (await getNews()).slice(0, 3);
+---
+
+<aside class="sidebar" aria-label="Events and news">
+  <section class="side-block">
+    <h2>Upcoming events</h2>
+    {clariahEvents.length ? (
+      <ul class="side-list">
+        {clariahEvents.map((e) => (
+          <li>
+            <time class="side-date" datetime={e.data.date.toISOString().slice(0, 10)}>{formatRange(e.data.date, e.data.end_date)}</time>
+            <a href={url(`events/${e.id}/`)}>{e.data.title}</a>
+            {e.data.location && <span class="side-loc">{e.data.location.split(',')[0]}</span>}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="side-empty">No upcoming CLARIAH events at the moment.</p>
+    )}
+    <a class="side-more" href={url('events/')}>All events →</a>
+  </section>
+
+  {partnerEvents.length > 0 && (
+    <section class="side-block">
+      <h2>From our partners</h2>
+      <ul class="side-list">
+        {partnerEvents.map((e) => (
+          <li>
+            <time class="side-date" datetime={e.data.date.toISOString().slice(0, 10)}>{formatRange(e.data.date, e.data.end_date)}</time>
+            <a href={url(`events/${e.id}/`)}>{e.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="side-block">
+    <h2>Latest news</h2>
+    <ul class="side-list">
+      {news.map((n) => (
+        <li>
+          <time class="side-date" datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time>
+          <a href={url(`news/${n.id}/`)}>{n.data.title}</a>
+        </li>
+      ))}
+    </ul>
+    <a class="side-more" href={url('news/')}>All news →</a>
+  </section>
+
+  <section class="side-block follow">
+    <h2>Stay informed</h2>
+    <p>Get the CLARIAH-NL newsletter, or follow us on LinkedIn.</p>
+    <div class="follow-links">
+      <a class="btn btn-primary" href={url('newsletter/')}>Newsletter</a>
+      <a class="btn btn-outline" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new window)</span></a>
+    </div>
+  </section>
+</aside>
+
+<style>
+  .sidebar { display: flex; flex-direction: column; gap: 1.25rem; align-self: start; }
+  @media (min-width: 1000px) { .sidebar { position: sticky; top: 96px; } }
+  .side-block {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.1rem 1.25rem;
+  }
+  .side-block h2 {
+    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+    margin: 0 0 0.75rem; font-weight: 700;
+  }
+  .side-list { list-style: none; margin: 0; padding: 0; }
+  .side-list li { padding: 0.6rem 0; border-top: 1px solid var(--border); line-height: 1.35; }
+  .side-list li:first-child { border-top: 0; padding-top: 0; }
+  .side-date { display: block; font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-bottom: 0.15rem; }
+  .side-list a { color: var(--navy); font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+  .side-list a:hover { color: var(--blue); text-decoration: underline; }
+  .side-loc { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 0.1rem; }
+  .side-empty { font-size: 0.92rem; color: var(--muted); margin: 0; }
+  .side-more { display: inline-block; margin-top: 0.6rem; font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+  .follow p { font-size: 0.92rem; margin: 0 0 0.9rem; color: var(--text); }
+  .follow-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .follow-links .btn { padding: 0.5em 1em; font-size: 0.9rem; }
+</style>

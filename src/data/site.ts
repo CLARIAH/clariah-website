@@ -1,0 +1,51 @@
+// Central site settings: navigation, social links and contact details.
+// Internal paths are written without the base path; components add it.
+
+export const site = {
+  name: 'CLARIAH-NL',
+  fullName: 'Common Lab Research Infrastructure for the Arts and Humanities',
+  tagline: 'The Digital Infrastructure for Arts and Humanities in the Netherlands',
+  description:
+    'CLARIAH-NL is the national digital infrastructure for the Arts and Humanities in the Netherlands, providing access to datasets, tools and secure environments for research.',
+  // TODO: confirm the official LinkedIn page
+  linkedin: 'https://www.linkedin.com/company/clariah/',
+  zenodo: 'https://zenodo.org/communities/clariah/records?q=&l=list&p=1&s=10&sort=newest',
+  github: 'https://github.com/CLARIAH',
+  contactEmail: 'info@clariah.nl',
+};
+
+export type NavItem = { label: string; href: string; description?: string };
+export type NavGroup = { label: string; href?: string; items?: NavItem[]; align?: 'right' };
+
+export const nav: NavGroup[] = [
+  {
+    label: 'Tools, Data & Learn',
+    items: [
+      { label: 'Overview', href: 'resources/', description: 'What CLARIAH offers and where to find it' },
+      { label: 'Tools', href: 'resources/#tools' },
+      { label: 'Data', href: 'resources/#data' },
+      { label: 'Education', href: 'learn/', description: 'Teaching with CLARIAH' },
+      { label: 'Summer School', href: 'learn/summer-school/' },
+      { label: 'Documents', href: 'resources/#documents', description: 'Reports and publications on Zenodo' },
+    ],
+  },
+  {
+    label: 'News & Events',
+    items: [
+      { label: 'News', href: 'news/' },
+      { label: 'Events', href: 'events/' },
+      { label: 'Newsletter', href: 'newsletter/' },
+    ],
+  },
+  { label: 'Fellows', href: 'fellows/' },
+  {
+    label: 'About',
+    align: 'right',
+    items: [
+      { label: 'About CLARIAH', href: 'about/' },
+      { label: 'Organisation', href: 'about/organisation/' },
+      { label: 'Strategic agenda', href: 'about/strategy/' },
+      { label: 'Partners', href: 'about/partners/' },
+    ],
+  },
+];

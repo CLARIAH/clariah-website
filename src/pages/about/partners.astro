@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { partners } from '../../data/partners';
+import { url } from '../../lib/base';
+
+const members = partners.filter((p) => p.type === 'member');
+const network = partners.filter((p) => p.type === 'network');
+---
+<BaseLayout title="Partners" description="The universities, research institutes and heritage institutions that together form CLARIAH-NL.">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('about/')}>About</a></nav>
+  <h1>CLARIAH-NL Partners</h1>
+  <p class="lead">
+    CLARIAH-NL is a collaboration of universities, research institutes and heritage institutions. Partners
+    develop and host data and services, contribute to the organisation, and have a say in its strategy.
+  </p>
+
+  <h2>Partners</h2>
+  <ul class="partner-grid">
+    {members.map((p) => (
+      <li>
+        <a href={p.url} target="_blank" rel="noopener noreferrer" title={`${p.name} (opens in a new window)`}>
+          <span class="logo-box">
+            {p.logo ? <img src={url(`images/partners/${p.logo}`)} alt="" loading="lazy" /> : <span class="abbr">{p.abbr ?? p.name}</span>}
+          </span>
+          <span class="pname">{p.name}{p.abbr && <> ({p.abbr})</>}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Networks and infrastructures we work with</h2>
+  <ul class="network">
+    {network.map((p) => (
+      <li><a href={p.url} target="_blank" rel="noopener noreferrer">{p.abbr ? `${p.abbr}: ${p.name}` : p.name}</a></li>
+    ))}
+  </ul>
+
+  <div class="callout">
+    <h3>Becoming a partner</h3>
+    <p>
+      Organisations join CLARIAH-NL through a collaboration agreement. Partners get access to the shared
+      infrastructure and a voice in its strategy, and contribute through an annual membership fee and in kind.
+      Interested? Contact the <a href={url('about/organisation/#management-board')}>Management Board</a>.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .partner-grid { list-style: none; padding: 0; margin: 1rem 0 2rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  .partner-grid a {
+    display: flex; flex-direction: column; gap: 0.6rem; height: 100%; padding: 1rem; text-decoration: none;
+    border: 1px solid var(--border); border-radius: var(--radius); background: #fff; transition: border-color 0.15s;
+  }
+  .partner-grid a:hover { border-color: var(--blue); }
+  .logo-box { height: 64px; display: grid; place-items: center; }
+  .logo-box img { max-height: 56px; max-width: 100%; object-fit: contain; filter: grayscale(1); opacity: 0.85; transition: filter 0.15s, opacity 0.15s; }
+  .partner-grid a:hover img { filter: none; opacity: 1; }
+  .abbr { font-weight: 800; color: var(--navy); font-size: 1.15rem; text-align: center; line-height: 1.2; }
+  .pname { font-size: 0.85rem; color: var(--text); line-height: 1.35; text-align: center; }
+  .network { columns: 2 260px; padding-left: 1.2rem; }
+  .network li { margin-bottom: 0.4rem; }
+</style>

@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/base';
+
+const projects = [
+  { name: 'Macroscope', years: '2026–2035', note: 'with ODISSEI', href: 'news/macroscope/' },
+  { name: 'SSHOC-NL', years: '2024–2033', note: 'with ODISSEI', href: 'https://www.nwo.nl/en/projects/184036020' },
+  { name: 'CLARIAH-PLUS', years: '2019–2028', href: 'https://www.nwo.nl/en/projects/184034023' },
+  { name: 'CLARIAH-CORE', years: '2015–2024' },
+  { name: 'CLARIAH-SEED', years: '2014–2015' },
+  { name: 'CLARIN-NL', years: '2009–2015' },
+];
+---
+<BaseLayout title="About CLARIAH" description="What CLARIAH-NL is, what it does, and how it grew from a series of national research infrastructure projects.">
+  <h1>About CLARIAH</h1>
+  <p class="lead">
+    CLARIAH-NL (Common Lab Research Infrastructure for the Arts and Humanities) is the national digital
+    infrastructure for the arts and humanities in the Netherlands.
+  </p>
+
+  <div class="prose">
+    <h2>What we do</h2>
+    <p>
+      CLARIAH gives researchers access to large digital collections and to tools to work with them: from
+      historical newspapers, letters and population records to radio and television archives, oral history
+      interviews and language corpora. Data and tools are maintained in a sustainable way, so that researchers
+      can keep using them in the future, whether they are literary scholars, historians, linguists or media
+      researchers.
+    </p>
+    <p>
+      CLARIAH is a <strong>federated</strong> infrastructure. Collections and services are hosted by the
+      partners that built them, such as universities, KNAW institutes, the National Library and the
+      Netherlands Institute for Sound &amp; Vision. CLARIAH connects these resources across institutions, so
+      that researchers can combine them in their work.
+    </p>
+    <p>CLARIAH-NL has four tasks:</p>
+    <ul>
+      <li><strong>Develop and maintain</strong> shared digital facilities for the humanities, in line with the needs and standards of research and with European infrastructures.</li>
+      <li><strong>Help researchers and lecturers use them</strong>, through training, the Summer School, fellowships and documentation.</li>
+      <li><strong>Build a community</strong> of researchers, heritage institutions and infrastructure providers.</li>
+      <li><strong>Be the national point of contact</strong> for digital infrastructure in the arts and humanities, for policy makers, funders and other infrastructures.</li>
+    </ul>
+
+    <h2>From projects to a permanent organisation</h2>
+    <p>
+      The CLARIAH infrastructure was built in a series of projects on the national roadmap for large-scale
+      research infrastructures, funded by NWO with contributions from the partners. Each project consists of
+      five years of active development, followed by five years of keeping the infrastructure running.
+    </p>
+    <p>
+      In January 2025, CLARIAH became a permanent membership organisation, CLARIAH-NL. Partners contribute
+      financially and in kind, and together decide on the direction of the infrastructure. Read more about
+      <a href={url('about/organisation/')}>how CLARIAH-NL is organised</a> and about our
+      <a href={url('about/strategy/')}>strategic agenda</a>.
+    </p>
+  </div>
+
+  <h3>Projects</h3>
+  <ul class="timeline">
+    {projects.map((p) => (
+      <li>
+        <span class="years">{p.years}</span>
+        <span class="name">
+          {p.href ? <a href={p.href.startsWith('http') ? p.href : url(p.href)}>{p.name}</a> : p.name}
+          {p.note && <span class="note"> ({p.note})</span>}
+        </span>
+      </li>
+    ))}
+  </ul>
+
+  <div class="prose">
+    <h2>Part of a European landscape</h2>
+    <p>
+      CLARIAH is the Dutch counterpart of two European research infrastructures:
+      <a href="https://www.clarin.eu/">CLARIN</a>, for language resources and technology, and
+      <a href="https://www.dariah.eu/">DARIAH</a>, for the arts and humanities. The Netherlands played a key role
+      in setting up both. CLARIN ERIC was established in 2012 and is hosted by the Netherlands; DARIAH ERIC was
+      established in 2014. CLARIAH's contribution strengthens the work of both in the Netherlands and allows
+      Dutch researchers to take part in European activities.
+    </p>
+    <p>
+      Together with <a href="https://odissei-data.nl/">ODISSEI</a>, the national infrastructure for the social
+      sciences, CLARIAH works in <strong>SSHOC-NL</strong> and the <strong>Macroscope</strong> on shared
+      facilities for the social sciences and humanities. In these projects CLARIAH takes part as the humanities
+      partner, contributing cultural and historical data, access to audiovisual, library and archival
+      collections, and interpretive expertise.
+    </p>
+
+    <h2>Acknowledgements</h2>
+    <p>
+      CLARIAH-PLUS was made possible by NWO (grant 184.034.023), a cash contribution by KNAW, and in-kind
+      contributions by DANS, the KNAW Humanities Cluster, the Huygens Institute, the Dutch Language Institute,
+      the International Institute of Social History, the Max Planck Institute for Psycholinguistics, the
+      Meertens Institute, the KB National Library of the Netherlands and the Netherlands Institute for Sound
+      &amp; Vision. See all our <a href={url('about/partners/')}>partners</a>.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .timeline { list-style: none; padding: 0; margin: 0 0 2rem; border-left: 3px solid var(--blue-soft); }
+  .timeline li { display: flex; gap: 1rem; padding: 0.45rem 0 0.45rem 1rem; position: relative; }
+  .timeline li::before {
+    content: ''; position: absolute; left: -7px; top: 0.95rem; width: 11px; height: 11px; border-radius: 50%;
+    background: var(--blue);
+  }
+  .timeline li:nth-child(n + 4)::before { background: #b7c3f5; }
+  .years { min-width: 7.5rem; font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; }
+  .name { font-weight: 600; color: var(--navy); }
+  .note { font-weight: 400; color: var(--muted); }
+</style>

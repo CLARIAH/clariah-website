@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getNews } from '../../lib/collections';
+import { formatDate, url } from '../../lib/base';
+
+export async function getStaticPaths() {
+  const news = await getNews();
+  return news.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const { Content } = await render(item);
+const d = item.data;
+---
+<BaseLayout title={d.title} description={d.description} image={d.image}>
+  <article>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('news/')}>News</a></nav>
+    <h1>{d.title}</h1>
+    <p class="meta">
+      <time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date)}</time>
+      {d.author && <span>By {d.author}</span>}
+    </p>
+    {d.image && (
+      <figure class="hero-img">
+        <img src={url(d.image)} alt={d.image_alt ?? ''} />
+      </figure>
+    )}
+    <div class="prose"><Content /></div>
+    <p><a href={url('news/')}>← All news</a></p>
+  </article>
+</BaseLayout>
+
+<style>
+  .meta { margin: 0 0 1.5rem; }
+  .hero-img { margin: 0 0 2rem; }
+  .hero-img img { width: 100%; max-height: 460px; object-fit: contain; background: var(--surface); border-radius: var(--radius); display: block; }
+</style>
