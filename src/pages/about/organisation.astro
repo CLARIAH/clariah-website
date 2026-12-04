@@ -17,6 +17,11 @@ const groups = [
     text: 'The Management Board runs CLARIAH-NL and carries out the annual plans, including ongoing projects such as SSHOC-NL and the Macroscope. It develops the roadmap together with partners and users.',
   },
   {
+    id: 'european-coordination',
+    title: 'European Coordination',
+    text: 'CLARIAH is the Dutch part of two European research infrastructures: CLARIN, for language resources and technology, and DARIAH, for the arts and humanities. The national coordinators connect CLARIAH-NL to these networks, so that Dutch researchers and institutions can take part in European activities and standards.',
+  },
+  {
     id: 'coordination-team',
     title: 'Coordination Team',
     text: 'The Coordination Team, assigned by the Management Board, takes care of the daily operations: communication, events, education, fellowships and project coordination.',
@@ -33,7 +38,7 @@ const former = rendered.filter(({ p }) => p.data.group === 'former');
     CLARIAH-NL is a membership organisation: its members contribute financially and in kind to support the
     infrastructure. A Supervisory Board holds authority over strategic and budgetary decisions. A Management
     Board is in charge of operational activities, including ongoing projects such as SSHOC-NL and the
-    Macroscope. Our Coordination Team, assigned by the Management Board, is in charge of daily operations.
+    Macroscope. National coordinators link CLARIAH-NL to the European infrastructures CLARIN and DARIAH. Our Coordination Team, assigned by the Management Board, is in charge of daily operations.
   </p>
 
   <nav class="toc" aria-label="On this page">
@@ -64,6 +69,7 @@ const former = rendered.filter(({ p }) => p.data.group === 'former');
               )}
               <div class="bio"><Content /></div>
               {p.data.email && <a class="email" href={`mailto:${p.data.email}`}>{p.data.email}</a>}
+              {p.data.orcid && <a class="orcid" href={p.data.orcid}>ORCID</a>}
             </div>
           </li>
         ))}
@@ -116,5 +122,6 @@ const former = rendered.filter(({ p }) => p.data.group === 'former');
   .aff { margin: 0 0 0.5rem; font-size: 0.88rem; color: var(--muted); line-height: 1.4; }
   .bio :global(p) { margin: 0 0 0.5rem; font-size: 0.93rem; line-height: 1.5; }
   .email { font-size: 0.88rem; word-break: break-all; }
+  .orcid { font-size: 0.88rem; margin-left: 0.75rem; }
   .former { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 </style>

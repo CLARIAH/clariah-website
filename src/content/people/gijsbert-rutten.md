@@ -7,4 +7,4 @@ affiliation: "Leiden University"
 email: "info@clariah.nl"
 order: 2
 ---
-Professor of Historical Sociolinguistics of Dutch at Leiden University and national coordinator for CLARIN, the European research infrastructure for language resources.
+Professor of Historical Sociolinguistics of Dutch at Leiden University.

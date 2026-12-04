@@ -13,8 +13,8 @@ const offers = [
     title: 'Tools',
     icon: 'images/brand/Tools.png',
     text: 'Software and services to digitise, annotate, analyse and present research data, from speech recognition to linked data.',
-    href: 'resources/#tools',
-    more: 'More about tools',
+    href: 'facilities/',
+    more: 'See the core facilities',
   },
   {
     title: 'Data',
@@ -102,6 +102,10 @@ const audiences = [
             <h3>Summer School</h3>
             <p>A yearly, hands-on programme in digital heritage and humanities in Amsterdam.</p>
           </a>
+          <a href={url('funding/')}>
+            <h3>Funding</h3>
+            <p>Open calls, and support from CLARIAH for your proposal or consortium.</p>
+          </a>
           <a href={url('events/')}>
             <h3>Events</h3>
             <p>Community days, workshops and webinars by CLARIAH and its partners.</p>
@@ -163,7 +167,8 @@ const audiences = [
   .audience li { padding: 1rem 1.1rem; background: var(--surface); border-radius: var(--radius); font-size: 0.97rem; }
   .audience strong { display: block; color: var(--navy); }
 
-  .involve-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .involve-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  @media (min-width: 640px) { .involve-grid { grid-template-columns: 1fr 1fr; } }
   .involve-grid a {
     display: block; padding: 1.2rem 1.3rem; border-radius: var(--radius); text-decoration: none;
     background: linear-gradient(135deg, var(--blue), var(--navy-2)); color: #fff;

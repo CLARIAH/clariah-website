@@ -4,6 +4,6 @@ role: "Coordinator SSHOC-NL"
 group: coordination-team
 affiliation: "International Institute of Social History (IISG)"
 email: "info@clariah.nl"
-order: 4
+order: 3
 ---
 Coordinates CLARIAH's tasks within SSHOC-NL.

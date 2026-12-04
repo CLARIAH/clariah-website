@@ -47,7 +47,8 @@ const dataTypes = [
       <li>ask research questions that could not be answered before.</li>
     </ul>
     <p>
-      Examples are the <a href="https://mediasuite.clariah.nl/">CLARIAH Media Suite</a> for exploring and
+      See the <a href={url('facilities/')}>core facilities</a> for an overview of the main services and what you can do
+      with them. Examples are the <a href="https://mediasuite.clariah.nl/">CLARIAH Media Suite</a> for exploring and
       annotating audiovisual collections, tools for automatic speech recognition, text analysis and
       OCR correction, and services for publishing and linking data. Much of the software is open source and
       available on <a href={site.github}>GitHub</a>.
@@ -95,7 +96,10 @@ const dataTypes = [
       Reports, tutorials, teaching materials, presentations and other publications of CLARIAH-NL are collected in
       the CLARIAH community on Zenodo, an open repository where every document gets a permanent link (DOI).
     </p>
-    <a class="btn btn-primary" href={site.zenodo}>CLARIAH-NL on Zenodo</a>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={site.zenodo}>CLARIAH-NL on Zenodo</a>
+      <a class="btn btn-outline" href={url('publications/')}>Research publications</a>
+    </div>
   </section>
 </BaseLayout>
 

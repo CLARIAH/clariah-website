@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { facilities, facilityCategories } from '../data/facilities';
+import { url } from '../lib/base';
+
+const cats = Object.entries(facilityCategories) as [keyof typeof facilityCategories, (typeof facilityCategories)[keyof typeof facilityCategories]][];
+---
+<BaseLayout title="Core facilities" description="The core facilities of the CLARIAH infrastructure and what researchers can do with them." sidebar={false}>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('resources/')}>Tools, Data &amp; Learn</a></nav>
+  <h1>Core facilities</h1>
+  <p class="lead">
+    The CLARIAH infrastructure is federated: each facility is hosted and maintained by the partner that knows the data
+    or the technology best. Together they form the core of what researchers in the humanities use every day.
+  </p>
+
+  <div class="filters" role="group" aria-label="Show facilities">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    {cats.map(([k, c]) => <button type="button" data-filter={k} aria-pressed="false">{c.label}</button>)}
+  </div>
+
+  {cats.map(([k, c]) => (
+    <section class="cat" data-cat={k}>
+      <h2>{c.label}</h2>
+      <p class="cat-text">{c.text}</p>
+      <ul class="tiles">
+        {facilities.filter((f) => f.category === k).map((f) => (
+          <li class="tile">
+            <div class="tile-head">
+              {f.logo && <img src={url(`images/facilities/${f.logo}`)} alt="" />}
+              <div>
+                <h3>{f.name}</h3>
+                <p class="host">{f.host}</p>
+              </div>
+            </div>
+            {f.domain && <span class="tag">{f.domain}</span>}
+            <p class="summary">{f.summary}</p>
+            <p class="cando-label">What you can do</p>
+            <ul class="cando">{f.canDo.map((c) => <li>{c}</li>)}</ul>
+            <a class="go" href={f.url} target="_blank" rel="noopener noreferrer">Go to {f.name} <span aria-hidden="true">↗</span></a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <div class="callout">
+    <h3>Is your service missing?</h3>
+    <p>
+      This overview is a first version. CLARIAH-NL is working on a transparent portfolio of core facilities, with clear
+      requirements and a named host for each service (see the <a href={url('about/strategy/')}>strategic agenda</a>).
+      Suggestions are welcome at <a href="mailto:info@clariah.nl">info@clariah.nl</a>.
+    </p>
+  </div>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('.cat').forEach((s) => {
+        s.hidden = b.dataset.filter !== 'all' && s.dataset.cat !== b.dataset.filter;
+      });
+    })
+  );
+</script>
+
+<style>
+  .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.5rem 0 0.5rem; }
+  .filters button {
+    font: inherit; font-size: 0.92rem; font-weight: 600; padding: 0.45em 1em; border-radius: 999px;
+    border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer;
+  }
+  .filters button[aria-pressed='true'] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .cat-text { color: var(--muted); margin-top: -0.25rem; }
+  .tiles { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  .tile {
+    display: flex; flex-direction: column; gap: 0.5rem; padding: 1.3rem; background: #fff;
+    border: 1px solid var(--border); border-top: 4px solid var(--blue); border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  [data-cat='generic'] .tile { border-top-color: var(--teal); }
+  [data-cat='discovery'] .tile { border-top-color: var(--accent); }
+  .tile-head { display: flex; gap: 0.75rem; align-items: center; }
+  .tile-head img { width: 48px; height: 48px; object-fit: contain; }
+  .tile h3 { margin: 0; font-size: 1.15rem; }
+  .host { margin: 0.1rem 0 0; font-size: 0.85rem; color: var(--muted); }
+  .tile .tag { align-self: flex-start; }
+  .summary { margin: 0.25rem 0 0; font-size: 0.97rem; }
+  .cando-label { margin: 0.4rem 0 0; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .cando { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; flex: 1; }
+  .cando li { margin-bottom: 0.25rem; }
+  .go { font-weight: 600; text-decoration: none; margin-top: 0.4rem; }
+  .go:hover { text-decoration: underline; }
+</style>

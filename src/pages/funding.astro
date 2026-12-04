@@ -1,0 +1,157 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, isUpcoming, url } from '../lib/base';
+import { site } from '../data/site';
+
+const all = await getCollection('funding');
+// Calls with a passed deadline disappear automatically (the site is rebuilt every night).
+const current = all
+  .filter((c) => !c.data.deadline || isUpcoming(c.data.deadline))
+  .sort((a, b) => {
+    const da = a.data.deadline?.getTime() ?? Infinity;
+    const db = b.data.deadline?.getTime() ?? Infinity;
+    return da - db || a.data.title.localeCompare(b.data.title);
+  });
+const kinds = { infrastructure: 'Infrastructure', research: 'Research', education: 'Education', network: 'Networks' } as const;
+const now = new Date();
+const daysLeft = (d: Date) => Math.ceil((d.getTime() - now.getTime()) / 86400000);
+
+const support = [
+  { title: 'Strategic alignment', text: 'We check how your proposal fits the CLARIAH Roadmap 2027–2032 and which capabilities it contributes to, so reviewers see how it builds on national priorities.' },
+  { title: 'Consortium building', text: 'We connect you with partners, facility hosts and experts: from heritage institutions that hold the data to the teams that run the tools you need.' },
+  { title: 'Using existing facilities', text: 'We help you build on existing CLARIAH facilities instead of developing new ones, and write the infrastructure and data management sections of your proposal.' },
+  { title: 'Sustainability after the project', text: 'Will your project produce a tool or dataset that others need? We advise on hosting, maintenance and the route into the national portfolio.' },
+  { title: 'Letters of support', text: 'For proposals that use or contribute to the CLARIAH infrastructure, CLARIAH-NL can provide a letter of support.' },
+  { title: 'Visibility', text: 'Funded projects that work with CLARIAH can be featured in our news, newsletter and events.' },
+];
+
+const mailBody = encodeURIComponent(
+  `Dear CLARIAH-NL team,\n\nI would like support for a funding proposal.\n\n` +
+  `Name and organisation:\nCall and deadline:\nShort description of the project (3–5 sentences):\n` +
+  `CLARIAH data, tools or facilities involved:\nType of support needed (alignment / consortium / facilities / sustainability / letter of support / other):\n\nKind regards,\n`
+);
+const mailto = `mailto:${site.contactEmail}?subject=${encodeURIComponent('Support request for a funding proposal')}&body=${mailBody}`;
+---
+<BaseLayout title="Funding" description="Funding opportunities relevant to the CLARIAH infrastructure and to humanities research, and how CLARIAH-NL can help with your proposal.">
+  <h1>Funding opportunities</h1>
+  <p class="lead">
+    Calls that are open or coming up and that are relevant to the CLARIAH infrastructure or to research that uses it.
+    Planning a proposal? CLARIAH-NL can help with strategic alignment, consortium building and more.
+  </p>
+
+  <div class="btn-row">
+    <a class="btn btn-primary" href="#support">How CLARIAH can help</a>
+    <a class="btn btn-outline" href={mailto}>Request support</a>
+  </div>
+
+  <section aria-labelledby="calls">
+    <h2 id="calls">Open and upcoming calls</h2>
+    <div class="filters" role="group" aria-label="Show calls">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      {Object.entries(kinds).filter(([k]) => current.some((c) => c.data.kind === k)).map(([k, l]) => (
+        <button type="button" data-filter={k} aria-pressed="false">{l}</button>
+      ))}
+    </div>
+    <ul class="calls">
+      {current.map((c) => {
+        const d = c.data;
+        const left = d.deadline ? daysLeft(d.deadline) : undefined;
+        const href = d.url.startsWith('/') ? url(d.url) : d.url;
+        return (
+          <li class="call" data-kind={d.kind}>
+            <div class="when">
+              {d.deadline ? (
+                <>
+                  <span class="lbl">Deadline</span>
+                  <time datetime={d.deadline.toISOString().slice(0, 10)}>{formatDate(d.deadline)}</time>
+                  {left !== undefined && left <= 45 && <span class="soon">{left <= 0 ? 'today' : left + ' days left'}</span>}
+                </>
+              ) : (
+                <><span class="lbl">Expected</span><span>{d.expected ?? 'To be announced'}</span></>
+              )}
+            </div>
+            <div class="body">
+              <p class="funder"><span class:list={['tag', d.kind]}>{kinds[d.kind]}</span> {d.funder}</p>
+              <h3><a href={href}>{d.title}</a></h3>
+              <p>{d.relevance}</p>
+              <p class="meta">
+                {d.opens && isUpcoming(d.opens) && <span>Opens {formatDate(d.opens)}</span>}
+                {d.deadline_note && <span>{d.deadline_note}</span>}
+                {d.budget && <span>{d.budget}</span>}
+              </p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="small">
+      Dates are taken from the funders' announcements; the official call text always takes precedence.
+      Know of a relevant call? Send it to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+    </p>
+  </section>
+
+  <section id="support" aria-labelledby="support-h" class="support">
+    <h2 id="support-h">How CLARIAH can help with your proposal</h2>
+    <p>
+      CLARIAH-NL is the national point of contact for digital infrastructure in the arts and humanities. We are happy to
+      think along with researchers and institutions who are preparing a proposal that uses, extends or depends on the
+      infrastructure.
+    </p>
+    <ul class="support-grid">
+      {support.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+    </ul>
+    <div class="callout">
+      <h3>Request support</h3>
+      <p>
+        Contact us <strong>at least four weeks before the deadline</strong> (for large infrastructure calls: as early as
+        possible). Tell us about the call, your project and what kind of help you need.
+      </p>
+      <a class="btn btn-primary" href={mailto}>Request support by e-mail</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('.call').forEach((el) => {
+        el.hidden = b.dataset.filter !== 'all' && el.dataset.kind !== b.dataset.filter;
+      });
+    })
+  );
+</script>
+
+<style>
+  .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0 0 1rem; }
+  .filters button {
+    font: inherit; font-size: 0.9rem; font-weight: 600; padding: 0.4em 0.95em; border-radius: 999px;
+    border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer;
+  }
+  .filters button[aria-pressed='true'] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .calls { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+  .call {
+    display: grid; grid-template-columns: 150px 1fr; gap: 1.25rem; padding: 1.1rem 1.25rem;
+    border: 1px solid var(--border); border-radius: var(--radius); background: #fff;
+  }
+  .call[hidden] { display: none; }
+  @media (max-width: 600px) { .call { grid-template-columns: 1fr; gap: 0.5rem; } }
+  .when { display: flex; flex-direction: column; gap: 0.15rem; font-weight: 700; color: var(--navy); }
+  .when .lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .soon { font-size: 0.78rem; color: var(--accent); }
+  .funder { margin: 0; font-size: 0.85rem; color: var(--muted); display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .tag.research { background: #e3f4ea; color: #1a6b38; }
+  .call h3 { margin: 0.3rem 0 0.35rem; font-size: 1.08rem; }
+  .call h3 a { color: var(--navy); text-decoration: none; }
+  .call h3 a:hover { color: var(--blue); text-decoration: underline; }
+  .call p { margin: 0 0 0.35rem; font-size: 0.95rem; }
+  .call .meta { margin: 0; }
+  .small { font-size: 0.88rem; color: var(--muted); margin-top: 1rem; }
+  .support { margin-top: 3rem; scroll-margin-top: 90px; }
+  .support-grid { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .support-grid li { background: var(--surface); border-radius: var(--radius); padding: 1rem 1.2rem; }
+  .support-grid h3 { margin: 0 0 0.3rem; font-size: 1.02rem; }
+  .support-grid p { margin: 0; font-size: 0.93rem; }
+</style>

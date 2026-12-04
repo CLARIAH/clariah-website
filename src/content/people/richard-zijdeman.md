@@ -1,9 +1,10 @@
 ---
 name: "Dr. Richard Zijdeman"
-role: "Co-lead of SSHOC-NL for CLARIAH"
-group: coordination-team
-affiliation: "International Institute of Social History (IISG)"
+role: "DARIAH National Coordinator"
+group: european-coordination
+affiliation: "International Institute of Social History (IISG), Head of the Data & Augmentation Department"
 email: "info@clariah.nl"
-order: 3
+orcid: "https://orcid.org/0000-0003-3902-3720"
+order: 1
 ---
-Represents CLARIAH in SSHOC-NL, the joint project of CLARIAH and ODISSEI, and oversees CLARIAH's tasks in it.
+Connects CLARIAH-NL to DARIAH, the European research infrastructure for the arts and humanities. He also represents CLARIAH in SSHOC-NL, the joint project of CLARIAH and ODISSEI.

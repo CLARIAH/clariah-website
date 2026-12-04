@@ -42,10 +42,11 @@ const people = defineCollection({
   schema: z.object({
     name: z.string(),
     role: z.string(),                        // CLARIAH function, e.g. "Chair of the Supervisory Board"
-    group: z.enum(['supervisory-board', 'management-board', 'coordination-team', 'former']),
+    group: z.enum(['supervisory-board', 'management-board', 'european-coordination', 'coordination-team', 'former']),
     affiliation: z.string().optional(),
     represents: z.string().optional(),       // Supervisory Board seat
     email: z.string().email().optional(),
+    orcid: z.string().url().optional(),
     photo: z.string().optional(),            // e.g. "/images/people/firstname-lastname.jpg"
     order: z.number().default(99),
     period: z.string().optional(),           // For former members, e.g. "2023–2025"
@@ -65,4 +66,21 @@ const fellows = defineCollection({
   }),
 });
 
-export const collections = { news, events, people, fellows };
+const funding = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/funding' }),
+  schema: z.object({
+    title: z.string(),
+    funder: z.string(),                      // e.g. "NWO", "European Commission"
+    kind: z.enum(['infrastructure', 'research', 'education', 'network']),
+    opens: z.coerce.date().optional(),       // date the call opens
+    deadline: z.coerce.date().optional(),    // next deadline; leave out for recurring/announced calls
+    deadline_note: z.string().optional(),    // e.g. "Statement of intent; full proposal 1 June 2027"
+    expected: z.string().optional(),         // for calls without a date yet, e.g. "Spring 2027"
+    budget: z.string().optional(),
+    url: z.string(),                         // official call page
+    relevance: z.string(),                   // why this matters for CLARIAH (shown on the card)
+    clariah_support: z.boolean().default(true),
+  }),
+});
+
+export const collections = { news, events, people, fellows, funding };

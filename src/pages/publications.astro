@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import pubs from '../data/publications.json';
+import { site } from '../data/site';
+
+// Zotero groups whose items are merged in (in the browser) with the harvested list.
+// Add more CLARIAH-related groups here, e.g. { id: '1234567', name: 'CLARIAH-NL' }.
+const zoteroGroups = [{ id: '2288915', name: 'Media Studies CLARIAH WP5' }];
+const harvested = pubs.items;
+---
+<BaseLayout title="Publications" description="Research publications related to CLARIAH-NL, from Zotero and harvested from OpenAlex." sidebar={false}>
+  <h1>Publications</h1>
+  <p class="lead">
+    Research that uses, describes or builds on the CLARIAH infrastructure. The list combines publications added by
+    researchers in Zotero with publications harvested from OpenAlex.
+  </p>
+
+  <div class="pub-tools">
+    <label class="visually-hidden" for="pub-q">Search publications</label>
+    <input id="pub-q" type="search" placeholder="Search title, author or venue…" />
+    <span id="pub-status" class="status" aria-live="polite">{harvested.length} publications</span>
+  </div>
+
+  <div id="pub-chart" class="pub-chart" aria-hidden="true"></div>
+  <div id="pub-list" class="pub-list"></div>
+  <noscript>
+    <ul>{harvested.map((p) => <li><a href={p.doi ? `https://doi.org/${p.doi}` : p.url}>{p.title}</a> ({p.year})</li>)}</ul>
+  </noscript>
+
+  <section class="callout about-list">
+    <h2>About this list</h2>
+    <ul>
+      <li>
+        <strong>Zotero</strong> <span class="badge zotero">Zotero</span>: publications added by researchers to
+        {zoteroGroups.map((g, i) => <>{i > 0 && ', '}<a href={`https://www.zotero.org/groups/${g.id}`}>{g.name}</a></>)}.
+        This is the preferred route: join a group and add your publication there.
+      </li>
+      <li>
+        <strong>Harvested</strong> <span class="badge harvested">Harvested</span>: publications from
+        <a href="https://openalex.org">OpenAlex</a> that mention CLARIAH in the title or abstract with a link to the
+        Netherlands, or acknowledge the CLARIAH-PLUS grant (NWO 184.034.023). Last harvested: {pubs.harvested}.
+      </li>
+    </ul>
+    <p>
+      Missing a publication, or seeing one that does not belong here? Let us know at
+      <a href={`mailto:${site.contactEmail}?subject=Publications%20list`}>{site.contactEmail}</a>.
+      Reports, presentations and teaching materials of CLARIAH-NL itself are on <a href={site.zenodo}>Zenodo</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<script is:inline define:vars={{ HARVESTED: harvested, GROUPS: zoteroGroups }}>
+  (function () {
+    var CACHE_KEY = 'clariah_zotero_v1';
+    var TTL = 60 * 60 * 1000;
+    var listEl = document.getElementById('pub-list');
+    var chartEl = document.getElementById('pub-chart');
+    var statusEl = document.getElementById('pub-status');
+    var qEl = document.getElementById('pub-q');
+    var all = [];
+    var openYears = new Set();
+
+    function normDoi(d) { return (d || '').toLowerCase().replace(/^https?:\/\/doi\.org\//, '').replace(/^doi:/, '').trim(); }
+    function year(s) { var m = String(s || '').match(/\b(19|20)\d{2}\b/); return m ? m[0] : ''; }
+    function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+    function fromHarvest(p) {
+      return { title: p.title, authors: p.authors, year: String(p.year || ''), doi: normDoi(p.doi), url: p.url, venue: (p.venue || '').replace(/\s*\(.*\)\s*$/, ''), prov: 'harvested' };
+    }
+    function fromZotero(it) {
+      var d = it.data || {};
+      var authors = (d.creators || []).filter(function (c) { return c.creatorType === 'author'; })
+        .map(function (c) { return c.lastName && c.firstName ? c.firstName + ' ' + c.lastName : (c.lastName || c.name || ''); });
+      return {
+        title: d.title || '(no title)', authors: authors.slice(0, 6).join(', ') + (authors.length > 6 ? ' et al.' : ''),
+        year: year(d.date), doi: normDoi(d.DOI), url: d.url || ((it.links || {}).alternate || {}).href || '',
+        venue: d.publicationTitle || d.bookTitle || d.proceedingsTitle || d.publisher || '', prov: 'zotero',
+      };
+    }
+
+    function fetchGroup(id, start, acc) {
+      return fetch('https://api.zotero.org/groups/' + id + '/items/top?format=json&limit=100&v=3&start=' + start)
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (b) { acc = acc.concat(b); return b.length === 100 ? fetchGroup(id, start + 100, acc) : acc; });
+    }
+    function loadZotero() {
+      try {
+        var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+        if (c && Date.now() - c.ts < TTL) return Promise.resolve(c.items);
+      } catch (e) {}
+      return Promise.all(GROUPS.map(function (g) { return fetchGroup(g.id, 0, []); })).then(function (lists) {
+        var items = [].concat.apply([], lists);
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), items: items })); } catch (e) {}
+        return items;
+      });
+    }
+
+    function merge(z, h) {
+      var seen = new Set();
+      var out = [];
+      z.concat(h).forEach(function (p) {
+        var k = p.doi || p.title.toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (seen.has(k)) return;
+        seen.add(k);
+        out.push(p);
+      });
+      return out.sort(function (a, b) { return (parseInt(b.year) || 0) - (parseInt(a.year) || 0) || a.title.localeCompare(b.title); });
+    }
+
+    function render() {
+      var q = (qEl.value || '').toLowerCase().trim();
+      var items = q ? all.filter(function (p) { return (p.title + ' ' + p.authors + ' ' + p.venue).toLowerCase().indexOf(q) >= 0; }) : all;
+      var byYear = {};
+      items.forEach(function (p) { var y = p.year || 'Undated'; (byYear[y] = byYear[y] || []).push(p); });
+      var years = Object.keys(byYear).sort(function (a, b) { return a === 'Undated' ? 1 : b === 'Undated' ? -1 : b - a; });
+
+      // Chart (oldest → newest)
+      var max = Math.max.apply(null, years.map(function (y) { return byYear[y].length; }).concat([1]));
+      chartEl.innerHTML = years.slice().reverse().filter(function (y) { return y !== 'Undated'; }).map(function (y) {
+        var n = byYear[y].length;
+        return '<button type="button" class="col" data-y="' + y + '" title="' + y + ': ' + n + '"><span class="n">' + n +
+          '</span><span class="bar" style="height:' + Math.max(4, Math.round((n / max) * 56)) + 'px"></span><span class="y">' + y + '</span></button>';
+      }).join('');
+
+      listEl.innerHTML = years.length ? '' : '<p>No publications found.</p>';
+      years.forEach(function (y, i) {
+        var open = q || openYears.has(y) || (openYears.size === 0 && i < 2);
+        var sec = document.createElement('section');
+        sec.className = 'year';
+        sec.id = 'y-' + y;
+        sec.innerHTML = '<button type="button" class="year-toggle" aria-expanded="' + !!open + '"><span class="yl">' + y +
+          '</span> <span class="yc">(' + byYear[y].length + ')</span><span class="chev" aria-hidden="true">▾</span></button>' +
+          '<ul class="entries"' + (open ? '' : ' hidden') + '>' + byYear[y].map(function (p) {
+            var href = p.doi ? 'https://doi.org/' + p.doi : p.url;
+            return '<li><a class="t" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + '</a>' +
+              '<div class="m">' + esc(p.authors) + (p.venue ? ' · <em>' + esc(p.venue) + '</em>' : '') + '</div>' +
+              '<span class="badge ' + p.prov + '">' + (p.prov === 'zotero' ? 'Zotero' : 'Harvested') + '</span></li>';
+          }).join('') + '</ul>';
+        var btn = sec.querySelector('.year-toggle');
+        var ul = sec.querySelector('.entries');
+        btn.addEventListener('click', function () {
+          var nowOpen = ul.hidden;
+          ul.hidden = !nowOpen;
+          btn.setAttribute('aria-expanded', String(nowOpen));
+          nowOpen ? openYears.add(y) : openYears.delete(y);
+        });
+        listEl.appendChild(sec);
+      });
+      chartEl.querySelectorAll('.col').forEach(function (c) {
+        c.addEventListener('click', function () {
+          var sec = document.getElementById('y-' + c.dataset.y);
+          if (!sec) return;
+          var ul = sec.querySelector('.entries');
+          if (ul.hidden) sec.querySelector('.year-toggle').click();
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+      statusEl.textContent = items.length + ' publications' + (q ? ' matching "' + qEl.value + '"' : '');
+    }
+
+    var h = HARVESTED.map(fromHarvest);
+    all = merge([], h);
+    render();
+    qEl.addEventListener('input', render);
+    loadZotero().then(function (z) {
+      all = merge(z.map(fromZotero), h);
+      render();
+    }).catch(function () {
+      statusEl.textContent = all.length + ' publications (Zotero could not be reached; showing harvested entries only)';
+    });
+  })();
+</script>
+
+<style>
+  .pub-tools { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 1.5rem 0 1rem; }
+  .pub-tools input {
+    flex: 1 1 280px; font: inherit; padding: 0.6rem 0.9rem; border: 1px solid #c4c9dd; border-radius: 999px;
+  }
+  .status { color: var(--muted); font-size: 0.9rem; }
+  .pub-chart {
+    display: flex; align-items: flex-end; gap: 4px; height: 96px; padding: 0.75rem 1rem 0.4rem;
+    background: var(--surface); border-radius: var(--radius); overflow-x: auto; margin-bottom: 1rem;
+  }
+  .pub-chart :global(.col) {
+    flex: 1; min-width: 26px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    background: none; border: 0; padding: 0; cursor: pointer; font: inherit;
+  }
+  .pub-chart :global(.bar) { width: 100%; background: var(--blue); border-radius: 3px 3px 0 0; }
+  .pub-chart :global(.col:hover .bar) { background: var(--accent); }
+  .pub-chart :global(.n), .pub-chart :global(.y) { font-size: 0.62rem; color: var(--muted); line-height: 1.3; }
+  .pub-list :global(.year) { margin-top: 1.25rem; scroll-margin-top: 90px; }
+  .pub-list :global(.year-toggle) {
+    display: flex; align-items: baseline; gap: 0.4rem; width: 100%; background: none; border: 0; cursor: pointer;
+    border-bottom: 3px solid var(--blue); padding: 0 0 0.3rem; font: inherit; text-align: left;
+  }
+  .pub-list :global(.yl) { font-size: 1.3rem; font-weight: 800; color: var(--navy); }
+  .pub-list :global(.yc) { color: var(--muted); font-size: 0.85rem; }
+  .pub-list :global(.chev) { margin-left: auto; color: var(--muted); transition: transform 0.15s; }
+  .pub-list :global(.year-toggle[aria-expanded='false'] .chev) { transform: rotate(-90deg); }
+  .pub-list :global(.entries) { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+  .pub-list :global(.entries li) { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+  .pub-list :global(.t) { font-weight: 600; color: var(--navy); text-decoration: none; }
+  .pub-list :global(.t:hover) { color: var(--blue); text-decoration: underline; }
+  .pub-list :global(.m) { font-size: 0.86rem; color: var(--muted); margin: 0.15rem 0 0.3rem; }
+  :global(.badge) {
+    display: inline-block; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 0.1em 0.5em; border-radius: 4px;
+  }
+  :global(.badge.zotero) { background: #e3f4ea; color: #1a6b38; }
+  :global(.badge.harvested) { background: #fde8ef; color: #a5163f; }
+  .about-list { margin-top: 3rem; }
+  .about-list h2 { margin-top: 0; font-size: 1.2rem; }
+</style>
