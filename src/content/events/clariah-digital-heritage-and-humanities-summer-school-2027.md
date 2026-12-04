@@ -7,6 +7,7 @@ location: "IISG Cruquiusweg 31, Amsterdam, 1019 AT"
 organiser: clariah
 categories: ["CLARIAH Event", "Summer School"]
 description: "ECTS: 3 ECTS (for RMA and PhD students participating in the summer school) From June 28 to 01 July 01, 2027, CLARIAH will once again host its annual summer school in Digital Heritage and Humanities…"
+projects: [sshoc-nl]
 ---
 **ECTS:** 3 ECTS (for RMA and PhD students participating in the summer school)
 

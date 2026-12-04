@@ -1,0 +1,8 @@
+name: "University of Amsterdam"
+short: "UvA"
+ror: "https://ror.org/04dkp9463"
+url: "https://www.uva.nl/"
+logo: "/images/partners/logo_UvA_grey.png"
+kind: university
+partner: true
+order: 3

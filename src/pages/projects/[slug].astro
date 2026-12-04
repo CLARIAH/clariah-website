@@ -1,0 +1,138 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import EventCard from '../../components/EventCard.astro';
+import { data, resolve, projectRelations, orgLabel } from '../../lib/data';
+import { isUpcoming, url } from '../../lib/base';
+import { projectLd } from '../../lib/jsonld';
+
+export async function getStaticPaths() {
+  const d = await data();
+  return d.projects.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const p = item.data;
+const d = await data();
+const { Content } = await render(item);
+const rel = await projectRelations(item.id);
+const funder = resolve(d.maps.organisations, p.funder)[0];
+const withOrgs = resolve(d.maps.organisations, p.with);
+const partners = resolve(d.maps.organisations, p.partners);
+const themes = resolve(d.maps.themes, p.themes);
+const facilities = resolve(d.maps.facilities, p.facilities);
+const contacts = [...resolve(d.maps.people, p.contacts), ...rel.people.filter((x) => !p.contacts.some((c) => c.id === x.id))];
+const parent = resolve(d.maps.projects, p.parent)[0];
+const upcoming = rel.events.filter((e) => isUpcoming(e.data.date, e.data.end_date)).reverse();
+const past = rel.events.filter((e) => !isUpcoming(e.data.date, e.data.end_date)).slice(0, 3);
+const heading = p.kind === 'programme' && item.id !== 'pdi-ssh' ? `CLARIAH in ${p.title.replace(/^The /, 'the ')}` : p.title;
+const ld = await projectLd(item);
+---
+<BaseLayout title={heading} description={p.summary}>
+  <JsonLd data={ld} slot="head" />
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href={url('projects/')}>Projects</a>
+    {parent && <> / <a href={url(`projects/${parent.id}/`)}>{parent.data.acronym ?? parent.data.title}</a></>}
+  </nav>
+  <h1>{heading}</h1>
+  <p class="lead">{p.summary}</p>
+
+  <dl class="facts">
+    {funder && <div><dt>Funder</dt><dd>{orgLabel(funder)}{p.scheme && <span class="muted"> · {p.scheme}</span>}</dd></div>}
+    {p.start && <div><dt>Period</dt><dd>{p.start}–{p.end ?? ''}</dd></div>}
+    {withOrgs.length > 0 && <div><dt>Together with</dt><dd>{withOrgs.map((o, i) => <>{i > 0 && ', '}<a href={o.data.url}>{orgLabel(o)}</a></>)}</dd></div>}
+    {p.grant_id && <div><dt>Grant</dt><dd>NWO {p.grant_id}</dd></div>}
+    {p.website && <div><dt>Website</dt><dd><a href={p.website}>{new URL(p.website).hostname.replace(/^www\./, '')}</a></dd></div>}
+  </dl>
+
+  <div class="prose"><Content /></div>
+
+  {rel.children.length > 0 && (
+    <section>
+      <h2>Projects</h2>
+      <ul class="projects">
+        {rel.children.map((c) => (
+          <li><a href={url(`projects/${c.id}/`)}><span class="acr">{c.data.acronym ?? c.data.title}</span><span class="sum">{c.data.summary}</span></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {themes.length > 0 && (
+    <section>
+      <h2>Work areas</h2>
+      <ul class="chips">{themes.map((t) => <li><a href={url(`projects/#${t.id}`)}>{t.data.title}</a></li>)}</ul>
+    </section>
+  )}
+
+  {facilities.length > 0 && (
+    <section>
+      <h2>Facilities</h2>
+      <ul class="chips">{facilities.map((f) => <li><a href={url(`facilities/#${f.id}`)}>{f.data.name}</a></li>)}</ul>
+    </section>
+  )}
+
+  {partners.length > 0 && (
+    <section>
+      <h2>Partners</h2>
+      <p>{partners.map((o, i) => <>{i > 0 && ', '}<a href={o.data.url}>{o.data.name}</a></>)}</p>
+    </section>
+  )}
+
+  {upcoming.length > 0 && (
+    <section>
+      <h2>Upcoming events</h2>
+      <div class="cards">{upcoming.map((e) => <EventCard item={e} />)}</div>
+    </section>
+  )}
+
+  {rel.news.length > 0 && (
+    <section>
+      <h2>News</h2>
+      <div class="cards">{rel.news.slice(0, 6).map((n) => <NewsCard item={n} />)}</div>
+    </section>
+  )}
+
+  {past.length > 0 && (
+    <section>
+      <h2>Past events</h2>
+      <div class="cards">{past.map((e) => <EventCard item={e} />)}</div>
+    </section>
+  )}
+
+  {contacts.length > 0 && (
+    <section>
+      <h2>Contact</h2>
+      <ul class="contacts">
+        {contacts.map((c) => (
+          <li><strong>{c.data.name}</strong> · {c.data.role}{c.data.email && <> · <a href={`mailto:${c.data.email}`}>{c.data.email}</a></>}</li>
+        ))}
+      </ul>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .facts {
+    display: grid; gap: 0.75rem 2rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    background: var(--surface); border-radius: var(--radius); padding: 1.1rem 1.3rem; margin: 0 0 2rem;
+  }
+  .facts dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+  .facts dd { margin: 0.15rem 0 0; font-weight: 600; color: var(--navy); }
+  .muted { font-weight: 400; color: var(--muted); }
+  .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chips a {
+    display: inline-block; padding: 0.35em 0.9em; border-radius: 999px; border: 1px solid var(--border);
+    text-decoration: none; font-weight: 600; font-size: 0.92rem; color: var(--navy); background: #fff;
+  }
+  .chips a:hover { border-color: var(--blue); color: var(--blue); }
+  .projects { list-style: none; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .projects a {
+    display: flex; flex-direction: column; gap: 0.2rem; height: 100%; padding: 0.9rem 1.1rem; text-decoration: none;
+    border: 1px solid var(--border); border-left: 4px solid #0b7a6b; border-radius: var(--radius); color: var(--text);
+  }
+  .acr { font-weight: 800; color: var(--navy); }
+  .sum { font-size: 0.9rem; color: var(--muted); }
+  .contacts { padding-left: 1.2rem; }
+</style>

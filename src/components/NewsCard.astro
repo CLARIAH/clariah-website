@@ -2,6 +2,7 @@
 import type { NewsEntry } from '../lib/collections';
 import { formatDate, url } from '../lib/base';
 import Logo from './Logo.astro';
+import ProjectTags from './ProjectTags.astro';
 interface Props { item: NewsEntry; }
 const { item } = Astro.props;
 const d = item.data;
@@ -16,5 +17,6 @@ const d = item.data;
     <div class="meta"><time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date)}</time></div>
     <h3><a href={url(`news/${item.id}/`)}>{d.title}</a></h3>
     {d.description && <p>{d.description}</p>}
+    <ProjectTags refs={d.projects} />
   </div>
 </article>

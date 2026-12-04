@@ -1,0 +1,37 @@
+// llms.txt (https://llmstxt.org): a short Markdown overview for language models.
+import type { APIRoute } from 'astro';
+import { data } from '../lib/data';
+import { abs } from '../lib/jsonld';
+import { site } from '../data/site';
+import { collections } from '../lib/api';
+
+export const GET: APIRoute = async () => {
+  const d = await data();
+  const L: string[] = [];
+  L.push(`# ${site.name}`, '');
+  L.push(`> ${site.description} ${site.name} (${site.fullName}) is a membership organisation of universities, research institutes and heritage institutions, and the Dutch counterpart of the European research infrastructures CLARIN and DARIAH.`, '');
+  L.push('Full content as plain text: ' + abs('llms-full.txt'), '');
+  L.push('## Main pages', '');
+  [
+    ['About CLARIAH', 'about/', 'what CLARIAH-NL is and does, history and European context'],
+    ['Organisation', 'about/organisation/', 'boards, European coordination, coordination team, contact'],
+    ['Strategic agenda', 'about/strategy/', 'Roadmap 2027–2032, SSHOC-NL, Macroscope'],
+    ['Partners', 'about/partners/', 'partner organisations and networks'],
+    ['Core facilities', 'facilities/', 'services such as the Media Suite, SANE and Delpher, and what researchers can do with them'],
+    ['Projects', 'projects/', 'CLARIAH in SSHOC-NL, in the Macroscope and in PDI-SSH projects; work areas'],
+    ['Publications', 'publications/', 'research using CLARIAH'],
+    ['Events', 'events/', 'CLARIAH and partner events'],
+    ['News', 'news/', 'news items'],
+    ['Fellowships', 'fellows/', 'CLARIAH Fellowships for research and teaching'],
+    ['Funding', 'funding/', 'open calls and support for proposals'],
+    ['Education', 'learn/', 'teaching materials and the Summer School'],
+  ].forEach(([t, p, desc]) => L.push(`- [${t}](${abs(p)}): ${desc}`));
+  L.push('', '## Projects', '');
+  d.projects.forEach((p) => L.push(`- [${p.data.acronym ?? p.data.title}](${abs(`projects/${p.id}/`)}): ${p.data.summary}`));
+  L.push('', '## Core facilities', '');
+  d.facilities.forEach((f) => L.push(`- [${f.data.name}](${f.data.url}): ${f.data.summary}`));
+  L.push('', '## Structured data (schema.org JSON-LD)', '');
+  collections.forEach((c) => L.push(`- [${c}](${abs(`api/${c}.json`)})`));
+  L.push('', '## Contact', '', `- E-mail: ${site.contactEmail}`, `- LinkedIn: ${site.linkedin}`);
+  return new Response(L.join('\n') + '\n', { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
+};

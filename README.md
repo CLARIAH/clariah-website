@@ -18,3 +18,8 @@ Commit and push to `main`; the site is rebuilt automatically within a few minute
 npm install
 npm run dev
 ```
+- **Project:** copy `src/content/projects/_template.md`. Label news and events with `projects: [project-id]` to show them on the project page.
+- **Core facility:** copy `src/content/facilities/_template.md`.
+- **Organisation:** copy `src/content/organisations/_template.yaml`.
+
+See `docs/data-model.md` for all fields and how the content is published as structured data (`/api/`, `/llms.txt`).

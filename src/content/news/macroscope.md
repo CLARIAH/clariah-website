@@ -4,6 +4,7 @@ date: 2025-11-03
 description: "How do stories shape the way people see one another and how have these stories changed over time? Why do some communities hold together while others fall apart? And what helps trust flourish—or…"
 image: "/images/news/macroscope.png"
 image_alt: ""
+projects: [macroscope]
 ---
 How do stories shape the way people see one another and how have these stories changed over time? Why do some communities hold together while others fall apart? And what helps trust flourish—or fade—in an age of constant information?
 

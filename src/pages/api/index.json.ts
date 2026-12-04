@@ -1,0 +1,21 @@
+import type { APIRoute } from 'astro';
+import { collections, build } from '../../lib/api';
+import { abs } from '../../lib/jsonld';
+import { site } from '../../data/site';
+
+export const GET: APIRoute = async () => {
+  const endpoints = await Promise.all(
+    collections.map(async (c) => ({ name: c, url: abs(`api/${c}.json`), count: (await build(c)).length }))
+  );
+  const body = {
+    name: `${site.name} data`,
+    description:
+      'Structured data about CLARIAH-NL as schema.org JSON-LD: organisations, people, projects, work areas (themes), facilities, events, news, funding calls and publications.',
+    generated: new Date().toISOString(),
+    license: 'CC BY 4.0',
+    documentation: 'https://github.com/roelandordelman/clariah-website/blob/main/docs/data-model.md',
+    llms: abs('llms.txt'),
+    endpoints,
+  };
+  return new Response(JSON.stringify(body, null, 1), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+};

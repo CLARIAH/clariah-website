@@ -2,6 +2,7 @@
 import type { EventEntry } from '../lib/collections';
 import { formatRange, isUpcoming, url } from '../lib/base';
 import Logo from './Logo.astro';
+import ProjectTags from './ProjectTags.astro';
 interface Props { item: EventEntry; }
 const { item } = Astro.props;
 const d = item.data;
@@ -20,13 +21,15 @@ const past = !isUpcoming(d.date, d.end_date);
     </div>
     <h3><a href={url(`events/${item.id}/`)}>{d.title}</a></h3>
     {d.location && <p class="loc">{d.location}</p>}
-    <div>
+    <div class="labels">
       {d.organiser === 'partner' ? <span class="tag partner">Partner event</span> : <span class="tag">CLARIAH event</span>}
+      <ProjectTags refs={d.projects} />
     </div>
   </div>
 </article>
 
 <style>
   .loc { font-size: 0.9rem; }
+  .labels { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
   .event-card.past .card-img img { filter: grayscale(0.4); opacity: 0.9; }
 </style>

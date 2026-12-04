@@ -5,5 +5,7 @@ group: coordination-team
 affiliation: "University of Amsterdam"
 email: "info@clariah.nl"
 order: 7
+organisation: uva
+projects: [sshoc-nl]
 ---
 Supports CLARIAH's education activities and the organisation of the Summer School.

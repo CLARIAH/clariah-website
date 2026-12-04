@@ -4,6 +4,7 @@ date: 2026-03-23
 description: "With this call for fellowships, CLARIAHNL invites scholars to apply for opportunities to conduct original and innovative interdisciplinary research projects in the arts and humanities, based on…"
 image: "/images/news/CLARIAH-NL-Fellowship-Call-2026.png"
 image_alt: ""
+projects: [sshoc-nl]
 ---
 With this call for fellowships, CLARIAH-NL invites scholars to apply for opportunities to conduct original and innovative interdisciplinary research projects in the arts and humanities, based on digital collections, datasets, and tools made available by CLARIAH.
 

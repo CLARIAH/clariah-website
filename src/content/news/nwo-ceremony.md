@@ -4,6 +4,7 @@ date: 2026-04-20
 description: "From telescope to Macroscope. Last week, ODISSEI and CLARIAH celebrated the official Macroscope as well as ten other projects that are part of highquality largescale scientific infrastructure (LSRI).…"
 image: "/images/news/NWO-Ceremony.jpg"
 image_alt: ""
+projects: [macroscope]
 ---
 **From telescope to Macroscope. **
 

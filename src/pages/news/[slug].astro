@@ -3,6 +3,9 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getNews } from '../../lib/collections';
 import { formatDate, url } from '../../lib/base';
+import ProjectTags from '../../components/ProjectTags.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { newsLd } from '../../lib/jsonld';
 
 export async function getStaticPaths() {
   const news = await getNews();
@@ -13,12 +16,14 @@ const { Content } = await render(item);
 const d = item.data;
 ---
 <BaseLayout title={d.title} description={d.description} image={d.image}>
+  <JsonLd data={newsLd(item)} slot="head" />
   <article>
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('news/')}>News</a></nav>
     <h1>{d.title}</h1>
     <p class="meta">
       <time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date)}</time>
       {d.author && <span>By {d.author}</span>}
+      <ProjectTags refs={d.projects} />
     </p>
     {d.image && (
       <figure class="hero-img">

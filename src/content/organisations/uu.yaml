@@ -1,0 +1,8 @@
+name: "Utrecht University"
+short: "UU"
+ror: "https://ror.org/04pp8hn57"
+url: "https://www.uu.nl/"
+logo: "/images/partners/logo_UU_grey.png"
+kind: university
+partner: true
+order: 4

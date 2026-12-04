@@ -1,0 +1,8 @@
+name: "Vrije Universiteit Amsterdam"
+short: "VU"
+ror: "https://ror.org/008xxew50"
+url: "https://vu.nl/"
+logo: "/images/partners/logo_VU_grey.png"
+kind: university
+partner: true
+order: 2

@@ -1,0 +1,28 @@
+// Shared builder for the /api/*.json exports, llms.txt and llms-full.txt.
+import { data } from './data';
+import {
+  clariahLd, orgLd, personLd, projectLd, themeLd, facilityLd, eventLd, newsLd, fundingLd, publicationLd,
+} from './jsonld';
+import pubs from '../data/publications.json';
+import { isUpcoming } from './base';
+
+export const collections = [
+  'organisations', 'people', 'projects', 'themes', 'facilities', 'events', 'news', 'funding', 'publications',
+] as const;
+
+export async function build(collection: (typeof collections)[number]) {
+  const d = await data();
+  switch (collection) {
+    case 'organisations': return [clariahLd(), ...d.organisations.map(orgLd)];
+    case 'people': return Promise.all(d.people.map(personLd));
+    case 'projects': return Promise.all(d.projects.map(projectLd));
+    case 'themes': return d.themes.map(themeLd);
+    case 'facilities': return d.facilities.map(facilityLd);
+    case 'events': return d.events.map(eventLd);
+    case 'news': return d.news.map(newsLd);
+    case 'funding':
+      return d.funding.filter((c) => !c.data.deadline || isUpcoming(c.data.deadline)).map(fundingLd);
+    case 'publications': return pubs.items.map(publicationLd);
+  }
+}
+

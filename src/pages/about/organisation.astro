@@ -2,6 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { url } from '../../lib/base';
+import JsonLd from '../../components/JsonLd.astro';
+import { personLd } from '../../lib/jsonld';
 
 const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(people.map(async (p) => ({ p, Content: (await render(p)).Content })));
@@ -29,9 +31,11 @@ const groups = [
 ] as const;
 const initials = (name: string) =>
   name.replace(/^(Prof\.|Dr\.|dr\.|\s)+/g, '').split(/\s+/).filter((w) => /^[A-ZÀ-Ý]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
+const ld = await Promise.all(people.map(personLd));
 const former = rendered.filter(({ p }) => p.data.group === 'former');
 ---
-<BaseLayout title="Organisation" description="How CLARIAH-NL is organised: Supervisory Board, Management Board and Coordination Team.">
+<BaseLayout title="Organisation" description="How CLARIAH-NL is organised: Supervisory Board, Management Board, European Coordination and Coordination Team.">
+  <JsonLd data={ld} slot="head" />
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('about/')}>About</a></nav>
   <h1>Organisation</h1>
   <p class="lead">
@@ -52,7 +56,7 @@ const former = rendered.filter(({ p }) => p.data.group === 'former');
       <p>{g.text}</p>
       <ul class="people">
         {rendered.filter(({ p }) => p.data.group === g.id).map(({ p, Content }) => (
-          <li class="person">
+          <li class="person" id={p.id}>
             {p.data.photo ? (
               <img class="avatar" src={url(p.data.photo)} alt="" width="72" height="72" loading="lazy" />
             ) : (
@@ -109,6 +113,7 @@ const former = rendered.filter(({ p }) => p.data.group === 'former');
   }
   .toc a:hover { border-color: var(--blue); color: var(--blue); }
   .people { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .person { scroll-margin-top: 90px; }
   .person {
     display: flex; gap: 1rem; padding: 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: #fff;
   }

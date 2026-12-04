@@ -1,0 +1,7 @@
+name: "KNAW Humanities Cluster"
+short: "HuC"
+ror: "https://ror.org/03d6d4g93"
+url: "https://huc.knaw.nl/"
+kind: research-institute
+partner: true
+order: 12

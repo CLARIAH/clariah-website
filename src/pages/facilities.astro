@@ -1,11 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { facilities, facilityCategories } from '../data/facilities';
+import JsonLd from '../components/JsonLd.astro';
+import { data, resolve, facilityRelations, orgLabel } from '../lib/data';
+import { facilityLd } from '../lib/jsonld';
 import { url } from '../lib/base';
 
+const facilityCategories = {
+  thematic: { label: 'Thematic facilities', text: 'Services built around the collections and methods of a research domain.' },
+  generic: { label: 'Generic facilities', text: 'Shared services for storing, computing on and securely analysing data.' },
+  discovery: { label: 'Finding data and tools', text: 'Catalogues and registries to find datasets, tools and vocabularies.' },
+} as const;
 const cats = Object.entries(facilityCategories) as [keyof typeof facilityCategories, (typeof facilityCategories)[keyof typeof facilityCategories]][];
+const d = await data();
+const facilities = await Promise.all(
+  d.facilities.map(async (f) => ({
+    f,
+    hosts: resolve(d.maps.organisations, f.data.hosts),
+    rel: await facilityRelations(f.id),
+  }))
+);
 ---
 <BaseLayout title="Core facilities" description="The core facilities of the CLARIAH infrastructure and what researchers can do with them." sidebar={false}>
+  <JsonLd data={d.facilities.map(facilityLd)} slot="head" />
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('resources/')}>Tools, Data &amp; Learn</a></nav>
   <h1>Core facilities</h1>
   <p class="lead">
@@ -23,20 +39,23 @@ const cats = Object.entries(facilityCategories) as [keyof typeof facilityCategor
       <h2>{c.label}</h2>
       <p class="cat-text">{c.text}</p>
       <ul class="tiles">
-        {facilities.filter((f) => f.category === k).map((f) => (
-          <li class="tile">
+        {facilities.filter(({ f }) => f.data.category === k).map(({ f, hosts, rel }) => (
+          <li class="tile" id={f.id}>
             <div class="tile-head">
-              {f.logo && <img src={url(`images/facilities/${f.logo}`)} alt="" />}
+              {f.data.logo && <img src={url(f.data.logo)} alt="" />}
               <div>
-                <h3>{f.name}</h3>
-                <p class="host">{f.host}</p>
+                <h3>{f.data.name}</h3>
+                <p class="host">{f.data.host_note ?? hosts.map((h) => h.data.name).join(', ')}</p>
               </div>
             </div>
-            {f.domain && <span class="tag">{f.domain}</span>}
-            <p class="summary">{f.summary}</p>
+            {f.data.domain && <span class="tag">{f.data.domain}</span>}
+            <p class="summary">{f.data.summary}</p>
             <p class="cando-label">What you can do</p>
-            <ul class="cando">{f.canDo.map((c) => <li>{c}</li>)}</ul>
-            <a class="go" href={f.url} target="_blank" rel="noopener noreferrer">Go to {f.name} <span aria-hidden="true">↗</span></a>
+            <ul class="cando">{f.data.can_do.map((c) => <li>{c}</li>)}</ul>
+            {rel.projects.length > 0 && (
+              <p class="built">Developed in: {rel.projects.map((p, i) => <>{i > 0 && ', '}<a href={url(`projects/${p.id}/`)}>{p.data.acronym ?? p.data.title}</a></>)}</p>
+            )}
+            <a class="go" href={f.data.url} target="_blank" rel="noopener noreferrer">Go to {f.data.name} <span aria-hidden="true">↗</span></a>
           </li>
         ))}
       </ul>
@@ -89,6 +108,8 @@ const cats = Object.entries(facilityCategories) as [keyof typeof facilityCategor
   .cando-label { margin: 0.4rem 0 0; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
   .cando { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; flex: 1; }
   .cando li { margin-bottom: 0.25rem; }
+  .tile { scroll-margin-top: 90px; }
+  .built { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--muted); }
   .go { font-weight: 600; text-decoration: none; margin-top: 0.4rem; }
   .go:hover { text-decoration: underline; }
 </style>

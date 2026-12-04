@@ -1,0 +1,29 @@
+---
+// Small project labels for news items and events.
+import { data, resolve } from '../lib/data';
+import { url } from '../lib/base';
+interface Props { refs?: { id: string }[]; link?: boolean; }
+const { refs = [], link = true } = Astro.props;
+const d = await data();
+const projects = resolve(d.maps.projects, refs);
+---
+{projects.length > 0 && (
+  <span class="ptags">
+    {projects.map((p) =>
+      link ? (
+        <a class="ptag" href={url(`projects/${p.id}/`)}>{p.data.acronym ?? p.data.title}</a>
+      ) : (
+        <span class="ptag">{p.data.acronym ?? p.data.title}</span>
+      )
+    )}
+  </span>
+)}
+
+<style>
+  .ptags { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; position: relative; z-index: 1; }
+  .ptag {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; padding: 0.15em 0.55em; border-radius: 4px;
+    background: #e6f7f4; color: #0b7a6b; text-decoration: none; border: 1px solid #bfe9e1;
+  }
+  a.ptag:hover { background: #0b7a6b; color: #fff; }
+</style>

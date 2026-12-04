@@ -6,6 +6,7 @@ location: "Koningsbergerstraat 9 Koningsbergerstraat 9, Utrecht, 3531 AJ"
 organiser: clariah
 categories: ["CLARIAH Event", "Network", "ODISSEI"]
 description: "A fullday programme designed exclusively for graduate school directors and programme coordinators. Join us for a day of demonstrations and dialogue on how research infrastructure for Social Sciences…"
+projects: [sshoc-nl]
 ---
 ## *A full-day programme designed exclusively for graduate school directors and programme coordinators.*
 

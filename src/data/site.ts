@@ -24,10 +24,19 @@ export const nav: NavGroup[] = [
       { label: 'Core facilities', href: 'facilities/', description: 'Media Suite, SANE, Delpher and more' },
       { label: 'Education', href: 'learn/', description: 'Teaching with CLARIAH' },
       { label: 'Summer School', href: 'learn/summer-school/' },
-      { label: 'Publications', href: 'publications/', description: 'Research using CLARIAH' },
       { label: 'Documents', href: 'resources/#documents', description: 'CLARIAH-NL reports on Zenodo' },
     ],
   },
+  {
+    label: 'Projects',
+    items: [
+      { label: 'All projects', href: 'projects/', description: 'Programmes, projects and work areas' },
+      { label: 'CLARIAH in SSHOC-NL', href: 'projects/sshoc-nl/' },
+      { label: 'CLARIAH in the Macroscope', href: 'projects/macroscope/' },
+      { label: 'PDI-SSH projects', href: 'projects/pdi-ssh/' },
+    ],
+  },
+  { label: 'Publications', href: 'publications/' },
   {
     label: 'News & Events',
     items: [
@@ -36,8 +45,14 @@ export const nav: NavGroup[] = [
       { label: 'Newsletter', href: 'newsletter/' },
     ],
   },
-  { label: 'Fellows', href: 'fellows/' },
-  { label: 'Funding', href: 'funding/' },
+  {
+    label: 'Fellows & Funding',
+    items: [
+      { label: 'Fellowships', href: 'fellows/', description: 'Time and funding to work with CLARIAH' },
+      { label: 'Funding opportunities', href: 'funding/', description: 'Open and upcoming calls' },
+      { label: 'Support for proposals', href: 'funding/#support', description: 'How CLARIAH can help' },
+    ],
+  },
   {
     label: 'About',
     align: 'right',

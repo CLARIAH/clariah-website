@@ -6,6 +6,8 @@ import Footer from '../components/Footer.astro';
 import Sidebar from '../components/Sidebar.astro';
 import { site } from '../data/site';
 import { url } from '../lib/base';
+import JsonLd from '../components/JsonLd.astro';
+import { clariahLd } from '../lib/jsonld';
 
 interface Props {
   title?: string;
@@ -37,6 +39,10 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="text/markdown" title="CLARIAH-NL for language models" href={url('llms.txt')} />
+    <link rel="alternate" type="application/json" title="CLARIAH-NL data (schema.org JSON-LD)" href={url('api/index.json')} />
+    <JsonLd data={clariahLd()} />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

@@ -4,6 +4,7 @@ date: 2025-03-24
 organiser: partner
 categories: ["Call"]
 description: "SHOCNL is a consortium of research infrastructures aimed to create a stateoftheart ecosystem of services, data, and tools for the social sciences and humanities sector. The project facilitates…"
+projects: [sshoc-nl]
 ---
 ![](/images/events/CLARIAH-Fellowship-Call-2025.png)
 

@@ -1,0 +1,122 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { data, resolve, themeProjects } from '../../lib/data';
+import { url } from '../../lib/base';
+import { projectLd } from '../../lib/jsonld';
+
+const d = await data();
+const programmes = d.projects.filter((p) => p.data.kind === 'programme');
+const childrenOf = (id: string) => d.projects.filter((p) => p.data.parent?.id === id);
+const themes = await Promise.all(
+  d.themes.map(async (t) => ({
+    t,
+    Content: (await render(t)).Content,
+    projects: await themeProjects(t.id),
+    facilities: resolve(d.maps.facilities, t.data.facilities),
+  }))
+);
+const ld = await Promise.all(d.projects.map((p) => projectLd(p)));
+---
+<BaseLayout title="Projects" description="How CLARIAH-NL develops the infrastructure: CLARIAH in SSHOC-NL, in the Macroscope, and in PDI-SSH projects." sidebar={false}>
+  <JsonLd data={ld} slot="head" />
+  <h1>Projects</h1>
+  <p class="lead">
+    The CLARIAH infrastructure is developed in projects. Most of this work now takes place together with ODISSEI,
+    the national infrastructure for the social sciences, under one joint board. Here you find what CLARIAH contributes.
+  </p>
+
+  <section aria-labelledby="programmes">
+    <h2 id="programmes">Programmes</h2>
+    <ul class="programmes">
+      {programmes.map((p) => (
+        <li class="programme">
+          <p class="kicker">{p.data.scheme}{p.data.start && <> · {p.data.start}–{p.data.end ?? ''}</>}</p>
+          <h3><a href={url(`projects/${p.id}/`)}>{p.data.kind === 'programme' && p.id !== 'pdi-ssh' ? `CLARIAH in ${p.data.title.replace(/^The /, 'the ')}` : p.data.title}</a></h3>
+          <p>{p.data.summary}</p>
+          {childrenOf(p.id).length > 0 && <p class="sub">{childrenOf(p.id).length} projects</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {programmes.filter((p) => childrenOf(p.id).length).map((p) => (
+    <section aria-labelledby={`sub-${p.id}`}>
+      <h2 id={`sub-${p.id}`}>{p.data.title}</h2>
+      <ul class="projects">
+        {childrenOf(p.id).map((c) => (
+          <li>
+            <a href={url(`projects/${c.id}/`)}>
+              <span class="acr">{c.data.acronym ?? c.data.title}</span>
+              <span class="sum">{c.data.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section aria-labelledby="themes">
+    <h2 id="themes">Work areas</h2>
+    <p>
+      The work in SSHOC-NL, the Macroscope and PDI-SSH is organised in shared work areas. They cut across projects,
+      so you can also start from a topic.
+    </p>
+    <div class="themes">
+      {themes.map(({ t, Content, projects, facilities }) => (
+        <details class="theme" id={t.id}>
+          <summary>
+            <span class="t-title">{t.data.title}</span>
+            <span class="t-sum">{t.data.summary}</span>
+          </summary>
+          <div class="t-body">
+            <Content />
+            {projects.length > 0 && (
+              <p class="rel"><strong>Projects:</strong> {projects.map((p, i) => <>{i > 0 && ', '}<a href={url(`projects/${p.id}/`)}>{p.data.acronym ?? p.data.title}</a></>)}</p>
+            )}
+            {facilities.length > 0 && (
+              <p class="rel"><strong>Facilities:</strong> {facilities.map((f, i) => <>{i > 0 && ', '}<a href={url(`facilities/#${f.id}`)}>{f.data.name}</a></>)}</p>
+            )}
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .programmes { list-style: none; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .programme {
+    padding: 1.4rem; border-radius: var(--radius); color: #fff; position: relative;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+  }
+  .programme:nth-child(2) { background: linear-gradient(135deg, var(--navy), #0b7a6b); }
+  .programme:nth-child(3) { background: linear-gradient(135deg, var(--navy), #6b2bd1); }
+  .programme h3 { margin: 0.2rem 0 0.5rem; font-size: 1.3rem; }
+  .programme h3 a { color: #fff; text-decoration: none; }
+  .programme h3 a::after { content: ''; position: absolute; inset: 0; }
+  .programme p { margin: 0; color: #dfe5ff; font-size: 0.95rem; }
+  .programme .kicker { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: #aebcff; }
+  .programme .sub { margin-top: 0.6rem; font-weight: 700; color: #fff; }
+  .projects { list-style: none; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .projects a {
+    display: flex; flex-direction: column; gap: 0.2rem; height: 100%; padding: 0.9rem 1.1rem; text-decoration: none;
+    border: 1px solid var(--border); border-left: 4px solid #0b7a6b; border-radius: var(--radius); background: #fff; color: var(--text);
+  }
+  .projects a:hover { border-color: #0b7a6b; }
+  .acr { font-weight: 800; color: var(--navy); }
+  .sum { font-size: 0.9rem; color: var(--muted); line-height: 1.45; }
+  .themes { display: flex; flex-direction: column; gap: 0.6rem; }
+  .theme { border: 1px solid var(--border); border-radius: var(--radius); background: #fff; scroll-margin-top: 90px; }
+  .theme summary { cursor: pointer; padding: 0.9rem 1.1rem; display: flex; flex-direction: column; gap: 0.15rem; list-style: none; }
+  .theme summary::-webkit-details-marker { display: none; }
+  .theme summary::after { content: '+'; position: absolute; right: 1.2rem; font-weight: 700; color: var(--blue); }
+  .theme { position: relative; }
+  .theme[open] summary::after { content: '–'; }
+  .t-title { font-weight: 700; color: var(--navy); padding-right: 2rem; }
+  .t-sum { font-size: 0.92rem; color: var(--muted); }
+  .t-body { padding: 0 1.1rem 1rem; font-size: 0.95rem; }
+  .t-body :global(p) { margin: 0 0 0.6rem; }
+  .rel { font-size: 0.9rem; }
+</style>

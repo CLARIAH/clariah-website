@@ -7,6 +7,7 @@ categories: ["CLARIAH Event", "SSHOC-NL"]
 description: "Photo by Apex Virtual Education on Unsplash Teaching through Data: A Practical Afternoon for Lecturers and Educators On Wednesday 10 March 2027, ODISSEI and CLARIAH host a free halfday workshop in…"
 image: "/images/events/apexvirtualeducation.jpg"
 image_alt: "Teaching through Data: A Practical Afternoon for Course Directors, Lecturers, and Educators"
+projects: [sshoc-nl]
 ---
 ![](/images/events/apexvirtualeducation.jpg)
 

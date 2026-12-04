@@ -1,12 +1,16 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { partners } from '../../data/partners';
+import JsonLd from '../../components/JsonLd.astro';
+import { data } from '../../lib/data';
+import { orgLd } from '../../lib/jsonld';
 import { url } from '../../lib/base';
 
-const members = partners.filter((p) => p.type === 'member');
-const network = partners.filter((p) => p.type === 'network');
+const d = await data();
+const members = d.organisations.filter((o) => o.data.partner);
+const network = d.organisations.filter((o) => !o.data.partner && ['infrastructure', 'network'].includes(o.data.kind));
 ---
 <BaseLayout title="Partners" description="The universities, research institutes and heritage institutions that together form CLARIAH-NL.">
+  <JsonLd data={d.organisations.map(orgLd)} slot="head" />
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('about/')}>About</a></nav>
   <h1>CLARIAH-NL Partners</h1>
   <p class="lead">
@@ -16,13 +20,13 @@ const network = partners.filter((p) => p.type === 'network');
 
   <h2>Partners</h2>
   <ul class="partner-grid">
-    {members.map((p) => (
-      <li>
+    {members.map(({ id, data: p }) => (
+      <li id={id}>
         <a href={p.url} target="_blank" rel="noopener noreferrer" title={`${p.name} (opens in a new window)`}>
           <span class="logo-box">
-            {p.logo ? <img src={url(`images/partners/${p.logo}`)} alt="" loading="lazy" /> : <span class="abbr">{p.abbr ?? p.name}</span>}
+            {p.logo ? <img src={url(p.logo)} alt="" loading="lazy" /> : <span class="abbr">{p.short ?? p.name}</span>}
           </span>
-          <span class="pname">{p.name}{p.abbr && <> ({p.abbr})</>}</span>
+          <span class="pname">{p.name}{p.short && <> ({p.short})</>}</span>
         </a>
       </li>
     ))}
@@ -30,8 +34,8 @@ const network = partners.filter((p) => p.type === 'network');
 
   <h2>Networks and infrastructures we work with</h2>
   <ul class="network">
-    {network.map((p) => (
-      <li><a href={p.url} target="_blank" rel="noopener noreferrer">{p.abbr ? `${p.abbr}: ${p.name}` : p.name}</a></li>
+    {network.map(({ id, data: p }) => (
+      <li id={id}><a href={p.url} target="_blank" rel="noopener noreferrer">{p.short && p.short !== p.name ? `${p.short}: ${p.name}` : p.name}</a></li>
     ))}
   </ul>
 
