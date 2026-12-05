@@ -14,7 +14,8 @@ const json = (body, status = 200, extra = {}) =>
 export function createFetchHandler({ site } = {}) {
   const ds = createDataSource(site);
   return async function fetchHandler(request) {
-    const { pathname } = new URL(request.url);
+    // Accept /mcp, /mcp/ and (for POST) the root, so a pasted address with or without /mcp or a trailing slash works.
+    const pathname = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
 
     if (pathname === '/' && request.method === 'GET') {
@@ -24,7 +25,8 @@ export function createFetchHandler({ site } = {}) {
         mcp_endpoint: new URL('/mcp', request.url).href, transport: 'streamable-http', data: ds.site,
       });
     }
-    if (pathname !== '/mcp') return json({ error: 'Not found' }, 404);
+    const mcpPath = pathname === '/mcp' || (pathname === '/' && request.method === 'POST');
+    if (!mcpPath) return json({ error: 'Not found' }, 404);
     // No server-initiated stream: GET is not offered (allowed by the spec).
     if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405, { Allow: 'POST, OPTIONS' });
 
