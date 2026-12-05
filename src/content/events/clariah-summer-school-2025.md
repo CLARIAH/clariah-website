@@ -48,6 +48,6 @@ At the end of the summer school, you will know how to work with large datasets, 
 
 ## Registration
 
-Registration will open in March 2025, and an announcement of the registration form will be circulated soon. In the meantime, feel free to get in touch with Dr. Christian Olesen at [info@clariah.nl](mailto:info@clariah.nl) for any inquiries.
+Registration will open in March 2025, and an announcement of the registration form will be circulated soon. In the meantime, e-mail [info@clariah.nl](mailto:info@clariah.nl) for any inquiries.
 
 Note: This is a preliminary programme and description; details may change.

@@ -101,7 +101,7 @@ The CLARIAH-NL Board also takes the distribution of the proposals over the vario
 
 ## Who can I approach if I have a question about this call?
 
-Send any questions via e-mail to Sabrina Sauer at <info@clariah.nl> 
+Send any questions via e-mail to <info@clariah.nl> 
 
 ## Will there be future CLARIAH calls for Fellowships?
 

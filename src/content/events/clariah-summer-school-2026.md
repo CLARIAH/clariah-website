@@ -112,6 +112,6 @@ Our speakers and instructors:
 
 # **Registration**
 
-Registration for the SURF strand is open, and you can register by contacting Christian Olesen (<info@clariah.nl>) or Mary-Joy van der Deure (<info@clariah.nl>). By filling in the registration form via [this link,](https://forms.gle/gzZzDjeyC4vCJHJs7) you can sign up for the waiting list for the other three strands.
+Registration for the SURF strand is open, and you can register by e-mailing <info@clariah.nl>. By filling in the registration form via [this link,](https://forms.gle/gzZzDjeyC4vCJHJs7) you can sign up for the waiting list for the other three strands.
 
-The event is free of charge. For any additional inquiries about the event, feel free to get in touch with [Dr. Christian Olesen](mailto:info@clariah.nl) and [Mary-Joy van der Deure](mailto:info@clariah.nl).
+The event is free of charge. For any additional inquiries about the event, e-mail [info@clariah.nl](mailto:info@clariah.nl).

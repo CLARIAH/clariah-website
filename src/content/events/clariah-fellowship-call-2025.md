@@ -112,7 +112,7 @@ Please note that the CLARIAH-NL Board also considers distributing the Fellowship
 
 ## Who can I approach if I have a question about this call?
 
-Send any questions via e-mail: [info@clariah.nl](mailto:info@clariah.nl) and/or [info@clariah.nl](mailto:info@clariah.nl)
+Send any questions via e-mail to [info@clariah.nl](mailto:info@clariah.nl)
 
 ## Will there be future CLARIAH calls for Fellowships?
 

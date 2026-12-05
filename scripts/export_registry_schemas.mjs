@@ -3,8 +3,8 @@
 // For now the field definitions have a single source: the Zod schemas in src/content.config.ts. Astro turns
 // them into JSON Schema (.astro/collections/*.schema.json, written by `astro sync`/`astro build`); this script
 // cleans those up for the registry, which validates its data with them independently of the website:
-// - a cross-reference (Zod `reference('x')`) becomes {"type": "string", "x-references": "x"}, checked by
-//   registry/scripts/validate.py against the ids in data/x/;
+// - a cross-reference (Zod `ref('x')`) becomes {"type": "string", "x-references": "x"}, checked by
+//   registry/scripts/validate.py against the ids in data/x/ (an id, or a file path as Pages CMS stores it);
 // - dates accept YAML dates or ISO strings.
 //
 // Usage: npm run registry:schemas   (runs astro sync first)
@@ -16,7 +16,7 @@ const config = readFileSync('src/content.config.ts', 'utf8');
 // field -> referenced collection, per collection, read from the Zod source
 function references(name) {
   const block = config.split(`const ${name} = defineCollection(`)[1].split('defineCollection(')[0];
-  return Object.fromEntries([...block.matchAll(/(\w+): (?:z\.array\()?reference\('(\w+)'\)/g)].map((m) => [m[1], m[2]]));
+  return Object.fromEntries([...block.matchAll(/(\w+): (?:z\.array\()?(?:ref|reference)\('(\w+)'\)/g)].map((m) => [m[1], m[2]]));
 }
 
 const isReference = (s) => s.anyOf?.some((x) => x.properties?.collection);

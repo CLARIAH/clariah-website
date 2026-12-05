@@ -10,7 +10,19 @@ const md = (dir: string) => glob({ pattern: '**/[^_]*.md', base: `./src/content/
 // separate CLARIAH registry repository, checked out at ./registry (locally a symlink to ../clariah-registry;
 // in CI a checkout, see .github/workflows/deploy.yml). The website is one of its consumers.
 // The JSON Schemas in the registry are generated from the schemas below: npm run registry:schemas
-const registry = (dir: string, ext = 'md') => glob({ pattern: `**/[^_]*.${ext}`, base: `./registry/data/${dir}` });
+const registry = (dir: string) => glob({ pattern: '**/[^_]*.md', base: `./registry/data/${dir}` });
+
+// A cross-reference to another record. Stored as its id ("kb"); the Pages CMS editor stores the file path
+// ("data/organisations/kb.md"), which is reduced to the id here (and in registry/scripts/validate.py).
+const toId = (v: unknown) => (typeof v === 'string' ? v.replace(/^.*\//, '').replace(/\.(md|ya?ml)$/, '') : v);
+// Editors (and Pages CMS) may leave optional fields as '' or null: treat those as "not filled in".
+const stripEmpty = (v: unknown) =>
+  v && typeof v === 'object' && !Array.isArray(v)
+    ? Object.fromEntries(Object.entries(v).filter(([, x]) => x !== '' && x !== null))
+    : v;
+const fields = <T extends z.ZodRawShape>(shape: T) => z.preprocess(stripEmpty, z.object(shape));
+
+const ref = <C extends Parameters<typeof reference>[0]>(c: C) => z.preprocess(toId, reference(c));
 
 // Lifecycle and provenance fields shared by authored entities (projects, themes, facilities).
 // Same lifecycle as the Media Suite knowledge base: only `active` (and `deprecated`) entries are published.
@@ -24,8 +36,8 @@ const lifecycle = {
 export const activities = ['capturing', 'creating', 'enriching', 'analyzing', 'interpreting', 'storing', 'disseminating'] as const;
 
 const organisations = defineCollection({
-  loader: registry('organisations', 'yaml'),
-  schema: z.object({
+  loader: registry('organisations'),
+  schema: fields({
     name: z.string(),
     short: z.string().optional(),
     ror: z.string().url().optional(),
@@ -40,17 +52,18 @@ const organisations = defineCollection({
 
 const people = defineCollection({
   loader: registry('people'),
-  schema: z.object({
-    name: z.string(),
+  schema: fields({
+    honorific_prefix: z.string().optional(), // schema:honorificPrefix, e.g. "Prof. dr."
+    given_name: z.string(),                  // schema:givenName
+    family_name: z.string(),                 // schema:familyName, including particles ("van der Deure")
     role: z.string(), // CLARIAH function, plain language
     group: z.enum(['supervisory-board', 'management-board', 'european-coordination', 'coordination-team', 'former']),
-    organisation: reference('organisations').optional(),
+    organisation: ref('organisations').optional(),
     affiliation: z.string().optional(), // free text (department, or several organisations)
     represents: z.string().optional(),
-    email: z.string().email().optional(),
     orcid: z.string().url().optional(),
     photo: z.string().optional(),
-    projects: z.array(reference('projects')).default([]),
+    projects: z.array(ref('projects')).default([]),
     order: z.number().default(99),
     period: z.string().optional(),
   }),
@@ -58,18 +71,18 @@ const people = defineCollection({
 
 const themes = defineCollection({
   loader: registry('themes'),
-  schema: z.object({
+  schema: fields({
     title: z.string(),
     summary: z.string(),
     order: z.number().default(99),
-    facilities: z.array(reference('facilities')).default([]),
+    facilities: z.array(ref('facilities')).default([]),
     ...lifecycle,
   }),
 });
 
 const facilities = defineCollection({
   loader: registry('facilities'),
-  schema: z.object({
+  schema: fields({
     name: z.string(),
     // Entity types aligned with the Media Suite knowledge base vocabulary (clariah-vocab.ttl).
     kind: z.enum(['research-environment', 'infrastructure-service', 'repository', 'catalogue', 'dataset']),
@@ -79,7 +92,7 @@ const facilities = defineCollection({
     same_as: z.array(z.string().url()).default([]), // the SAME entity elsewhere, e.g. the facility's own knowledge base URI
     profile: z.string().url().optional(), // CLARIAH Facility Profile URL (docs/facility-profile); harvested by scripts/harvest_profiles.py
     software: z.array(z.string().url()).default([]), // software it runs on: tools.clariah.nl entries (codemeta) → schema:isBasedOn
-    hosts: z.array(reference('organisations')).default([]),
+    hosts: z.array(ref('organisations')).default([]),
     host_note: z.string().optional(), // shown instead of host names when set
     domain: z.string().optional(),
     summary: z.string(),
@@ -93,26 +106,25 @@ const facilities = defineCollection({
 
 const projects = defineCollection({
   loader: registry('projects'),
-  schema: z.object({
+  schema: fields({
     title: z.string(),
     acronym: z.string().optional(),
     kind: z.enum(['programme', 'project']),
-    parent: reference('projects').optional(),
+    parent: ref('projects').optional(),
     summary: z.string(),
-    funder: reference('organisations').optional(),
+    funder: ref('organisations').optional(),
     scheme: z.string().optional(),
     grant_id: z.string().optional(),
     raid: z.string().optional(),
     start: z.number().optional(),
     end: z.number().optional(),
-    status: z.enum(['active', 'completed']).default('active'),
-    lead: reference('organisations').optional(),          // consortium lead
-    clariah_lead: reference('people').optional(),         // co-PI on behalf of CLARIAH
-    with: z.array(reference('organisations')).default([]),
-    partners: z.array(reference('organisations')).default([]),
-    themes: z.array(reference('themes')).default([]),
-    facilities: z.array(reference('facilities')).default([]),
-    contacts: z.array(reference('people')).default([]),
+    lead: ref('organisations').optional(),          // consortium lead
+    clariah_lead: ref('people').optional(),         // co-PI on behalf of CLARIAH
+    with: z.array(ref('organisations')).default([]),
+    partners: z.array(ref('organisations')).default([]),
+    themes: z.array(ref('themes')).default([]),
+    facilities: z.array(ref('facilities')).default([]),
+    contacts: z.array(ref('people')).default([]),
     website: z.string().url().optional(),
     logo: z.string().optional(),
     order: z.number().default(99),
@@ -122,14 +134,14 @@ const projects = defineCollection({
 
 const news = defineCollection({
   loader: md('news'),
-  schema: z.object({
+  schema: fields({
     title: z.string(),
     date: z.coerce.date(),
     description: z.string().optional(),
     author: z.string().optional(),
     image: z.string().optional(),
     image_alt: z.string().optional(),
-    projects: z.array(reference('projects')).default([]),
+    projects: z.array(ref('projects')).default([]),
     tags: z.array(z.string()).default([]),
     linkedin_text: z.string().optional(),
   }),
@@ -137,7 +149,7 @@ const news = defineCollection({
 
 const events = defineCollection({
   loader: md('events'),
-  schema: z.object({
+  schema: fields({
     title: z.string(),
     date: z.coerce.date(),
     end_date: z.coerce.date().optional(),
@@ -146,9 +158,9 @@ const events = defineCollection({
     online: z.boolean().default(false),
     organiser: z.enum(['clariah', 'partner']).default('clariah'),
     organiser_name: z.string().optional(),
-    organiser_org: reference('organisations').optional(),
+    organiser_org: ref('organisations').optional(),
     categories: z.array(z.string()).default([]),
-    projects: z.array(reference('projects')).default([]),
+    projects: z.array(ref('projects')).default([]),
     description: z.string().optional(),
     image: z.string().optional(),
     image_alt: z.string().optional(),
@@ -159,13 +171,13 @@ const events = defineCollection({
 
 const fellows = defineCollection({
   loader: md('fellows'),
-  schema: z.object({
+  schema: fields({
     name: z.string(),
     project: z.string(),
     type: z.enum(['research', 'teaching']),
     year: z.number(),
     affiliation: z.string().optional(),
-    organisation: reference('organisations').optional(),
+    organisation: ref('organisations').optional(),
     orcid: z.string().url().optional(),
     photo: z.string().optional(),
     link: z.string().url().optional(),
@@ -174,10 +186,10 @@ const fellows = defineCollection({
 
 const funding = defineCollection({
   loader: md('funding'),
-  schema: z.object({
+  schema: fields({
     title: z.string(),
     funder: z.string(),
-    funder_org: reference('organisations').optional(),
+    funder_org: ref('organisations').optional(),
     kind: z.enum(['infrastructure', 'research', 'education', 'network']),
     opens: z.coerce.date().optional(),
     deadline: z.coerce.date().optional(),

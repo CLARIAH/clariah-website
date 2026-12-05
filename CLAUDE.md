@@ -28,6 +28,13 @@ No tests; a clean build is the check.
 
 Push to `main` → `.github/workflows/deploy.yml` builds and deploys. The workflow also runs **every night**, so events move from "upcoming" to "past" automatically. `SITE_URL` and `BASE_PATH` come from `actions/configure-pages`; when the site moves to clariah.nl (custom domain), the base becomes `/` automatically.
 
+## Editing without Git: Pages CMS
+
+`.pages.yml` (here: news, events, funding, fellows) and `registry/.pages.yml` (people, organisations, projects, work
+areas, facilities) configure https://pagescms.org: form-based editing, each save is a commit. References made in the
+CMS are stored as file paths (`data/organisations/kb.md`); `ref()` in `src/content.config.ts` and the registry's
+`validate.py` reduce them to ids. Keep `.pages.yml` in step when fields change in `src/content.config.ts`.
+
 ## Links and base path
 
 - In `.astro` files always use `url('path/')` from `src/lib/base.ts` for internal links and images.
@@ -51,11 +58,11 @@ project labels via `projects: [...]` and then appear automatically on the projec
 |---|---|---|
 | News | `src/content/news/*.md` | `title`, `date`, `description`, `image`, `image_alt`, `author` — see `_template.md` |
 | Events | `src/content/events/*.md` | `date`, `end_date`, `time`, `location`, `organiser` (`clariah`/`partner`), `registration_url`, `image` — see `_template.md` |
-| Organisations | `registry/data/organisations/*.yaml` | partners (`partner: true`), funders, networks; ROR ids; referenced everywhere by file name |
+| Organisations | `registry/data/organisations/*.md` (front matter only) | partners (`partner: true`), funders, networks; ROR ids; referenced everywhere by file name |
 | Projects | `registry/data/projects/*.md` | programmes (SSHOC-NL, Macroscope, PDI-SSH) and projects (`parent`); framing "CLARIAH in …", indicative only |
 | Work areas | `registry/data/themes/*.md` | cross-project topics derived from the SSH-RI tasks |
 | Core facilities | `registry/data/facilities/*.md` | `hosts` → organisations; category `thematic` / `generic` / `discovery` |
-| People (Organisation page) | `registry/data/people/*.md` | `group`: `supervisory-board`, `management-board`, `european-coordination`, `coordination-team`, `former`; optional `orcid`; body = 1–3 plain-language sentences, no acronyms |
+| People (Organisation page) | `registry/data/people/*.md` | `group`: `supervisory-board`, `management-board`, `european-coordination`, `coordination-team`, `former`; `honorific_prefix`/`given_name`/`family_name` (display via `personName()` in `src/lib/data.ts`); optional `orcid`; **no personal e-mail addresses anywhere on the site, only info@clariah.nl**; body = 1–3 plain-language sentences, no acronyms |
 | Fellows | `src/content/fellows/*.md` | see `_template.md` |
 | Newsletter archive | `src/data/newsletters.ts` | PDFs in `public/images/files/` |
 | Funding calls | `src/content/funding/*.md` | `deadline`, `funder`, `kind`, `relevance`; calls disappear automatically after the deadline (nightly build) |

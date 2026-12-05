@@ -91,3 +91,9 @@ export async function themeProjects(id: string) {
 }
 
 export const orgLabel = (o: Org) => o.data.short ?? o.data.name;
+
+type PersonName = { honorific_prefix?: string; given_name: string; family_name: string };
+/** Display name with academic title, e.g. "Prof. dr. Susan Aasman". */
+export const personName = (p: PersonName) => [p.honorific_prefix, p.given_name, p.family_name].filter(Boolean).join(' ');
+/** Name without title, e.g. "Susan Aasman". */
+export const plainName = (p: PersonName) => `${p.given_name} ${p.family_name}`;

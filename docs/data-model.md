@@ -41,7 +41,9 @@ files. The build checks every field and every cross-reference.
 
 ## Collections
 
-Each entry's id is its file name, for example `organisations/kb.yaml` → `kb`.
+Each entry's id is its file name, for example `organisations/kb.md` → `kb`. A reference may also be written as the file path
+(`data/organisations/kb.md`, as the Pages CMS editor stores it); it is reduced to the id. Empty values (`''`) count as
+not filled in.
 
 **Where the data lives.** Master data about CLARIAH — `organisations`, `people`, `projects`, `themes`, `facilities` —
 is kept in the separate **CLARIAH registry** repository (`data/<collection>/`, with JSON Schemas and a validation
@@ -49,7 +51,7 @@ check), so it outlives any particular website and can be read by other consumers
 content — `news`, `events`, `fellows`, `funding` — stays in `src/content/` of the website. The registry schemas are
 generated from `src/content.config.ts` (`npm run registry:schemas`), so each field has one definition.
 
-### organisations (`organisations/*.yaml`) → schema.org `Organization` / `ResearchOrganization` / `FundingAgency`
+### organisations (`organisations/*.md`, front matter only) → schema.org `Organization` / `ResearchOrganization` / `FundingAgency`
 
 | Field | Type | schema.org | Notes |
 |---|---|---|---|
@@ -66,13 +68,14 @@ generated from `src/content.config.ts` (`npm run registry:schemas`), so each fie
 
 | Field | Type | schema.org | Notes |
 |---|---|---|---|
-| `name` | string | `name` | including titles, as displayed |
+| `honorific_prefix` | string? | `honorificPrefix` | e.g. "Prof. dr." |
+| `given_name` | string | `givenName` | |
+| `family_name` | string | `familyName` | including particles ("van der Deure"); `name` = given + family |
 | `role` | string | `jobTitle` (CLARIAH role) | plain language |
 | `group` | enum | — | `supervisory-board`, `management-board`, `european-coordination`, `coordination-team`, `former` |
 | `organisation` | ref → organisations | `affiliation` | |
 | `position` | string? | `hasOccupation` | job at the home organisation |
 | `represents` | string? | — | Supervisory Board seat |
-| `email` | email? | `email` | only if already public |
 | `orcid` | url? | `identifier` / `sameAs` | |
 | `photo` | path? | `image` | |
 | `projects` | ref[] → projects | `memberOf` | |
@@ -94,7 +97,6 @@ collection. `parent` links a project to its programme.
 | `funder` | ref → organisations | `funder` | |
 | `scheme` | string? | `funding.name` | e.g. "NWO Large-scale Research Infrastructure", "PDI-SSH" |
 | `start`, `end` | year | `foundingDate`, `dissolutionDate` | |
-| `status` | enum | — | `active`, `completed` |
 | `lead` | ref → organisations? | `member` (OrganizationRole "Consortium lead") | |
 | `clariah_lead` | ref → people? | `member` (OrganizationRole "Co-PI on behalf of CLARIAH") | SSHOC-NL: Richard Zijdeman; Macroscope: Susan Aasman |
 | `with` | ref[] → organisations | `member` | co-leading infrastructures, e.g. ODISSEI |

@@ -4,8 +4,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import EventCard from '../../components/EventCard.astro';
-import { data, resolve, projectRelations, orgLabel } from '../../lib/data';
+import { data, resolve, projectRelations, orgLabel, personName } from '../../lib/data';
 import { isUpcoming, url } from '../../lib/base';
+import { site } from '../../data/site';
 import { projectLd } from '../../lib/jsonld';
 
 export async function getStaticPaths() {
@@ -42,7 +43,7 @@ const ld = await projectLd(item);
 
   <dl class="facts">
     {lead && <div><dt>Consortium lead</dt><dd>{lead.data.name}</dd></div>}
-    {clariahLead && <div><dt>Co-PI for CLARIAH</dt><dd><a href={url(`about/organisation/#${clariahLead.id}`)}>{clariahLead.data.name}</a></dd></div>}
+    {clariahLead && <div><dt>Co-PI for CLARIAH</dt><dd><a href={url(`about/organisation/#${clariahLead.id}`)}>{personName(clariahLead.data)}</a></dd></div>}
     {funder && <div><dt>Funder</dt><dd>{orgLabel(funder)}{p.scheme && <span class="muted"> · {p.scheme}</span>}</dd></div>}
     {p.start && <div><dt>Period</dt><dd>{p.start}–{p.end ?? ''}</dd></div>}
     {withOrgs.length > 0 && <div><dt>Together with</dt><dd>{withOrgs.map((o, i) => <>{i > 0 && ', '}<a href={o.data.url}>{orgLabel(o)}</a></>)}</dd></div>}
@@ -110,9 +111,10 @@ const ld = await projectLd(item);
       <h2>Contact</h2>
       <ul class="contacts">
         {contacts.map((c) => (
-          <li><strong>{c.data.name}</strong> · {c.data.role}{c.data.email && <> · <a href={`mailto:${c.data.email}`}>{c.data.email}</a></>}</li>
+          <li><strong>{personName(c.data)}</strong> · {c.data.role}</li>
         ))}
       </ul>
+      <p>Questions about CLARIAH's role in this project: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
     </section>
   )}
 </BaseLayout>

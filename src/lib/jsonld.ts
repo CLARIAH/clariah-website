@@ -2,7 +2,7 @@
 // for the /api/*.json exports and (indirectly) for llms-full.txt.
 // See docs/data-model.md for the mapping.
 import type { CollectionEntry } from 'astro:content';
-import { data, resolve } from './data';
+import { data, resolve, plainName } from './data';
 import { site as siteInfo } from '../data/site';
 import { getProfile } from './profiles';
 
@@ -87,12 +87,14 @@ export async function personLd(p: CollectionEntry<'people'>) {
   return clean({
     '@type': 'Person',
     '@id': personId(p.id),
-    name: d.name,
+    name: plainName(d),
+    honorificPrefix: d.honorific_prefix,
+    givenName: d.given_name,
+    familyName: d.family_name,
     jobTitle: d.role,
     description: p.body?.trim() || undefined,
     affiliation: org ? { '@id': orgId(org.id), name: org.data.name } : d.affiliation,
     worksFor: d.group !== 'former' ? { '@id': CLARIAH_ID } : undefined,
-    email: d.email,
     identifier: d.orcid,
     sameAs: d.orcid ? [d.orcid] : undefined,
     image: d.photo ? abs(d.photo) : undefined,

@@ -41,6 +41,4 @@ For researchers like Nathalie Fridzema at the University of Groningen, who studi
 
 “Studying contemporary media involves navigating transmedial events in various overlapping databases, media types, search systems, and levels of accessibility. Much of my time is spent orienting myself among the available resources and making connections, but I inevitably overlook crucial links within the current heritage landscape. The Macroscope helps me to manage this complexity.”
 
-Contact: prof. dr. S.I.Aasman, Co-PI & Chair CLARIAH-NL
-
-Faculty of Arts,  University of Groningen ![](data:image/svg+xml;base64,PHN2ZyBhcmlhLWhpZGRlbj0idHJ1ZSIgZm9jdXNhYmxlPSJmYWxzZSIgZGF0YS1wcmVmaXg9ImZhcyIgZGF0YS1pY29uPSJlbnZlbG9wZSIgY2xhc3M9InN2Zy1pbmxpbmUtLWZhIGZhLWVudmVsb3BlICIgcm9sZT0iaW1nIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdib3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSJjdXJyZW50Q29sb3IiIGQ9Ik00OCA2NEMyMS41IDY0IDAgODUuNSAwIDExMmMwIDE1LjEgNy4xIDI5LjMgMTkuMiAzOC40TDIzNi44IDMxMy42YzExLjQgOC41IDI3IDguNSAzOC40IDBMNDkyLjggMTUwLjRjMTIuMS05LjEgMTkuMi0yMy4zIDE5LjItMzguNGMwLTI2LjUtMjEuNS00OC00OC00OEw0OCA2NHpNMCAxNzZMMCAzODRjMCAzNS4zIDI4LjcgNjQgNjQgNjRsMzg0IDBjMzUuMyAwIDY0LTI4LjcgNjQtNjRsMC0yMDhMMjk0LjQgMzM5LjJjLTIyLjggMTcuMS01NCAxNy4xLTc2LjggMEwwIDE3NnoiIC8+PC9zdmc+) info@clariah.nl \| ☎ 
+Contact: [info@clariah.nl](mailto:info@clariah.nl)

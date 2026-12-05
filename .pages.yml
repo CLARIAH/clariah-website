@@ -1,0 +1,148 @@
+# Pages CMS (https://pagescms.org): form-based editing of news, events, funding calls and fellows.
+# Every save is a commit to main, which rebuilds the website within a few minutes.
+# People, projects, organisations, work areas and core facilities are edited in the CLARIAH registry
+# repository (its own .pages.yml).
+
+media:
+  - name: news
+    label: News images
+    input: public/images/news
+    output: /images/news
+    rename: safe
+  - name: events
+    label: Event images
+    input: public/images/events
+    output: /images/events
+    rename: safe
+  - name: files
+    label: Documents
+    input: public/images/files
+    output: /images/files
+    categories: [document]
+    rename: safe
+
+content:
+  # ───────────────────────────── News ─────────────────────────────
+  - name: news
+    label: News
+    icon: News
+    type: collection
+    path: src/content/news
+    format: yaml-frontmatter
+    exclude: [_template.md]
+    filename: '{title}.md'
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+      search: [title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: description, label: Short description, type: text, description: One or two sentences for the overview and the sidebar }
+      - { name: author, label: Author, type: string }
+      - { name: image, label: Photo, type: image, options: { media: news }, description: 'At most 1600 px wide' }
+      - { name: image_alt, label: Photo description, type: string, description: What is in the photo (for screen readers) }
+      - &projects { name: projects, label: Project labels, type: string, list: true, description: 'Project ids, e.g. sshoc-nl, macroscope, sane (see the address of the project page). The item then also appears on that project page.' }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: linkedin_text, label: LinkedIn text, type: text }
+      - { name: body, label: Text, type: rich-text, options: { media: news } }
+
+  # ───────────────────────────── Events ─────────────────────────────
+  - name: events
+    label: Events
+    icon: Calendar03
+    type: collection
+    path: src/content/events
+    format: yaml-frontmatter
+    exclude: [_template.md]
+    filename: '{title}.md'
+    view:
+      fields: [title, date, organiser]
+      primary: title
+      sort: [date, title]
+      search: [title, location]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Start date, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: end_date, label: End date, type: date, default: '', options: { format: yyyy-MM-dd }, description: Multi-day events only }
+      - { name: time, label: Time, type: string, description: 'e.g. 13:00–17:00' }
+      - { name: location, label: Location, type: string }
+      - { name: online, label: Online event, type: boolean, default: false }
+      - name: organiser
+        label: Organiser
+        type: select
+        required: true
+        default: clariah
+        options: { values: [{ value: clariah, label: CLARIAH-NL }, { value: partner, label: 'Partner (shown under "From our partners")' }] }
+      - { name: organiser_name, label: Organiser name, type: string, description: For partner events }
+      - { name: organiser_org, label: Organiser (organisation id), type: string, description: 'Optional, e.g. kb, odissei (registry id)' }
+      - { name: categories, label: Categories, type: string, list: true, description: 'e.g. Workshop, Conference, Webinar' }
+      - *projects
+      - { name: description, label: Short description, type: text, description: One or two sentences for the overview and the sidebar }
+      - { name: image, label: Image, type: image, options: { media: events } }
+      - { name: image_alt, label: Image description, type: string }
+      - { name: registration_url, label: Registration link, type: string, description: Shows a Register button }
+      - { name: website, label: Event website, type: string }
+      - { name: body, label: Description and programme, type: rich-text, options: { media: events } }
+
+  # ───────────────────────────── Funding calls ─────────────────────────────
+  - name: funding
+    label: Funding calls
+    icon: Coins01
+    type: collection
+    path: src/content/funding
+    format: yaml-frontmatter
+    exclude: [_template.md]
+    filename: '{title}.md'
+    view:
+      fields: [title, funder, deadline]
+      primary: title
+      sort: [deadline, title]
+      default: { sort: deadline, order: asc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: funder, label: Funder, type: string, required: true }
+      - { name: funder_org, label: Funder (organisation id), type: string, description: 'Optional, e.g. nwo (registry id)' }
+      - name: kind
+        label: Kind
+        type: select
+        required: true
+        options: { values: [infrastructure, research, education, network] }
+      - { name: opens, label: Opens, type: date, default: '', options: { format: yyyy-MM-dd } }
+      - { name: deadline, label: Deadline, type: date, default: '', options: { format: yyyy-MM-dd }, description: The call disappears from the site after this date }
+      - { name: deadline_note, label: Deadline note, type: string }
+      - { name: expected, label: Expected (if no date yet), type: string }
+      - { name: budget, label: Budget, type: string }
+      - { name: url, label: Call website, type: string, required: true }
+      - { name: relevance, label: Why relevant for CLARIAH, type: text, required: true }
+      - { name: clariah_support, label: CLARIAH can help, type: boolean, default: true }
+      - { name: body, label: Extra text, type: rich-text }
+
+  # ───────────────────────────── Fellows ─────────────────────────────
+  - name: fellows
+    label: Fellows
+    icon: Award01
+    type: collection
+    path: src/content/fellows
+    format: yaml-frontmatter
+    exclude: [_template.md]
+    filename: '{name}.md'
+    view: { fields: [name, year, type], primary: name, sort: [year, name], default: { sort: year, order: desc } }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: project, label: Project, type: string, required: true }
+      - name: type
+        label: Fellowship
+        type: select
+        required: true
+        options: { values: [research, teaching] }
+      - { name: year, label: Year, type: number, required: true }
+      - { name: affiliation, label: Affiliation, type: string }
+      - { name: organisation, label: Organisation id, type: string, description: 'Optional, registry id' }
+      - { name: orcid, label: ORCID, type: string }
+      - { name: photo, label: Photo, type: image, options: { media: news } }
+      - { name: link, label: Link, type: string }
+      - { name: body, label: Description, type: rich-text }

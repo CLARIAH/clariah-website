@@ -6,3 +6,4 @@ dist/
 .harvest-state/
 # CLARIAH registry: symlink to ../clariah-registry locally, checkout in CI
 registry
+public/registry/

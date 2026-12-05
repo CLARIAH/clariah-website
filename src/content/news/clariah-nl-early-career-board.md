@@ -27,4 +27,4 @@ Organise events and activities tailored to the needs of early-career researchers
 
 ### Interested?
 
-To join the board or ask a question, contact Silvia Donker at <info@clariah.nl>.
+To join the board or ask a question, e-mail <info@clariah.nl>.

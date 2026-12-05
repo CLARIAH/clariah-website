@@ -1,6 +1,6 @@
 // llms-full.txt: all structured content as plain Markdown, for a chatbot or retrieval index.
 import type { APIRoute } from 'astro';
-import { data, resolve, orgLabel, themeProjects } from '../lib/data';
+import { data, resolve, orgLabel, themeProjects, personName } from '../lib/data';
 import { abs } from '../lib/jsonld';
 import { site } from '../data/site';
 import { formatDate, formatRange, isUpcoming } from '../lib/base';
@@ -21,7 +21,7 @@ export const GET: APIRoute = async () => {
     L.push(`### ${g.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase())}`, '');
     d.people.filter((p) => p.data.group === g).forEach((p) => {
       const o = resolve(d.maps.organisations, p.data.organisation)[0];
-      L.push(`- **${p.data.name}**: ${p.data.role}${o ? ` (${orgLabel(o)})` : ''}. ${strip(p.body)}${p.data.email ? ` E-mail: ${p.data.email}.` : ''}`);
+      L.push(`- **${personName(p.data)}**: ${p.data.role}${o ? ` (${orgLabel(o)})` : ''}. ${strip(p.body)}`);
     });
     L.push('');
   }
@@ -34,7 +34,7 @@ export const GET: APIRoute = async () => {
     L.push(`### ${x.title}`, '', `URL: ${abs(`projects/${p.id}/`)}`);
     const facts = [
       x.lead && `Consortium lead: ${org(x.lead)}`,
-      x.clariah_lead && `Co-PI on behalf of CLARIAH: ${resolve(d.maps.people, x.clariah_lead).map((p) => p.data.name).join('')}`,
+      x.clariah_lead && `Co-PI on behalf of CLARIAH: ${resolve(d.maps.people, x.clariah_lead).map((p) => personName(p.data)).join('')}`,
       x.funder && `Funder: ${org(x.funder)}${x.scheme ? ` (${x.scheme})` : ''}`,
       x.start && `Period: ${x.start}–${x.end ?? ''}`,
       x.with.length && `Together with: ${org(x.with)}`,

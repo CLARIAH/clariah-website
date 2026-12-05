@@ -81,7 +81,7 @@ AI (and in particular generative AI) has a profound impact on the nature of rese
 
 # Registration
 
-Registration has closed. Please contact [Janessa Leeuwis](mailto:info@clariah.nl) if you would like to attend and have not yet registered.
+Registration has closed. Please contact [info@clariah.nl](mailto:info@clariah.nl) if you would like to attend and have not yet registered.
 
  
 
