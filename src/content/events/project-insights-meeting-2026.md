@@ -4,6 +4,8 @@ date: 2026-12-08
 time: "13:00–17:00"
 location: "Course and conference centre Domstad, Utrecht"
 organiser: clariah
+audience: internal
+audience_note: "PDI-SSH project teams"
 categories: ["CLARIAH Event", "Meeting"]
 projects: [sshoc-nl, macroscope, pdi-ssh]
 description: "An afternoon for the PDI-SSH projects to share common challenges in ethics and law, the data lifecycle, and AI integration and validation, and to discuss what is needed from the national SSH infrastructure."

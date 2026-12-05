@@ -1,6 +1,6 @@
 ---
 import { getEvents, getNews } from '../lib/collections';
-import { formatDate, formatRange, url } from '../lib/base';
+import { audienceLabel, formatDate, formatRange, url } from '../lib/base';
 import { site } from '../data/site';
 
 const { upcoming } = await getEvents();
@@ -18,7 +18,7 @@ const news = (await getNews()).slice(0, 3);
           <li>
             <time class="side-date" datetime={e.data.date.toISOString().slice(0, 10)}>{formatRange(e.data.date, e.data.end_date)}</time>
             <a href={url(`events/${e.id}/`)}>{e.data.title}</a>
-            {e.data.location && <span class="side-loc">{e.data.location.split(',')[0]}</span>}
+            {e.data.location && <span class="side-loc">{e.data.location.split(',')[0]}{audienceLabel[e.data.audience] && ` · ${audienceLabel[e.data.audience]}`}</span>}
           </li>
         ))}
       </ul>

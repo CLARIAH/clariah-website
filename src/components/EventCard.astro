@@ -1,6 +1,6 @@
 ---
 import type { EventEntry } from '../lib/collections';
-import { formatRange, isUpcoming, url } from '../lib/base';
+import { audienceLabel, formatRange, isUpcoming, url } from '../lib/base';
 import Logo from './Logo.astro';
 import ProjectTags from './ProjectTags.astro';
 interface Props { item: EventEntry; }
@@ -23,6 +23,7 @@ const past = !isUpcoming(d.date, d.end_date);
     {d.location && <p class="loc">{d.location}</p>}
     <div class="labels">
       {d.organiser === 'partner' ? <span class="tag partner">Partner event</span> : <span class="tag">CLARIAH event</span>}
+      {audienceLabel[d.audience] && <span class="tag restricted" title={d.audience_note}>{audienceLabel[d.audience]}</span>}
       <ProjectTags refs={d.projects} />
     </div>
   </div>
@@ -31,5 +32,6 @@ const past = !isUpcoming(d.date, d.end_date);
 <style>
   .loc { font-size: 0.9rem; }
   .labels { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+  .tag.restricted { background: #eceef4; color: var(--muted); }
   .event-card.past .card-img img { filter: grayscale(0.4); opacity: 0.9; }
 </style>

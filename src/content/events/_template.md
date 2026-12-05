@@ -7,6 +7,8 @@ time: "13:00–17:00"                    # optional
 location: "Venue, Street 1, City"      # optional
 online: false                          # true for online events
 organiser: clariah                     # clariah | partner
+audience: public                       # public | invitation | internal (shown as a label)
+audience_note: ""                      # optional, e.g. "PDI-SSH project teams"
 organiser_name: "DARIAH-EU"            # optional, shown for partner events
 categories: ["Workshop"]               # optional
 description: "One or two sentences for the overview and the sidebar."

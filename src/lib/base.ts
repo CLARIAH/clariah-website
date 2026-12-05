@@ -12,6 +12,9 @@ export function url(path = ''): string {
 const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const fmtShort = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
+/** Labels for events that are not open to everyone (events.audience). */
+export const audienceLabel = { invitation: 'By invitation', internal: 'Internal' } as Record<string, string | undefined>;
+
 export function formatDate(d: Date): string {
   return fmt.format(d);
 }

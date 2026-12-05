@@ -157,6 +157,9 @@ const events = defineCollection({
     location: z.string().optional(),
     online: z.boolean().default(false),
     organiser: z.enum(['clariah', 'partner']).default('clariah'),
+    // Who can attend: public (default), invitation (invited participants only), internal (CLARIAH/project members).
+    audience: z.enum(['public', 'invitation', 'internal']).default('public'),
+    audience_note: z.string().optional(), // e.g. "PDI-SSH project teams"; shown next to the label
     organiser_name: z.string().optional(),
     organiser_org: ref('organisations').optional(),
     categories: z.array(z.string()).default([]),

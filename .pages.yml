@@ -77,6 +77,12 @@ content:
         required: true
         default: clariah
         options: { values: [{ value: clariah, label: CLARIAH-NL }, { value: partner, label: 'Partner (shown under "From our partners")' }] }
+      - name: audience
+        label: Who can attend
+        type: select
+        default: public
+        options: { values: [{ value: public, label: Open to all }, { value: invitation, label: By invitation }, { value: internal, label: 'Internal (CLARIAH / project members)' }] }
+      - { name: audience_note, label: Audience note, type: string, description: 'Optional, e.g. "PDI-SSH project teams"' }
       - { name: organiser_name, label: Organiser name, type: string, description: For partner events }
       - { name: organiser_org, label: Organiser (organisation id), type: string, description: 'Optional, e.g. kb, odissei (registry id)' }
       - { name: categories, label: Categories, type: string, list: true, description: 'e.g. Workshop, Conference, Webinar' }

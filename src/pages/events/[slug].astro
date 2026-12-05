@@ -1,7 +1,7 @@
 ---
 import { render, getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatRange, isUpcoming, url } from '../../lib/base';
+import { audienceLabel, formatRange, isUpcoming, url } from '../../lib/base';
 import ProjectTags from '../../components/ProjectTags.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import { eventLd } from '../../lib/jsonld';
@@ -42,6 +42,7 @@ const icsHref = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
       {d.location && <div><dt>Where</dt><dd>{d.location}</dd></div>}
       {d.online && !d.location && <div><dt>Where</dt><dd>Online</dd></div>}
       <div><dt>Organiser</dt><dd>{d.organiser === 'partner' ? (d.organiser_name ?? 'Partner event') : 'CLARIAH-NL'}</dd></div>
+      {audienceLabel[d.audience] && <div><dt>Who</dt><dd>{audienceLabel[d.audience]}{d.audience_note && <>: {d.audience_note}</>}</dd></div>}
       {d.projects.length > 0 && <div><dt>Project</dt><dd><ProjectTags refs={d.projects} /></dd></div>}
     </dl>
 

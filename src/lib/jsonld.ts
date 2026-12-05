@@ -113,6 +113,7 @@ export async function projectLd(p: CollectionEntry<'projects'>) {
     alternateName: d.acronym,
     description: d.summary,
     url: abs(`projects/${p.id}/`),
+    subjectOf: pageText(abs(`projects/${p.id}/`), p.body),
     sameAs: d.website ? [d.website] : undefined,
     dateModified: ymdOpt(d.last_reviewed),
     identifier: [d.grant_id ? `NWO:${d.grant_id}` : undefined, d.raid].filter(Boolean),
@@ -142,6 +143,7 @@ export function themeLd(t: CollectionEntry<'themes'>) {
     description: t.data.summary,
     inDefinedTermSet: pid('projects/#themes'),
     url: abs(`projects/#${t.id}`),
+    subjectOf: pageText(abs(`projects/#${t.id}`), t.body),
   });
 }
 
@@ -191,6 +193,12 @@ export function facilityLd(f: CollectionEntry<'facilities'>) {
   });
 }
 
+/** Markdown body as plain-ish text for machine consumers (images and HTML removed). */
+const bodyText = (md?: string) =>
+  md?.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/<[^>]+>/g, '').replace(/\n{3,}/g, '\n\n').trim() || undefined;
+/** Full page text, for types without a text property (Event, Project, DefinedTerm). */
+const pageText = (url: string, md?: string) => (bodyText(md) ? { '@type': 'WebPage', url, text: bodyText(md) } : undefined);
+
 export function eventLd(e: CollectionEntry<'events'>) {
   const d = e.data;
   return clean({
@@ -214,6 +222,8 @@ export function eventLd(e: CollectionEntry<'events'>) {
     offers: d.registration_url ? { '@type': 'Offer', url: d.registration_url } : undefined,
     about: d.projects.map((r) => ({ '@id': projectId(r.id) })),
     keywords: d.categories,
+    audience: { '@type': 'Audience', audienceType: d.audience_note ?? { public: 'Open to all', invitation: 'By invitation', internal: 'Internal' }[d.audience] },
+    subjectOf: pageText(abs(`events/${e.id}/`), e.body),
   });
 }
 
@@ -229,6 +239,7 @@ export function newsLd(n: CollectionEntry<'news'>) {
     publisher: { '@id': CLARIAH_ID },
     image: d.image ? abs(d.image) : undefined,
     url: abs(`news/${n.id}/`),
+    articleBody: bodyText(n.body),
     about: d.projects.map((r) => ({ '@id': projectId(r.id) })),
     keywords: d.tags,
   });
