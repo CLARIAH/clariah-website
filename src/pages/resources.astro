@@ -18,42 +18,23 @@ const dataTypes = [
   },
   {
     title: 'Text',
-    text: 'Texts from literary studies, history, philosophy, theology and religious studies, from the Dead Sea Scrolls to social media posts about recent events.',
+    text: 'Handwritten manuscripts, letters and records from the 17th century onwards; newspapers, books and periodicals made searchable with OCR; historical Dutch and dialect corpora; censuses, baptism and marriage registers and other archival records; transcripts of radio, television, film and oral history interviews; and web and social media posts about current events.',
   },
 ];
 ---
-<BaseLayout title="Tools, Data & Learn" description="What CLARIAH offers: tools, datasets and learning materials for research in the arts and humanities.">
-  <h1>Tools, Data &amp; Learn</h1>
+<BaseLayout title="Data, Tools & Learn" description="What CLARIAH offers: datasets, tools and learning materials for research in the arts and humanities.">
+  <h1>Data, Tools &amp; Learn</h1>
   <p class="lead">
     CLARIAH develops, facilitates and stimulates the use of digital resources for the humanities. This page
     gives an overview of what is available and where to find it.
   </p>
 
   <nav class="jump" aria-label="On this page">
-    <a href="#tools"><img src={url('images/brand/Tools.png')} alt="" width="40" height="40" />Tools</a>
     <a href="#data"><img src={url('images/brand/Data.png')} alt="" width="40" height="40" />Data</a>
+    <a href="#tools"><img src={url('images/brand/Tools.png')} alt="" width="40" height="40" />Tools</a>
     <a href="#learn"><img src={url('images/brand/Learn.png')} alt="" width="40" height="40" />Learn</a>
     <a href="#documents"><span class="doc-icon" aria-hidden="true">📄</span>Documents</a>
   </nav>
-
-  <section id="tools" class="prose">
-    <h2>Tools</h2>
-    <p>
-      Software and services to digitise, annotate, analyse and present research data. With CLARIAH tools you can:
-    </p>
-    <ul>
-      <li>carry out research tasks faster, more efficiently and more accurately;</li>
-      <li>search, edit, analyse and present large amounts of data;</li>
-      <li>ask research questions that could not be answered before.</li>
-    </ul>
-    <p>
-      See the <a href={url('facilities/')}>core facilities</a> for an overview of the main services and what you can do
-      with them. Examples are the <a href="https://mediasuite.clariah.nl/">CLARIAH Media Suite</a> for exploring and
-      annotating audiovisual collections, tools for automatic speech recognition, text analysis and
-      OCR correction, and services for publishing and linking data. Much of the software is open source and
-      available on <a href={site.github}>GitHub</a>.
-    </p>
-  </section>
 
   <section id="data">
     <div class="prose">
@@ -72,6 +53,25 @@ const dataTypes = [
     <p>
       Looking for heritage datasets? The <a href="https://datasetregister.netwerkdigitaalerfgoed.nl/search.php?lang=en">Dataset Register</a>
       of the Dutch Digital Heritage Network (NDE) lists datasets from Dutch heritage institutions.
+    </p>
+  </section>
+
+  <section id="tools" class="prose">
+    <h2>Tools</h2>
+    <p>
+      Software and services to digitise, annotate, analyse and present research data. With CLARIAH tools you can:
+    </p>
+    <ul>
+      <li>carry out research tasks faster, more efficiently and more accurately;</li>
+      <li>search, edit, analyse and present large amounts of data;</li>
+      <li>ask research questions that could not be answered before.</li>
+    </ul>
+    <p>
+      See the <a href={url('facilities/')}>core facilities</a> for an overview of the main services and what you can do
+      with them. Examples are the <a href="https://mediasuite.clariah.nl/">CLARIAH Media Suite</a> for exploring and
+      annotating audiovisual collections, tools for automatic speech recognition, text analysis and
+      OCR correction, and services for publishing and linking data. Much of the software is open source and
+      available on <a href={site.github}>GitHub</a>.
     </p>
   </section>
 

@@ -76,7 +76,7 @@ The sidebar (upcoming CLARIAH events, partner events, latest news, newsletter/Li
 ## Site structure
 
 - `/` home — hero text from the 2026 brief, what CLARIAH offers, who it is for, latest news
-- Tools, Data & Learn: `/resources/` (incl. Documents → Zenodo), `/learn/`, `/learn/summer-school/`
+- Data, Tools & Learn: `/resources/` (incl. Documents → Zenodo), `/learn/`, `/learn/summer-school/`
 - News & Events: `/news/`, `/events/`, `/newsletter/` (subscribe form posts to clariah.email-provider.eu)
 - `/projects/` (programmes, PDI-SSH projects, work areas) and `/projects/<id>/`
 - `/fellows/`, `/funding/` (calls + how CLARIAH can help, support request via pre-filled e-mail)
@@ -101,7 +101,7 @@ T3 = fulltext-only mentions → `scripts/candidates.json` (not shown). Curate wi
 
 Generated at build time from the same collections (`src/lib/jsonld.ts`, `src/lib/api.ts`):
 `/api/index.json` and `/api/<collection>.json` (schema.org JSON-LD), `/llms.txt`, `/llms-full.txt`, and JSON-LD in every page head.
-Menu: Tools, Data & Learn · Projects · Publications · News & Events · Fellows & Funding · About (hamburger below 1150px).
+Menu: Data, Tools & Learn · Projects · Publications · News & Events · Fellows & Funding · About (hamburger below 1150px).
 
 ## CLARIAH Facility Profiles (pilot)
 

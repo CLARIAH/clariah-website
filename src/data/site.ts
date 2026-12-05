@@ -21,7 +21,7 @@ export type NavGroup = { label: string; href?: string; items?: NavItem[]; align?
 
 export const nav: NavGroup[] = [
   {
-    label: 'Tools, Data & Learn',
+    label: 'Data, Tools & Learn',
     items: [
       { label: 'Overview', href: 'resources/', description: 'What CLARIAH offers and where to find it' },
       { label: 'Core facilities', href: 'facilities/', description: 'Media Suite, SANE, Delpher and more' },

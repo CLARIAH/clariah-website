@@ -32,6 +32,7 @@ const ld = await Promise.all(d.projects.map((p) => projectLd(p)));
     <ul class="programmes">
       {programmes.map((p) => (
         <li class="programme">
+          {p.data.logo && <span class="plate"><img src={url(p.data.logo)} alt="" loading="lazy" /></span>}
           <p class="kicker">{p.data.scheme}{p.data.start && <> · {p.data.start}–{p.data.end ?? ''}</>}</p>
           <h3><a href={url(`projects/${p.id}/`)}>{p.data.kind === 'programme' && p.id !== 'pdi-ssh' ? `CLARIAH in ${p.data.title.replace(/^The /, 'the ')}` : p.data.title}</a></h3>
           <p>{p.data.summary}</p>
@@ -91,6 +92,8 @@ const ld = await Promise.all(d.projects.map((p) => projectLd(p)));
     padding: 1.4rem; border-radius: var(--radius); color: #fff; position: relative;
     background: linear-gradient(135deg, var(--navy), var(--blue));
   }
+  .programme .plate { display: inline-flex; background: #fff; border-radius: 8px; padding: 0.45rem 0.7rem; margin-bottom: 0.6rem; }
+  .programme .plate img { height: 34px; width: auto; display: block; }
   .programme:nth-child(2) { background: linear-gradient(135deg, var(--navy), #0b7a6b); }
   .programme:nth-child(3) { background: linear-gradient(135deg, var(--navy), #6b2bd1); }
   .programme h3 { margin: 0.2rem 0 0.5rem; font-size: 1.3rem; }

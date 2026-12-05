@@ -38,8 +38,13 @@ const ld = await projectLd(item);
     <a href={url('projects/')}>Projects</a>
     {parent && <> / <a href={url(`projects/${parent.id}/`)}>{parent.data.acronym ?? parent.data.title}</a></>}
   </nav>
-  <h1>{heading}</h1>
-  <p class="lead">{p.summary}</p>
+  <div class="head">
+    <div>
+      <h1>{heading}</h1>
+      <p class="lead">{p.summary}</p>
+    </div>
+    {p.logo && <img class="project-logo" src={url(p.logo)} alt={`${p.acronym ?? p.title} logo`} loading="lazy" />}
+  </div>
 
   <dl class="facts">
     {lead && <div><dt>Consortium lead</dt><dd>{lead.data.name}</dd></div>}
@@ -120,6 +125,9 @@ const ld = await projectLd(item);
 </BaseLayout>
 
 <style>
+  .head { display: flex; gap: 1.5rem; align-items: flex-start; justify-content: space-between; }
+  .project-logo { width: 220px; max-width: 40%; height: auto; margin-top: 0.75rem; flex-shrink: 0; }
+  @media (max-width: 640px) { .head { flex-direction: column-reverse; gap: 0.5rem; } .project-logo { max-width: 60%; width: 180px; margin-top: 0; } }
   .facts {
     display: grid; gap: 0.75rem 2rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     background: var(--surface); border-radius: var(--radius); padding: 1.1rem 1.3rem; margin: 0 0 2rem;

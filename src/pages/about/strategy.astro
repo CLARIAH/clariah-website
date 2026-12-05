@@ -36,7 +36,12 @@ const themes = [
       </p>
     </div>
     <ol class="themes">
-      {themes.map(([k, t]) => <li><span class="k">{k}</span>{t}</li>)}
+      {themes.map(([k, t]) => (
+        <li>
+          <span class="icon"><img src={url(`images/roadmap/theme-${k.toLowerCase()}.png`)} alt="" width="40" height="40" /></span>
+          <span><span class="k">Theme {k}</span>{t}</span>
+        </li>
+      ))}
     </ol>
     <p class="notice">The final Roadmap will be published here after adoption by the Supervisory Board.</p>
   </section>
@@ -84,8 +89,10 @@ const themes = [
     display: flex; gap: 0.75rem; align-items: center; padding: 0.75rem 1rem; border: 1px solid var(--border);
     border-radius: var(--radius); font-weight: 600; color: var(--navy); background: #fff;
   }
-  .themes .k {
-    display: grid; place-items: center; width: 2rem; height: 2rem; flex-shrink: 0; border-radius: 50%;
-    background: var(--blue); color: #fff; font-weight: 800;
+  .themes .icon {
+    display: grid; place-items: center; width: 3.25rem; height: 3.25rem; flex-shrink: 0; border-radius: 12px;
+    background: linear-gradient(135deg, var(--blue), var(--navy));
   }
+  .themes .icon img { width: 2.1rem; height: 2.1rem; display: block; }
+  .themes .k { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
 </style>

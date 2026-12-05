@@ -10,18 +10,18 @@ const news = (await getNews()).slice(0, 4);
 
 const offers = [
   {
-    title: 'Tools',
-    icon: 'images/brand/Tools.png',
-    text: 'Software and services to digitise, annotate, analyse and present research data, from speech recognition to linked data.',
-    href: 'facilities/',
-    more: 'See the core facilities',
-  },
-  {
     title: 'Data',
     icon: 'images/brand/Data.png',
     text: 'Datasets from handwritten seventeenth-century texts to radio and television archives, newspapers and historical population records.',
     href: 'resources/#data',
     more: 'More about data',
+  },
+  {
+    title: 'Tools',
+    icon: 'images/brand/Tools.png',
+    text: 'Software and services to digitise, annotate, analyse and present research data, from speech recognition to linked data.',
+    href: 'facilities/',
+    more: 'See the core facilities',
   },
   {
     title: 'Learn',
@@ -32,11 +32,18 @@ const offers = [
   },
 ];
 
+// Simple line icons (24×24, stroke = currentColor) for the audiences.
+const icons = {
+  researchers: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/><path d="M8 10.5h5M10.5 8v5"/>',
+  teaching: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>',
+  heritage: '<path d="M3 9l9-5 9 5"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9"/><path d="M3 20h18"/>',
+  partners: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/>',
+};
 const audiences = [
-  { title: 'Researchers', text: 'in the arts and humanities who want to work with digital collections, tools and methods.' },
-  { title: 'Lecturers and students', text: 'who want to bring data-driven research into their courses.' },
-  { title: 'Heritage institutions', text: 'that want their collections to be used, enriched and cited in research.' },
-  { title: 'Infrastructure partners', text: 'who develop and host data and services for the humanities.' },
+  { icon: icons.researchers, title: 'Researchers', text: 'in the arts and humanities who want to work with digital collections, tools and methods.' },
+  { icon: icons.teaching, title: 'Lecturers and students', text: 'who want to bring data-driven research into their courses.' },
+  { icon: icons.heritage, title: 'Heritage institutions', text: 'that want their collections to be used, enriched and cited in research.' },
+  { icon: icons.partners, title: 'Infrastructure partners', text: 'who develop and host data and services for the humanities.' },
 ];
 ---
 
@@ -53,7 +60,7 @@ const audiences = [
           environments for data analysis and exploration.
         </p>
         <div class="btn-row">
-          <a class="btn btn-light" href={url('resources/')}>Explore tools &amp; data</a>
+          <a class="btn btn-light" href={url('resources/')}>Explore data &amp; tools</a>
           <a class="btn btn-ghost" href={url('about/')}>What is CLARIAH?</a>
         </div>
       </div>
@@ -86,7 +93,10 @@ const audiences = [
         <h2 id="who">Who is CLARIAH for?</h2>
         <ul class="audience">
           {audiences.map((a) => (
-            <li><strong>{a.title}</strong> {a.text}</li>
+            <li>
+              <svg class="aud-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={a.icon} />
+              <span><strong>{a.title}</strong> {a.text}</span>
+            </li>
           ))}
         </ul>
       </section>
@@ -164,7 +174,8 @@ const audiences = [
 
   .audience { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
   @media (min-width: 640px) { .audience { grid-template-columns: 1fr 1fr; } }
-  .audience li { padding: 1rem 1.1rem; background: var(--surface); border-radius: var(--radius); font-size: 0.97rem; }
+  .audience li { display: flex; gap: 0.9rem; align-items: flex-start; padding: 1rem 1.1rem; background: var(--surface); border-radius: var(--radius); font-size: 0.97rem; }
+  .aud-icon { width: 2.6rem; height: 2.6rem; flex-shrink: 0; padding: 0.45rem; border-radius: 10px; background: #fff; color: var(--blue); }
   .audience strong { display: block; color: var(--navy); }
 
   .involve-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
