@@ -6,6 +6,12 @@ import { glob } from 'astro/loaders';
 // Image paths are relative to /public and start with a slash, e.g. "/images/news/photo.jpg".
 const md = (dir: string) => glob({ pattern: '**/[^_]*.md', base: `./src/content/${dir}` });
 
+// Master data about CLARIAH-NL (organisations, people, projects, work areas, core facilities) lives in the
+// separate CLARIAH registry repository, checked out at ./registry (locally a symlink to ../clariah-registry;
+// in CI a checkout, see .github/workflows/deploy.yml). The website is one of its consumers.
+// The JSON Schemas in the registry are generated from the schemas below: npm run registry:schemas
+const registry = (dir: string, ext = 'md') => glob({ pattern: `**/[^_]*.${ext}`, base: `./registry/data/${dir}` });
+
 // Lifecycle and provenance fields shared by authored entities (projects, themes, facilities).
 // Same lifecycle as the Media Suite knowledge base: only `active` (and `deprecated`) entries are published.
 const lifecycle = {
@@ -18,7 +24,7 @@ const lifecycle = {
 export const activities = ['capturing', 'creating', 'enriching', 'analyzing', 'interpreting', 'storing', 'disseminating'] as const;
 
 const organisations = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.yaml', base: './src/content/organisations' }),
+  loader: registry('organisations', 'yaml'),
   schema: z.object({
     name: z.string(),
     short: z.string().optional(),
@@ -33,7 +39,7 @@ const organisations = defineCollection({
 });
 
 const people = defineCollection({
-  loader: md('people'),
+  loader: registry('people'),
   schema: z.object({
     name: z.string(),
     role: z.string(), // CLARIAH function, plain language
@@ -51,7 +57,7 @@ const people = defineCollection({
 });
 
 const themes = defineCollection({
-  loader: md('themes'),
+  loader: registry('themes'),
   schema: z.object({
     title: z.string(),
     summary: z.string(),
@@ -62,7 +68,7 @@ const themes = defineCollection({
 });
 
 const facilities = defineCollection({
-  loader: md('facilities'),
+  loader: registry('facilities'),
   schema: z.object({
     name: z.string(),
     // Entity types aligned with the Media Suite knowledge base vocabulary (clariah-vocab.ttl).
@@ -86,7 +92,7 @@ const facilities = defineCollection({
 });
 
 const projects = defineCollection({
-  loader: md('projects'),
+  loader: registry('projects'),
   schema: z.object({
     title: z.string(),
     acronym: z.string().optional(),

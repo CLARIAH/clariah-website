@@ -24,6 +24,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Master data (organisations, people, projects, work areas, facilities) comes from the
+      # CLARIAH registry. Set the repository variable REGISTRY_REPO when it moves.
+      - name: Checkout CLARIAH registry
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.REGISTRY_REPO || 'roelandordelman/clariah-registry' }}
+          path: registry
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:

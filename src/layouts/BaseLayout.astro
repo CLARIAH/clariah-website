@@ -22,12 +22,15 @@ const { title, description = site.description, image, sidebar = true, wide = fal
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
 const ogImage = new URL(url(image ?? 'images/brand/clariah-social.jpg'), Astro.site ?? Astro.url).href;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+// Anywhere other than clariah.nl this is a preview: keep it out of search engines and say so.
+const preview = !Astro.site?.hostname.endsWith('clariah.nl');
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {preview && <meta name="robots" content="noindex, nofollow" />}
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
@@ -46,6 +49,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    {preview && <div class="preview-bar" role="note">Preview of the new CLARIAH-NL website. Content is being reviewed; the current site is <a href="https://clariah.nl">clariah.nl</a>.</div>}
     <Header />
     {wide ? (
       <main id="main"><slot /></main>

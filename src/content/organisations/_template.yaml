@@ -1,9 +1,0 @@
-# Copy to <id>.yaml (files starting with _ are ignored). The id is used in references, e.g. organisation: kb
-name: "Full name"
-short: "ABBR"                         # optional
-ror: "https://ror.org/xxxxxxxxx"      # optional, look up at https://ror.org
-url: "https://www.example.org/"
-logo: "/images/partners/logo.png"     # optional
-kind: university                      # university | research-institute | heritage | infrastructure | funder | network | company
-partner: false                        # true = CLARIAH-NL partner (shown on the Partners page)
-order: 99

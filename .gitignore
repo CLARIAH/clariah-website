@@ -4,3 +4,5 @@ dist/
 .DS_Store
 .env
 .harvest-state/
+# CLARIAH registry: symlink to ../clariah-registry locally, checkout in CI
+registry

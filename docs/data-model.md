@@ -41,7 +41,13 @@ files. The build checks every field and every cross-reference.
 
 ## Collections
 
-Paths are relative to `src/content/`. Each entry's id is its file name, for example `organisations/kb.yaml` → `kb`.
+Each entry's id is its file name, for example `organisations/kb.yaml` → `kb`.
+
+**Where the data lives.** Master data about CLARIAH — `organisations`, `people`, `projects`, `themes`, `facilities` —
+is kept in the separate **CLARIAH registry** repository (`data/<collection>/`, with JSON Schemas and a validation
+check), so it outlives any particular website and can be read by other consumers (MCP server, assistant). Website
+content — `news`, `events`, `fellows`, `funding` — stays in `src/content/` of the website. The registry schemas are
+generated from `src/content.config.ts` (`npm run registry:schemas`), so each field has one definition.
 
 ### organisations (`organisations/*.yaml`) → schema.org `Organization` / `ResearchOrganization` / `FundingAgency`
 

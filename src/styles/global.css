@@ -164,3 +164,7 @@ a.ext::after {
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
+
+/* Preview banner (shown when the site is not served from clariah.nl) */
+.preview-bar { background: #fff4d6; color: #5c4100; text-align: center; font-size: 0.85rem; padding: 0.45rem 1rem; border-bottom: 1px solid #f0dfa8; }
+.preview-bar a { color: inherit; font-weight: 600; }

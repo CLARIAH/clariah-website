@@ -1,6 +1,6 @@
 """Harvest CLARIAH Facility Profiles for the core facilities.
 
-For every facility in src/content/facilities/*.md with a `profile:` URL, fetch the profile,
+For every facility in registry/data/facilities/*.md with a `profile:` URL, fetch the profile,
 validate it against docs/facility-profile/facility-profile.schema.json, and store the last valid
 copy in src/data/profiles/<facility-id>.json. The site build reads only these cached copies.
 
@@ -32,7 +32,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FAC_DIR = ROOT / 'src' / 'content' / 'facilities'
+FAC_DIR = ROOT / 'registry' / 'data' / 'facilities'  # CLARIAH registry (symlink or CI checkout)
 OUT_DIR = ROOT / 'src' / 'data' / 'profiles'
 SCHEMA = ROOT / 'docs' / 'facility-profile' / 'facility-profile.schema.json'
 TADIRAH = 'https://vocabs.dariah.eu/tadirah/'
