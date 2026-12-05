@@ -122,7 +122,8 @@ Read-only MCP server (no dependencies) that answers questions about CLARIAH from
 (`/api/*.json`, `/llms.txt`); 10 tools (`about_clariah`, `search`, `get_details`, `find_facilities`, `list_events`,
 `list_news`, `list_projects`, `list_funding_calls`, `list_people`, `list_publications`). Transports: stdio
 (`src/stdio.js`), Streamable HTTP (`src/http.js`, via `src/node-server.js` or Cloudflare `src/worker.js`).
-`cd mcp && npm test` runs the smoke test (needs Homebrew Node). Not hosted yet: once it is, set `site.mcpUrl` in
-`src/data/site.ts` and the `/ai/` page shows connection instructions. Editing goes through Pages CMS (its own MCP),
+`cd mcp && npm test` runs the smoke test (needs Homebrew Node). Test host: Cloudflare Workers
+(`cd mcp && npx wrangler deploy`, https://clariah-mcp.clariah-mcp.workers.dev/mcp); production is planned on SURF
+Managed Kubernetes (MKS). The address is `site.mcpUrl` in `src/data/site.ts` (shown on `/ai/` and in `llms.txt`). Editing goes through Pages CMS (its own MCP),
 never through this server. When JSON-LD fields change in `src/lib/jsonld.ts`, check `mcp/src/server.js` (normalise,
 filters) and run the smoke test.

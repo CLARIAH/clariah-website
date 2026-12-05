@@ -66,6 +66,9 @@ serverless host:
 
 Then set `mcpUrl` in `src/data/site.ts`, so the website's "In your AI assistant" page shows the address.
 
+Current test deployment: https://clariah-mcp.clariah-mcp.workers.dev/mcp (Cloudflare Workers). Planned production
+host: SURF Managed Kubernetes (MKS), as one small stateless container deployed via GitOps (FluxCD).
+
 ## Protocol notes
 
 Stateless Streamable HTTP: `POST /mcp` with a JSON-RPC message, answered with `application/json`; notifications get

@@ -11,9 +11,9 @@ export const site = {
   zenodo: 'https://zenodo.org/communities/clariah/records?q=&l=list&p=1&s=10&sort=newest',
   github: 'https://github.com/CLARIAH',
   contactEmail: 'info@clariah.nl',
-  // Public, read-only CLARIAH MCP server (mcp/ in this repo). Set once it is hosted; until then the
-  // "In your AI assistant" page only describes the machine-readable website.
-  mcpUrl: undefined as string | undefined,
+  // Public, read-only CLARIAH MCP server (mcp/ in this repo). Test host: Cloudflare Workers; production
+  // will move to SURF (then only this address changes). Undefined hides the connector instructions on /ai/.
+  mcpUrl: 'https://clariah-mcp.clariah-mcp.workers.dev/mcp' as string | undefined,
 };
 
 export type NavItem = { label: string; href: string; description?: string };

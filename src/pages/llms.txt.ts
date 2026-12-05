@@ -32,6 +32,7 @@ export const GET: APIRoute = async () => {
   d.facilities.forEach((f) => L.push(`- [${f.data.name}](${f.data.url}): ${f.data.summary}`));
   L.push('', '## Structured data (schema.org JSON-LD)', '');
   collections.forEach((c) => L.push(`- [${c}](${abs(`api/${c}.json`)})`));
+  if (site.mcpUrl) L.push('', '## MCP server', '', `- [CLARIAH MCP (read-only, Streamable HTTP)](${site.mcpUrl}): tools to search facilities, projects, events, news, funding calls, people and publications. How to connect: ${abs('ai/')}`);
   L.push('', '## Contact', '', `- E-mail: ${site.contactEmail}`, `- LinkedIn: ${site.linkedin}`);
   return new Response(L.join('\n') + '\n', { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
 };
