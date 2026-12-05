@@ -107,6 +107,22 @@ Conformance levels can serve as the portfolio requirements per category (Roadmap
    projects, editorial highlights.
 3. **Cache and date.** Harvest on a schedule, keep the last valid copy if the profile is unreachable, and show `dateModified`.
 4. **Validate.** Use `facility-profile.schema.json` (JSON Schema, checks the JSON shape of the profile).
+5. **Apply the staleness policy** (below), so a profile that is abandoned or offline does not keep presenting
+   outdated information as the facility's own.
+
+### Staleness policy
+
+| Situation | What a consumer does |
+|---|---|
+| Profile harvested, `dateModified` older than **6 months** | Show it, with a visible notice that the facility has not reviewed it recently; notify the facility (`contactPoint`). |
+| Source unreachable or invalid, last successful harvest **≤ 90 days** ago | Show the cached copy with its harvest date and a notice; notify the facility. |
+| No successful harvest for **more than 90 days** | Stop showing the profile; fall back to the consumer's own description and say so. |
+| Source reachable and valid again | Resume immediately. |
+
+The CLARIAH website implements this in `scripts/harvest_profiles.py` (records `_harvest.status`, `harvested`,
+`failing_since`; state kept between nightly runs) and `src/lib/profiles.ts` (thresholds `REVIEW_MAX_DAYS`,
+`FAILING_MAX_DAYS`). Notification is currently a warning in the nightly build summary; e-mail or a GitHub issue to
+the facility can follow.
 
 ## Files
 

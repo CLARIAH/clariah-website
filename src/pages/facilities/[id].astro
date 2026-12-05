@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import { data, resolve, facilityRelations } from '../../lib/data';
 import { facilityLd } from '../../lib/jsonld';
-import { getProfile, publishedProfile, accessRightLabel } from '../../lib/profiles';
+import { getProfile, profileHealth, publishedProfile, accessRightLabel } from '../../lib/profiles';
 import { formatDate, url } from '../../lib/base';
 
 export async function getStaticPaths() {
@@ -14,6 +14,7 @@ const { item } = Astro.props;
 const f = item.data;
 const d = await data();
 const profile = getProfile(item.id);
+const health = profileHealth(item.id);
 const hosts = resolve(d.maps.organisations, f.hosts);
 const rel = await facilityRelations(item.id);
 
@@ -138,11 +139,17 @@ const wfClass = (s?: string) => (s === 'Fully supported' ? 'ok' : s === 'Partial
 
   <aside class="provenance">
     {profile ? (
-      <p>
-        This description is maintained by the facility itself, in its
-        <a href={url(`facilities/${item.id}/profile.json`)}>CLARIAH Facility Profile</a>
-        (last reviewed {formatDate(new Date(profile.dateModified))}). The CLARIAH website only adds portfolio context.
-      </p>
+      <>
+        <p>
+          This description is maintained by the facility itself, in its
+          <a href={url(`facilities/${item.id}/profile.json`)}>CLARIAH Facility Profile</a>
+          (last reviewed {formatDate(new Date(profile.dateModified))}). The CLARIAH website only adds portfolio context.
+        </p>
+        {health?.reviewOverdue && <p class="notice">The facility has not reviewed this description for more than six months, so some details may be out of date.</p>}
+        {health?.failing && <p class="notice">The facility profile could not be retrieved recently; this is the copy from {formatDate(new Date(profile._harvest!.harvested!))}.</p>}
+      </>
+    ) : health && !health.usable ? (
+      <p>This description is maintained by CLARIAH-NL. The facility's own profile has not been reachable since {formatDate(new Date(health.failingSince!))}, so it is no longer shown.</p>
     ) : (
       <p>This description is maintained by CLARIAH-NL. The facility does not yet publish a CLARIAH Facility Profile.</p>
     )}
@@ -176,4 +183,5 @@ const wfClass = (s?: string) => (s === 'Fully supported' ? 'ok' : s === 'Partial
   .mcp { display: block; }
   .provenance { margin-top: 3rem; padding: 1rem 1.2rem; border-left: 4px solid var(--teal); background: #effaf7; border-radius: 0 var(--radius) var(--radius) 0; font-size: 0.92rem; }
   .provenance p { margin: 0; }
+  .provenance .notice { margin-top: 0.6rem; color: #7a5600; }
 </style>

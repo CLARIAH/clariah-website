@@ -815,7 +815,8 @@
  ],
  "_harvest": {
   "source": "https://raw.githubusercontent.com/roelandordelman/mediasuite-knowledge-base/main/profile/clariah-facility.json",
-  "valid": true,
+  "status": "ok",
+  "harvested": "2026-12-05T09:22:56+00:00",
   "differences": []
  }
 }
