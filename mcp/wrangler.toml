@@ -1,0 +1,7 @@
+# Deploy to Cloudflare Workers: npx wrangler deploy   (from this folder; needs a Cloudflare account)
+name = "clariah-mcp"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+CLARIAH_SITE = "https://roelandordelman.github.io/clariah-website"

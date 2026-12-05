@@ -11,6 +11,9 @@ export const site = {
   zenodo: 'https://zenodo.org/communities/clariah/records?q=&l=list&p=1&s=10&sort=newest',
   github: 'https://github.com/CLARIAH',
   contactEmail: 'info@clariah.nl',
+  // Public, read-only CLARIAH MCP server (mcp/ in this repo). Set once it is hosted; until then the
+  // "In your AI assistant" page only describes the machine-readable website.
+  mcpUrl: undefined as string | undefined,
 };
 
 export type NavItem = { label: string; href: string; description?: string };
@@ -25,6 +28,7 @@ export const nav: NavGroup[] = [
       { label: 'Education', href: 'learn/', description: 'Teaching with CLARIAH' },
       { label: 'Summer School', href: 'learn/summer-school/' },
       { label: 'Documents', href: 'resources/#documents', description: 'CLARIAH-NL reports on Zenodo' },
+      { label: 'In your AI assistant', href: 'ai/', description: 'Ask Claude, ChatGPT, Lumo… about CLARIAH' },
     ],
   },
   {

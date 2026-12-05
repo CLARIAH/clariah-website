@@ -1,0 +1,16 @@
+{
+  "name": "clariah-mcp",
+  "version": "0.1.0",
+  "description": "Read-only MCP server with public information about CLARIAH-NL (facilities, projects, events, news, funding, publications, organisation).",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "clariah-mcp": "src/stdio.js" },
+  "main": "src/server.js",
+  "files": ["src"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node src/node-server.js",
+    "stdio": "node src/stdio.js",
+    "test": "node test/smoke.mjs"
+  }
+}

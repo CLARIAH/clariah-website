@@ -80,6 +80,13 @@ export function orgLd(o: CollectionEntry<'organisations'>) {
   });
 }
 
+const groupName: Record<string, string> = {
+  'supervisory-board': 'Supervisory Board',
+  'management-board': 'Management Board',
+  'european-coordination': 'European Coordination',
+  'coordination-team': 'Coordination Team',
+};
+
 export async function personLd(p: CollectionEntry<'people'>) {
   const d = p.data;
   const db = await data();
@@ -98,7 +105,10 @@ export async function personLd(p: CollectionEntry<'people'>) {
     identifier: d.orcid,
     sameAs: d.orcid ? [d.orcid] : undefined,
     image: d.photo ? abs(d.photo) : undefined,
-    memberOf: d.projects.map((r) => ({ '@id': projectId(r.id) })),
+    memberOf: [
+      ...(groupName[d.group] ? [{ '@type': 'Organization', '@id': pid(`about/organisation/#${d.group}`), name: groupName[d.group] }] : []),
+      ...d.projects.map((r) => ({ '@id': projectId(r.id) })),
+    ],
   });
 }
 
@@ -222,7 +232,7 @@ export function eventLd(e: CollectionEntry<'events'>) {
     offers: d.registration_url ? { '@type': 'Offer', url: d.registration_url } : undefined,
     about: d.projects.map((r) => ({ '@id': projectId(r.id) })),
     keywords: d.categories,
-    audience: { '@type': 'Audience', audienceType: d.audience_note ?? { public: 'Open to all', invitation: 'By invitation', internal: 'Internal' }[d.audience] },
+    audience: { '@type': 'Audience', audienceType: [{ public: 'Open to all', invitation: 'By invitation', internal: 'Internal' }[d.audience], d.audience_note].filter(Boolean).join(': ') },
     subjectOf: pageText(abs(`events/${e.id}/`), e.body),
   });
 }
