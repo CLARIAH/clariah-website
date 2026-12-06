@@ -12,6 +12,7 @@ category: enabled
 found_by:
 - grant-sshoc-nl
 - grant-macroscope
+- clariah-fulltext
 first_found: '2026-12-06'
 harvest_status: unchecked
 ---

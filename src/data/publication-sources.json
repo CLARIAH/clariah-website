@@ -88,9 +88,10 @@
    "facility": null,
    "show": "auto",
    "api": "https://api.openalex.org/works?filter=title_and_abstract.search%3ACLARIAH",
-   "matches": null,
-   "kept": 0,
-   "ok": false
+   "ok": true,
+   "matches": 242,
+   "kept": 44,
+   "last_success": "2026-12-06"
   },
   {
    "id": "grant-clariah-plus",
@@ -102,9 +103,10 @@
    "facility": null,
    "show": "auto",
    "api": "https://api.openalex.org/works?filter=awards.funder_award_id%3A184.034.023",
-   "matches": null,
-   "kept": 0,
-   "ok": false
+   "ok": true,
+   "matches": 21,
+   "kept": 12,
+   "last_success": "2026-12-06"
   },
   {
    "id": "grant-clariah-plus-text",
@@ -116,9 +118,10 @@
    "facility": null,
    "show": "auto",
    "api": "https://api.openalex.org/works?filter=fulltext.search%3A%22184.034.023%22",
-   "matches": null,
-   "kept": 0,
-   "ok": false
+   "ok": true,
+   "matches": 17,
+   "kept": 8,
+   "last_success": "2026-12-06"
   },
   {
    "id": "grant-clariah-plus-openaire",
@@ -130,9 +133,10 @@
    "facility": null,
    "show": "auto",
    "api": "https://api.openaire.eu/search/researchProducts?format=json&size=100&projectID=184.034.023&funder=NWO",
+   "ok": true,
    "matches": 20,
    "kept": 20,
-   "ok": true
+   "last_success": "2026-12-06"
   },
   {
    "id": "grant-sshoc-nl",
@@ -144,9 +148,10 @@
    "facility": null,
    "show": "review",
    "api": "https://api.openalex.org/works?filter=awards.funder_award_id%3A184.036.020",
-   "matches": null,
-   "kept": 0,
-   "ok": false
+   "ok": true,
+   "matches": 48,
+   "kept": 42,
+   "last_success": "2026-12-06"
   },
   {
    "id": "grant-sshoc-nl-text",
@@ -158,9 +163,10 @@
    "facility": null,
    "show": "review",
    "api": "https://api.openalex.org/works?filter=fulltext.search%3A%22184.036.020%22",
-   "matches": null,
-   "kept": 0,
-   "ok": false
+   "ok": true,
+   "matches": 5,
+   "kept": 3,
+   "last_success": "2026-12-06"
   },
   {
    "id": "grant-sshoc-nl-openaire",
@@ -172,9 +178,10 @@
    "facility": null,
    "show": "review",
    "api": "https://api.openaire.eu/search/researchProducts?format=json&size=100&projectID=184.036.020&funder=NWO",
+   "ok": true,
    "matches": 0,
    "kept": 0,
-   "ok": true
+   "last_success": "2026-12-06"
   },
   {
    "id": "grant-macroscope",
@@ -186,9 +193,10 @@
    "facility": null,
    "show": "auto",
    "api": "https://api.openalex.org/works?filter=awards.funder_award_id%3A184.037.001",
-   "matches": null,
-   "kept": 0,
-   "ok": false
+   "ok": true,
+   "matches": 4,
+   "kept": 4,
+   "last_success": "2026-12-06"
   },
   {
    "id": "grant-macroscope-text",
@@ -200,9 +208,10 @@
    "facility": null,
    "show": "auto",
    "api": "https://api.openalex.org/works?filter=fulltext.search%3A%22184.037.001%22",
-   "matches": null,
-   "kept": 0,
-   "ok": false
+   "ok": true,
+   "matches": 1,
+   "kept": 1,
+   "last_success": "2026-12-06"
   },
   {
    "id": "clariah-fulltext",
@@ -214,9 +223,10 @@
    "facility": null,
    "show": "review",
    "api": "https://api.openalex.org/works?filter=fulltext.search%3ACLARIAH",
-   "matches": null,
-   "kept": 0,
-   "ok": false
+   "ok": true,
+   "matches": 2150,
+   "kept": 289,
+   "last_success": "2026-12-06"
   },
   {
    "id": "clariah-semanticscholar",
@@ -228,9 +238,10 @@
    "facility": null,
    "show": "review",
    "api": "https://api.semanticscholar.org/graph/v1/paper/search?query=CLARIAH&fields=title%2Cyear%2CexternalIds%2Cauthors%2Cvenue%2Curl%2Cabstract&limit=100",
+   "ok": false,
    "matches": 98,
    "kept": 17,
-   "ok": true
+   "last_success": null
   },
   {
    "id": "clariah-core",
@@ -242,9 +253,10 @@
    "facility": null,
    "show": "review",
    "api": "https://api.core.ac.uk/v3/search/outputs?q=CLARIAH&limit=100",
+   "ok": false,
    "matches": null,
    "kept": 0,
-   "ok": false
+   "last_success": null
   },
   {
    "id": "nederlab-fulltext",
@@ -256,9 +268,10 @@
    "facility": "nederlab",
    "show": "review",
    "api": "https://api.openalex.org/works?filter=fulltext.search%3ANederlab",
-   "matches": null,
-   "kept": 0,
-   "ok": false
+   "ok": true,
+   "matches": 102,
+   "kept": 68,
+   "last_success": "2026-12-06"
   }
  ]
 }

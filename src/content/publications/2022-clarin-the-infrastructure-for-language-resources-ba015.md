@@ -9,8 +9,11 @@ type: book
 openalex: https://openalex.org/W4304204647
 status: unchecked
 category: enabled
+facilities:
+- nederlab
 found_by:
 - grant-clariah-plus
+- nederlab-fulltext
 first_found: '2026-12-06'
 harvest_status: unchecked
 ---

@@ -18,6 +18,7 @@ found_by:
 - grant-clariah-plus
 - grant-clariah-plus-text
 - grant-clariah-plus-openaire
+- clariah-fulltext
 first_found: '2026-12-06'
 harvest_status: verified
 ---

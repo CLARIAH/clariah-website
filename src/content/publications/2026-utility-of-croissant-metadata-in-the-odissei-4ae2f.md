@@ -12,6 +12,7 @@ category: about
 found_by:
 - clariah-title-abstract
 - grant-sshoc-nl
+- clariah-fulltext
 first_found: '2026-12-06'
 harvest_status: unchecked
 ---
