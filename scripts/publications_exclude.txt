@@ -1,6 +1,0 @@
-# DOIs or OpenAlex IDs that should never appear on the Publications page
-https://openalex.org/W7209439319
-https://openalex.org/W7208939476
-https://openalex.org/W4403240528
-https://openalex.org/W4283589057
-https://openalex.org/W3177104120

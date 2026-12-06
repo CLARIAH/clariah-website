@@ -5,6 +5,8 @@ import { data, resolve, facilityRelations } from '../../lib/data';
 import { facilityLd } from '../../lib/jsonld';
 import { getProfile, profileHealth, publishedProfile, accessRightLabel } from '../../lib/profiles';
 import { formatDate, url } from '../../lib/base';
+import pubs from '../../data/publications.json';
+import { publicationCategories } from '../../lib/jsonld';
 
 export async function getStaticPaths() {
   const d = await data();
@@ -17,6 +19,10 @@ const profile = getProfile(item.id);
 const health = profileHealth(item.id);
 const hosts = resolve(d.maps.organisations, f.hosts);
 const rel = await facilityRelations(item.id);
+// Publications linked to this facility (its own list, or a CLARIAH search/decision); newest first.
+const facPubs = pubs.items.filter((p) => p.facilities.includes(item.id));
+const facList = pubs.lists.find((l) => l.facility === item.id);
+const facChecked = facPubs.filter((p) => p.status === 'verified').length;
 
 // The profile is authoritative where it exists; otherwise the website's own entry.
 const description = profile?.description ?? f.summary;
@@ -137,6 +143,25 @@ const wfClass = (s?: string) => (s === 'Fully supported' ? 'ok' : s === 'Partial
     </section>
   )}
 
+  {facPubs.length > 0 && (
+    <section>
+      <h2>Publications</h2>
+      <p>
+        {facPubs.length} publications about {f.name} or research that used it; {facChecked} checked
+        {facList ? <> by {facList.maintainer ?? f.name}, which keeps its own publication list</> : <> so far</>}.
+      </p>
+      <ul class="pubs">
+        {facPubs.slice(0, 8).map((p) => (
+          <li>
+            <a href={p.doi ? `https://doi.org/${p.doi}` : p.url}>{p.title}</a>
+            <span class="muted"> · {p.year}{p.category && <> · {publicationCategories[p.category]}</>}{p.status === 'unchecked' && <> · not yet checked</>}</span>
+          </li>
+        ))}
+      </ul>
+      <p><a href={url(`publications/?facility=${item.id}`)}>All {facPubs.length} publications for {f.name} →</a></p>
+    </section>
+  )}
+
   <aside class="provenance">
     {profile ? (
       <>
@@ -157,6 +182,9 @@ const wfClass = (s?: string) => (s === 'Fully supported' ? 'ok' : s === 'Partial
 </BaseLayout>
 
 <style>
+  .pubs { padding-left: 1.1rem; }
+  .pubs li { margin: 0.35rem 0; }
+  .pubs .muted { color: var(--muted); font-size: 0.88rem; }
   .facts {
     display: grid; gap: 0.75rem 2rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     background: var(--surface); border-radius: var(--radius); padding: 1.1rem 1.3rem; margin: 0 0 1rem;

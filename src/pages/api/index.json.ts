@@ -16,6 +16,7 @@ export const GET: APIRoute = async () => {
     documentation: 'https://github.com/roelandordelman/clariah-website/blob/main/docs/data-model.md',
     llms: abs('llms.txt'),
     endpoints,
+    publication_sources: abs('api/publication-sources.json'),
   };
   return new Response(JSON.stringify(body, null, 1), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 };

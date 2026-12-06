@@ -1,0 +1,119 @@
+# Searches that find CLARIAH-related publications in online databases.
+# Edited in Pages CMS ("Publications → Searches"); run by scripts/harvest_publications.py.
+# How the list is organised: docs/publications/README.md.
+#
+# Fields
+#   id          unique, lowercase-with-dashes; publications record which searches found them
+#   label       one line, shown on the Publications page under "How this list is made"
+#   source      openalex | openaire | semanticscholar | core
+#   where       title_abstract | fulltext | award | any   (award = grant number in the funding data)
+#   terms       what to search for (a grant number for where: award)
+#   filter      optional, OpenAlex only: a raw OpenAlex filter that replaces where/terms
+#   from_year   optional: only publications from this year on
+#   require_nl  true = keep only results with a Dutch affiliation or the Netherlands named
+#   category    about (publications about the infrastructure) | enabled (research enabled by it)
+#   facility    optional: facility id in the registry; matches count for that facility
+#   show        auto = show at once, labelled "Not yet checked" | review = candidates only, until checked
+#   active      false = keep the search, but do not run it
+searches:
+  - id: clariah-title-abstract
+    label: CLARIAH in the title or abstract, with a Dutch affiliation or the Netherlands named
+    source: openalex
+    where: title_abstract
+    terms: CLARIAH
+    require_nl: true
+    category: about
+    show: auto
+
+  - id: grant-clariah-plus
+    label: Funded by the CLARIAH-PLUS grant (NWO 184.034.023), from the funding data
+    source: openalex
+    where: award
+    terms: 184.034.023
+    category: enabled
+    show: auto
+  - id: grant-clariah-plus-text
+    label: Acknowledges the CLARIAH-PLUS grant (NWO 184.034.023) in the full text
+    source: openalex
+    where: fulltext
+    terms: 184.034.023
+    category: enabled
+    show: auto
+  - id: grant-clariah-plus-openaire
+    label: Linked to the CLARIAH-PLUS project (NWO 184.034.023) in OpenAIRE
+    source: openaire
+    where: award
+    terms: 184.034.023
+    category: enabled
+    show: auto
+
+  - id: grant-sshoc-nl
+    label: Funded by the SSHOC-NL grant (NWO 184.036.020), from the funding data
+    source: openalex
+    where: award
+    terms: 184.036.020
+    category: enabled
+    show: review   # SSHOC-NL is led by ODISSEI: most hits are social-science research
+  - id: grant-sshoc-nl-text
+    label: Acknowledges the SSHOC-NL grant (NWO 184.036.020) in the full text
+    source: openalex
+    where: fulltext
+    terms: 184.036.020
+    category: enabled
+    show: review   # SSHOC-NL is led by ODISSEI: most hits are social-science research
+  - id: grant-sshoc-nl-openaire
+    label: Linked to the SSHOC-NL project (NWO 184.036.020) in OpenAIRE
+    source: openaire
+    where: award
+    terms: 184.036.020
+    category: enabled
+    show: review   # SSHOC-NL is led by ODISSEI: most hits are social-science research
+
+  - id: grant-macroscope
+    label: Funded by the Macroscope grant (NWO 184.037.001), from the funding data
+    source: openalex
+    where: award
+    terms: 184.037.001
+    category: enabled
+    show: auto
+  - id: grant-macroscope-text
+    label: Acknowledges the Macroscope grant (NWO 184.037.001) in the full text
+    source: openalex
+    where: fulltext
+    terms: 184.037.001
+    category: enabled
+    show: auto
+
+  - id: clariah-fulltext
+    label: CLARIAH mentioned in the full text only
+    source: openalex
+    where: fulltext
+    terms: CLARIAH
+    require_nl: true
+    category: enabled
+    show: review
+  - id: clariah-semanticscholar
+    label: CLARIAH in Semantic Scholar
+    source: semanticscholar
+    where: any
+    terms: CLARIAH
+    require_nl: true
+    category: about
+    show: review
+  - id: clariah-core
+    label: CLARIAH in CORE (open access repositories)
+    source: core
+    where: any
+    terms: CLARIAH
+    require_nl: true
+    category: about
+    show: review
+
+  - id: nederlab-fulltext
+    label: Nederlab mentioned in the full text
+    source: openalex
+    where: fulltext
+    terms: Nederlab
+    category: enabled
+    facility: nederlab
+    show: review

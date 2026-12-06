@@ -86,6 +86,8 @@ The `clariah:` namespace is the vocabulary of the Media Suite knowledge base (`c
 | `clariah:mcpServer` | O | object[] with `name`, `transport` (`stdio` · `streamable-http`), `endpoint` (for http), `codeRepository`, `tools` (names) | MCP servers that answer questions about or operate on this facility |
 | `potentialAction` | O | `AskAction` with `name`, `target` (URL) | a conversational assistant for this facility |
 | `funding` | O | `Grant`[] with `name`, `funder` | |
+| `clariah:publications` | S | URL | the facility's own checked publication list ([CLARIAH Publication List](../publications/README.md)) |
+| `citation` | S | URL or `CreativeWork` with `@id` (DOI) | how researchers should cite the facility (see *Making facilities citable* in [publications](../publications/README.md)) |
 | `logo` | O | URL | |
 | `sdDatePublished` | O | datetime | when the file was generated |
 

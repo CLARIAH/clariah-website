@@ -1,0 +1,1004 @@
+{
+ "spec": "clariah-publication-list/0.1",
+ "facility": "https://clariah.nl/facilities/#media-suite",
+ "maintainer": "CLARIAH Media Suite (Netherlands Institute for Sound & Vision)",
+ "updated": "2026-12-06",
+ "complete_through": null,
+ "searches": [
+  {
+   "id": "OpenAlex:T1-high",
+   "source": "OpenAlex",
+   "query": "\"Media Suite\" CLARIAH",
+   "tier": "T1-high"
+  },
+  {
+   "id": "OpenAlex:T2-medium",
+   "source": "OpenAlex",
+   "query": "\"Media Suite\" \"Sound and Vision\"",
+   "tier": "T2-medium"
+  },
+  {
+   "id": "OpenAlex:T3-medium",
+   "source": "OpenAlex",
+   "query": "\"Netherlands Institute for Sound and Vision\" audiovisual research",
+   "tier": "T3-medium"
+  },
+  {
+   "id": "Semantic Scholar:T1-high",
+   "source": "Semantic Scholar",
+   "query": "\"Media Suite\" CLARIAH",
+   "tier": "T1-high"
+  },
+  {
+   "id": "Semantic Scholar:T2-medium",
+   "source": "Semantic Scholar",
+   "query": "\"Media Suite\" \"Sound and Vision\"",
+   "tier": "T2-medium"
+  },
+  {
+   "id": "Semantic Scholar:T3-medium",
+   "source": "Semantic Scholar",
+   "query": "\"Netherlands Institute for Sound and Vision\" research",
+   "tier": "T3-medium"
+  },
+  {
+   "id": "CORE:T1-high",
+   "source": "CORE",
+   "query": "\"Media Suite\" CLARIAH",
+   "tier": "T1-high"
+  },
+  {
+   "id": "CORE:T2-medium",
+   "source": "CORE",
+   "query": "\"Media Suite\" \"Sound and Vision\"",
+   "tier": "T2-medium"
+  },
+  {
+   "id": "OpenAIRE:T1-high",
+   "source": "OpenAIRE",
+   "query": "\"Media Suite\" CLARIAH",
+   "tier": "T1-high"
+  },
+  {
+   "id": "OpenAIRE:T2-medium",
+   "source": "OpenAIRE",
+   "query": "\"Media Suite\" \"Sound and Vision\"",
+   "tier": "T2-medium"
+  }
+ ],
+ "items": [
+  {
+   "title": "CLARIAH Media Suite Workshop: Zoeken en/in Metadata",
+   "authors": "Mary-Joy van der Deure",
+   "year": 2026,
+   "doi": "10.5281/zenodo.18712837",
+   "url": "https://doi.org/10.5281/zenodo.18712837",
+   "status": "verified",
+   "category": "about",
+   "found_by": [
+    "OpenAlex:T1-high"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Designing the Space Archivists: A Metadata-Driven VR Game Concept for Children to Engage with Cultural Heritage",
+   "authors": "A. Goldman, R. Bocyte, Elana B. Blinder",
+   "year": 2025,
+   "doi": "10.3390/heritage8070238",
+   "url": "https://www.semanticscholar.org/paper/f9714ed44574213865e87d1fe04626d0ec46b9cb",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "The Climate Entanglements of Television Archives: The Materiality of Digital Preservation",
+   "authors": "Judith Keilbach, Mary-Joy van der Deure",
+   "year": 2025,
+   "doi": "10.24894/2296-6013.00164",
+   "url": "https://doi.org/10.24894/2296-6013.00164",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Twi-XL & SANE: New Ways of Exploring the KB Web Collection",
+   "authors": "Geldermans, Iris, de Gruijter, Michel, Ham, Sophie",
+   "year": 2025,
+   "doi": "10.5281/zenodo.15401633",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAIRE:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "A Conversational Robot for Children’s Access to a Cultural Heritage Multimedia Archive",
+   "authors": "Thomas Beelen, Roeland Ordelman, Khiet P. Truong",
+   "year": 2024,
+   "doi": "10.1007/978-3-031-56069-9_11",
+   "url": "https://doi.org/10.1007/978-3-031-56069-9_11",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "CLARIAH Media Suite: from 2014 to 2024  in a series of short stories",
+   "authors": "Ordelman, Roeland, Noordegraaf, Julia, Van Gorp, Jasmijn",
+   "year": 2024,
+   "doi": "10.5281/zenodo.12517693",
+   "status": "verified",
+   "category": "about",
+   "found_by": [
+    "OpenAIRE:T1-high"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Computational cross-media research: tracing divergences between normative Dutch television and social media discourses on the ‘refugee crisis’ (2013-2018)",
+   "authors": "Emillie de Keulenaar, Thomas Poell, Anne Helmond",
+   "year": 2024,
+   "doi": "10.1177/13548565241258956",
+   "url": "https://doi.org/10.1177/13548565241258956",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Exploring New Dimensions of Archives: Finding Audiovisually Similar Programmes with the Help of Neural Networks",
+   "authors": "Veldhoen, Sara, Klein, Rana, Wigham, Mari",
+   "year": 2024,
+   "doi": "10.25969/mediarep/24075",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAIRE:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Oral history: Stories at the museum around artworks. The challenges of sharing interview recordings in a FAIR way",
+   "authors": "S. Stigter, Jetze Touber",
+   "year": 2024,
+   "doi": "10.5117/9789048567638/ahm.2024.002",
+   "url": "https://doi.org/10.5117/9789048567638/ahm.2024.002",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Putting together the wartime propaganda puzzle",
+   "authors": "Wigham, Mari, Ordelman, Roeland, Klein, Rana",
+   "year": 2024,
+   "doi": "10.5281/zenodo.11444743",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAIRE:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Television in and After the Archive: Catalogues, Databases, Interfaces and Other Ways to Organize Audiovisual Records",
+   "authors": "Giulia Taurino, Georgia Aitaki",
+   "year": 2024,
+   "doi": "10.18146/view.353",
+   "url": "https://doi.org/10.18146/view.353",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Tutorial: Identifying 'flow' in linear television programming with digitised newspapers and the Media Suite",
+   "authors": "van der Deure, Mary-Joy, van Gorp, Jasmijn",
+   "year": 2024,
+   "status": "verified",
+   "category": "about",
+   "found_by": [
+    "OpenAIRE:T1-high"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "A 1980s and 1990s Media History Manifesto",
+   "authors": "Jesper Verhoef",
+   "year": 2023,
+   "doi": "10.18146/tmg.878",
+   "url": "https://doi.org/10.18146/tmg.878",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Artificial intelligence applications in media archives",
+   "authors": "Virginia Bazán-Gil",
+   "year": 2023,
+   "doi": "10.3145/epi.2023.sep.17",
+   "url": "https://doi.org/10.3145/epi.2023.sep.17",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "CLARIAH Media Suite: as a Search & Retrieval Practice for Professionals",
+   "authors": "Maria Sygletou",
+   "year": 2023,
+   "url": "https://openalex.org/W7112844335",
+   "status": "verified",
+   "category": "about",
+   "found_by": [
+    "OpenAlex:T1-high"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "CLARIAH Media Suite: as a Search & Retrieval Practices of Researchers",
+   "authors": "Maria Sygletou",
+   "year": 2023,
+   "url": "https://openalex.org/W7113233578",
+   "status": "verified",
+   "category": "about",
+   "found_by": [
+    "OpenAlex:T1-high"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Computational Approaches to Digitised Historical Newspapers (Dagstuhl Seminar 22292)",
+   "authors": "Maud Ehrmann, Marten Düring, Clemens Neudecker",
+   "year": 2023,
+   "doi": "10.4230/dagrep.12.7.112",
+   "url": "https://doi.org/10.4230/dagrep.12.7.112",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "European Research After the Archival Turn: A Response to Sonja de Leeuw’s Article ‘The Archive as Network’",
+   "authors": "Grietje Hoogland",
+   "year": 2023,
+   "doi": "10.18146/view.305",
+   "url": "https://doi.org/10.18146/view.305",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Exploring the possibilities of Thomson’s fourth paradigm transformation—The case for a multimodal approach to digital oral history?",
+   "authors": "Hannah K. Smyth, Julianne Nyhan, Andrew Flinn",
+   "year": 2023,
+   "doi": "10.1093/llc/fqac094",
+   "url": "https://doi.org/10.1093/llc/fqac094",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Framing Industrial City Icons: Cross-Media Analysis of Post-War Urban Iconization with the CLARIAH Media Suite",
+   "authors": "Vincent Baptist",
+   "year": 2023,
+   "doi": "10.5281/zenodo.7941649",
+   "url": "https://doi.org/10.5281/zenodo.7941649",
+   "status": "verified",
+   "category": "about",
+   "found_by": [
+    "OpenAlex:T1-high"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Spring School on Social XR organized by CWI",
+   "authors": "Pablo César",
+   "year": 2023,
+   "doi": "10.1145/3708973.3708974",
+   "url": "https://www.semanticscholar.org/paper/f12f392d0a79d1a24dc24af3c18a9962f484df24",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Website and educational materials, CLARIAH Teaching Fellowship project \"Making Multimodal Storytelling Experiences with Cultural Heritage Materials in the International Classroom\"",
+   "authors": "Hagedoorn, Berber",
+   "year": 2023,
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAIRE:T1-high"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "You've Been Framed - Partial Audio Matching Functionality to Support Framing Analysis",
+   "authors": "Philo van Kemenade, Rasa Bočytė, Johan Oomen",
+   "year": 2023,
+   "doi": "10.5281/zenodo.7951635",
+   "url": "https://doi.org/10.5281/zenodo.7951635",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T1-high"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "A Postcolonial MIR?",
+   "authors": "E. Clark",
+   "year": 2022,
+   "doi": "10.1525/res.2022.3.4.412",
+   "url": "https://www.semanticscholar.org/paper/f5ab93ebbd580b30c9114361e67f05682b8e9be2",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Dutch Speaking to Dutch. Broadcasts from the Netherlands to Indonesia during the Decolonization War (1945–1949)",
+   "authors": "Vincent Kuitenbrouwer",
+   "year": 2022,
+   "doi": "10.1080/19376529.2021.2023538",
+   "url": "https://doi.org/10.1080/19376529.2021.2023538",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "User Needs for a Text Suite for Advanced Digital Research",
+   "authors": "Max Kemman, Nick Jelicic, Guido de Moor",
+   "year": 2022,
+   "doi": "10.5281/zenodo.6591572",
+   "url": "https://doi.org/10.5281/zenodo.6591572",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "CrossEWT: Cross-Medial Analysis of World War II Eyewitness Testimonies",
+   "authors": "Hogervorst, Susan",
+   "year": 2021,
+   "doi": "10.18146/tmg.810",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAIRE:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Dossier",
+   "authors": "Frank; id_orcid 0000-0003-1578-7582 Harbers, Marcel; id_orcid 0000-0002-7342-3472 Broersma",
+   "year": 2021,
+   "url": "https://openalex.org/W7150384504",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T1-high"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "MIMEHIST: Annotating Eye’s Jean Desmet Collection",
+   "authors": "‪Christian Gosvig Olesen",
+   "year": 2021,
+   "doi": "10.18146/tmg.811",
+   "url": "https://doi.org/10.18146/tmg.811",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T1-high"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "CLARIAH Media Suite Workshop: Automatic Speech Recognition (ASR)",
+   "authors": "Alexander Badenoch, Mary-Joy van der Deure, Jasmijn Van Gorp",
+   "year": 2020,
+   "doi": "10.5281/zenodo.18712971",
+   "url": "https://doi.org/10.5281/zenodo.18712971",
+   "status": "verified",
+   "category": "about",
+   "found_by": [
+    "OpenAlex:T1-high"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Facilitating Reusable Third-Party Annotations in Digital Editions",
+   "authors": "Marijn Koolen, P. Boot",
+   "year": 2020,
+   "doi": "10.1515/9783110689112-009",
+   "url": "https://doi.org/10.1515/9783110689112-009",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "IIIF for AV: Improving access to audio archives",
+   "authors": "Andy Irving, Adam Tovell",
+   "year": 2020,
+   "doi": "10.17605/osf.io/rzg7q",
+   "url": "https://doi.org/10.17605/osf.io/rzg7q",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Inclusivity and Accessibility to Visually Impaired Audiences to Audiovisual Collections and Museums",
+   "authors": "Camila Michelini",
+   "year": 2020,
+   "url": "https://openalex.org/W3035617200",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Be engaged",
+   "authors": "Gregory B. Markus, Maarten Brinkerink, Brigitte Jansen",
+   "year": 2019,
+   "doi": "10.4324/9780429506765-20",
+   "url": "https://doi.org/10.4324/9780429506765-20",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Digital Archives and Methods for Media Historiography",
+   "authors": "Julia Noordegraaf",
+   "year": 2019,
+   "doi": "10.25969/mediarep/13736",
+   "url": "https://doi.org/10.25969/mediarep/13736",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T1-high"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "PROTOCOL: The effectiveness of interventions for reducing violence against children: An evidence and gap map in low‐ and middle‐income countries",
+   "authors": "Prachi Pundir, Ashrita Saran, Howard White",
+   "year": 2019,
+   "doi": "10.60692/37bzs-sv025",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAIRE:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Technical Report of the Video Event Reconstruction and Analysis (VERA) System -- Shooter Localization, Models, Interface, and Beyond",
+   "authors": "Liang, Junwei, Aronson, Jay D., Hauptmann, Alexander",
+   "year": 2019,
+   "doi": "10.48550/arxiv.1905.13313",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAIRE:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "YouTube comments as media heritage",
+   "authors": "J. O'Carroll",
+   "year": 2019,
+   "url": "https://www.semanticscholar.org/paper/2175fa79412c681d84e3c03157f34164eee13faf",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "From Text Mining to Visual Classification",
+   "authors": "‪Christian Gosvig Olesen, Ivan Kisjes",
+   "year": 2018,
+   "doi": "10.18146/2213-7653.2018.370",
+   "url": "https://doi.org/10.18146/2213-7653.2018.370",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T1-high"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "From Text Mining to Visual Classification: Rethinking Computational New Cinema History with Jean Desmet’s Digitised Business Archive",
+   "authors": "C. Olesen, I. Kisjes",
+   "year": 2018,
+   "doi": "10.18146/TMG21370",
+   "url": "https://www.semanticscholar.org/paper/c334733cddae7cc06d74ff7fba5768de4e8f0714",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T1-high"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Old Stories and New Developments",
+   "authors": "Alexander Badenoch, Jasmijn Van Gorp, Berber Hagedoorn",
+   "year": 2018,
+   "doi": "10.18146/2213-0969.2018.jethc137",
+   "url": "https://doi.org/10.18146/2213-0969.2018.jethc137",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Server-side Preservation of Dynamic Websites",
+   "authors": "R. Bocyte",
+   "year": 2018,
+   "url": "https://www.semanticscholar.org/paper/edaed2aa6584e71877d818a0b21e20a874c7166f",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "The benefits of linking Thesauri for internal users.",
+   "authors": "T. Bruyn",
+   "year": 2018,
+   "url": "https://www.semanticscholar.org/paper/f7307223d3a7121c39769b87dc25f9de47c13fb4",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "The television archives: strategies to showcase their value in the transmedia age",
+   "authors": "C. Sebastian, Amaya García, S. M. Cardama",
+   "year": 2018,
+   "doi": "10.4185/RLCS-2018-1286EN",
+   "url": "https://www.semanticscholar.org/paper/a3d6537727b34602aaaad2a300314c289c6989b3",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Why People Search for Images using Web Search Engines",
+   "authors": "Xiaohui Xie, Yiqun Liu, Maarten de Rijke",
+   "year": 2018,
+   "doi": "10.1145/3159652.3159686",
+   "url": "https://doi.org/10.1145/3159652.3159686",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Infrastructuring for Cultural Commons",
+   "authors": "Sanna Marttila, Andrea Botero",
+   "year": 2017,
+   "doi": "10.1007/s10606-017-9273-1",
+   "url": "https://doi.org/10.1007/s10606-017-9273-1",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Joining Forces with Businesses while Holding onto the Force of Culture: How the Netherlands Institute for Sound and Vision can enhance its Legitimacy through Culture and Business Partnerships",
+   "authors": "V. Aller",
+   "year": 2017,
+   "url": "https://www.semanticscholar.org/paper/d1b82743074632ae1b2b3ff61c0ce2ffed0b032b",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Preserving the emerging: virtual reality and 360-degree video, an internship research report",
+   "authors": "Candice Cranmer",
+   "year": 2017,
+   "url": "https://www.semanticscholar.org/paper/1a11eea6b2a6c095f370180bf1ec153944e32e54",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "A Survey of Query Auto Completion in Information Retrieval",
+   "authors": "Fei Cai, Maarten de Rijke",
+   "year": 2016,
+   "doi": "10.1561/1500000055",
+   "url": "https://doi.org/10.1561/1500000055",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Archiving the Airwaves: Accountability of the Dutch Public Broadcasting System",
+   "authors": "Jasper Snoeren",
+   "year": 2016,
+   "url": "https://www.semanticscholar.org/paper/617c4cf9c396a1c374bae1e50407e286bf8b3013",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "The End of the Television Archive as We Know It? : The National Archive as an Agent of Historical Knowledge in the Convergence Era",
+   "authors": "B. Hagedoorn, Bas Agterberg",
+   "year": 2016,
+   "doi": "10.17645/MAC.V4I3.595",
+   "url": "https://www.semanticscholar.org/paper/ae163b75fe455b41bc873ebd2ff232881fbf47ce",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Waisda?: Making Videos Findable through Crowdsourced Annotations",
+   "authors": "",
+   "year": 2016,
+   "doi": "10.4324/9781315575162-15",
+   "url": "https://doi.org/10.4324/9781315575162-15",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Approximate Computing: An Energy-Efficient Computing Technique for Error Resilient Applications",
+   "authors": "Kaushik Roy, Anand Raghunathan",
+   "year": 2015,
+   "doi": "10.1109/isvlsi.2015.130",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAIRE:T2-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Archiving broadcasters' websites a discussion of web archiving as context to the radio and television collection",
+   "authors": "A. Goos",
+   "year": 2015,
+   "doi": "10.1109/DigitalHeritage.2015.7419584",
+   "url": "https://www.semanticscholar.org/paper/7e5b447fd4aa9c5b14e263199b8f01c5c740f5c6",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "'AV in DH: How to publish AV research online'",
+   "authors": "B. Hagedoorn, Willemien Sanders",
+   "year": 2014,
+   "url": "https://www.semanticscholar.org/paper/9cba68c25ad916954ef90ecdb91c1899da8d0247",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Developing a second screen application for TV broadcasts enriched via Linked Open Data",
+   "authors": "L. Baltussen, L. P. Romero, L. Nixon",
+   "year": 2014,
+   "url": "https://www.semanticscholar.org/paper/8d3567226ef2aa3c867334001a40dad8707adbfe",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Hard Content, Fab Front-End: Archiving Websites of Dutch Public Broadcasters",
+   "authors": "Lotte Belice Baltussen, Jaap Blom, Leïla Medjkoune",
+   "year": 2014,
+   "doi": "10.7227/alx.0021",
+   "url": "https://doi.org/10.7227/alx.0021",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "LibGuides: Audiovisual Media Collection: Clariah Media Suite",
+   "authors": "Jelga van der Zee",
+   "year": 2014,
+   "url": "https://openalex.org/W2996828105",
+   "status": "verified",
+   "category": "about",
+   "found_by": [
+    "OpenAlex:T1-high"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "AVResearcher: Exploring Audiovisual Metadata",
+   "authors": "Bouke Huurnink, Amit Bronner, Marc Bron",
+   "year": 2013,
+   "url": "https://openalex.org/W1496923836",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Looking for What You Are Looking for: A Media Researcher’s First Search in a Television Archive",
+   "authors": "J. V. Gorp",
+   "year": 2013,
+   "doi": "10.18146/2213-0969.2013.JETHC031",
+   "url": "https://www.semanticscholar.org/paper/0794d1a81d06543adc10b199b70b861054b8468c",
+   "status": "verified",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "PoliMedia - Improving Analyses of Radio, TV and Newspaper Coverage of Political Debates",
+   "authors": "Max Kemman, M. Kleppe",
+   "year": 2013,
+   "doi": "10.1007/978-3-642-40501-3_46",
+   "url": "https://www.semanticscholar.org/paper/4929ceaf438ff48984f23e0a7467c02d96dd1180",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Linking User Generated Video Annotations to the Web of Data",
+   "authors": "Michiel Hildebrand, Jacco van Ossenbruggen",
+   "year": 2012,
+   "doi": "10.1007/978-3-642-27355-1_74",
+   "url": "https://doi.org/10.1007/978-3-642-27355-1_74",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "User-generated metadata in audio-visual collections",
+   "authors": "R. Gligorov",
+   "year": 2012,
+   "doi": "10.1145/2187980.2187998",
+   "url": "https://www.semanticscholar.org/paper/14570f25545d13de18e95df9e782da8015a1d219",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Abstracting and reasoning over ship trajectories and web data with the Simple Event Model (SEM)",
+   "authors": "Willem Robert van Hage, Véronique Malaisé, Gerben Klaas Dirk de Vries",
+   "year": 2011,
+   "doi": "10.1007/s11042-010-0680-2",
+   "url": "https://doi.org/10.1007/s11042-010-0680-2",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "On the role of user-generated metadata in audio visual collections",
+   "authors": "Riste Gligorov, Michiel Hildebrand, Jacco van Ossenbruggen",
+   "year": 2011,
+   "doi": "10.1145/1999676.1999702",
+   "url": "https://doi.org/10.1145/1999676.1999702",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Proceedings of the 1st international ACM workshop on Music information retrieval with user-centered and multimodal strategies",
+   "authors": "",
+   "year": 2011,
+   "doi": "10.1145/2072529",
+   "url": "https://doi.org/10.1145/2072529",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Proceedings of the second international ACM workshop on Music information retrieval with user-centered and multimodal strategies",
+   "authors": "Cynthia C. S. Liem, Meinard Müller, S. Tjoa",
+   "year": 2011,
+   "url": "https://www.semanticscholar.org/paper/87ae2e17ecab40099a8b7a1cd03fc1507f741c54",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Social Metadata for Libraries, Archives and Museums Part 1: Site Reviews",
+   "authors": "Karen Smith‐Yoshimura, Shein, Cyndi",
+   "year": 2011,
+   "doi": "10.25333/c37k9x",
+   "url": "https://doi.org/10.25333/c37k9x",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "A Multidisciplinary Approach to Unlocking Television Broadcast Archives",
+   "authors": "Laura Hollink, Guus Schreiber, Bouke Huurnink",
+   "year": 2009,
+   "doi": "10.1179/174327909x441144",
+   "url": "https://doi.org/10.1179/174327909x441144",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Learning Semantic Query Suggestions",
+   "authors": "Edgar Meij, Marc Bron, Laura Hollink",
+   "year": 2009,
+   "doi": "10.1007/978-3-642-04930-9_27",
+   "url": "https://doi.org/10.1007/978-3-642-04930-9_27",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Towards Affordable Disclosure of Spoken Heritage Archives",
+   "authors": "Roeland Ordelman, Willemijn Heeren, Marijn Huijbregts",
+   "year": 2009,
+   "url": "https://openalex.org/W2145565586",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Annotation of Heterogeneous Multimedia Content Using Automatic Speech Recognition",
+   "authors": "Marijn Huijbregts, Roeland Ordelman, Franciska de Jong",
+   "year": 2007,
+   "doi": "10.1007/978-3-540-77051-0_8",
+   "url": "https://doi.org/10.1007/978-3-540-77051-0_8",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "OpenAlex:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "Introduction: Local Film",
+   "authors": "J. Fullerton",
+   "year": 2005,
+   "doi": "10.1353/FIH.2005.0004",
+   "url": "https://www.semanticscholar.org/paper/2573057b4f43dc88ac65490d8a415373c9a55796",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  },
+  {
+   "title": "On the effects of using speech transcripts and subtitles to detect topic shifts in news broadcasts",
+   "authors": "S. Mohamed, Dong Nguyen, Dr. Meaghan Fowlie",
+   "url": "https://www.semanticscholar.org/paper/f90498c299501f5e87aebd92917d17be5f46d9a6",
+   "status": "rejected",
+   "category": "enabled",
+   "found_by": [
+    "SemanticScholar:T3-medium"
+   ],
+   "checked": "2026-04-25"
+  }
+ ],
+ "_fetched": "2026-12-06"
+}

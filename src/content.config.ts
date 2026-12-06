@@ -91,6 +91,7 @@ const facilities = defineCollection({
     access: z.enum(['open', 'login', 'restricted']).optional(), // ↔ DCAT-AP access-right PUBLIC / RESTRICTED / NON_PUBLIC
     same_as: z.array(z.string().url()).default([]), // the SAME entity elsewhere, e.g. the facility's own knowledge base URI
     profile: z.string().url().optional(), // CLARIAH Facility Profile URL (docs/facility-profile); harvested by scripts/harvest_profiles.py
+    publications: z.string().url().optional(), // CLARIAH Publication List URL (docs/publications); harvested by scripts/harvest_publications.py
     software: z.array(z.string().url()).default([]), // software it runs on: tools.clariah.nl entries (codemeta) → schema:isBasedOn
     hosts: z.array(ref('organisations')).default([]),
     host_note: z.string().optional(), // shown instead of host names when set

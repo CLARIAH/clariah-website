@@ -1,4 +1,4 @@
-# Pages CMS (https://pagescms.org): form-based editing of news, events, funding calls and fellows.
+# Pages CMS (https://pagescms.org): form-based editing of news, events, funding calls, fellows and publications.
 # Every save is a commit to main, which rebuilds the website within a few minutes.
 # People, projects, organisations, work areas and core facilities are edited in the CLARIAH registry
 # repository (its own .pages.yml).
@@ -126,6 +126,72 @@ content:
       - { name: relevance, label: Why relevant for CLARIAH, type: text, required: true }
       - { name: clariah_support, label: CLARIAH can help, type: boolean, default: true }
       - { name: body, label: Extra text, type: rich-text }
+
+  # ───────────────────────────── Publications ─────────────────────────────
+  # How the publication list is organised: docs/publications/README.md. Changes take effect at the next harvest.
+  - name: publication-decisions
+    label: "Publications: checked"
+    icon: CheckCircle
+    type: file
+    path: src/data/publication-decisions.yml
+    fields:
+      - { name: complete_through, label: All checked up to and including (year), type: number, description: 'Leave empty until every earlier publication has been checked' }
+      - name: decisions
+        label: Checked publications
+        type: object
+        list: true
+        fields:
+          - { name: id, label: DOI or OpenAlex id, type: string, required: true, description: 'e.g. 10.18146/2213-7653.2018.370 or https://openalex.org/W123' }
+          - { name: title, label: Title (for reference), type: string }
+          - name: status
+            label: Decision
+            type: select
+            required: true
+            options: { values: [{ value: verified, label: 'Checked: belongs on the list' }, { value: rejected, label: 'Checked: does not belong here' }] }
+          - name: category
+            label: Kind
+            type: select
+            options: { values: [{ value: about, label: About the infrastructure }, { value: enabled, label: Research enabled by CLARIAH }] }
+          - { name: facilities, label: Facilities (registry ids), type: string, list: true, description: 'e.g. media-suite' }
+          - { name: checked, label: Date checked, type: date, options: { format: yyyy-MM-dd } }
+          - { name: note, label: Note, type: text }
+
+  - name: publication-searches
+    label: "Publications: searches"
+    icon: Search
+    type: file
+    path: src/data/publication-searches.yml
+    fields:
+      - name: searches
+        label: Searches
+        type: object
+        list: true
+        fields:
+          - { name: id, label: Id, type: string, required: true, description: 'lowercase-with-dashes, unique' }
+          - { name: label, label: Description, type: string, required: true, description: 'Shown on the Publications page' }
+          - name: source
+            label: Database
+            type: select
+            required: true
+            options: { values: [{ value: openalex, label: OpenAlex }, { value: openaire, label: OpenAIRE }, { value: semanticscholar, label: Semantic Scholar }, { value: core, label: CORE }] }
+          - name: where
+            label: Search in
+            type: select
+            options: { values: [{ value: title_abstract, label: Title or abstract }, { value: fulltext, label: Full text }, { value: award, label: 'Funding data (grant number)' }, { value: any, label: Anywhere }] }
+          - { name: terms, label: Search terms, type: string, description: 'A word, a phrase, or a grant number' }
+          - { name: filter, label: OpenAlex filter (advanced), type: string, description: 'Replaces "Search in" and "Search terms"' }
+          - { name: from_year, label: From year, type: number }
+          - { name: require_nl, label: Only with a Dutch connection, type: boolean }
+          - name: category
+            label: Kind (default)
+            type: select
+            options: { values: [{ value: about, label: About the infrastructure }, { value: enabled, label: Research enabled by CLARIAH }] }
+          - { name: facility, label: Facility (registry id), type: string }
+          - name: show
+            label: On the site
+            type: select
+            options: { values: [{ value: auto, label: 'At once, labelled "not yet checked"' }, { value: review, label: After checking }] }
+          - { name: active, label: Active, type: boolean, default: true }
 
   # ───────────────────────────── Fellows ─────────────────────────────
   - name: fellows

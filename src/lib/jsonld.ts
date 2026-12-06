@@ -281,9 +281,16 @@ export function fundingLd(c: CollectionEntry<'funding'>) {
 }
 
 export type Publication = {
-  title: string; authors: string; year?: number; doi?: string; url?: string; venue?: string; type?: string;
+  title: string; authors: string; year?: number | null; doi?: string; url?: string; venue?: string; type?: string;
+  status?: string; category?: string; facilities?: string[]; checked?: string; checked_by?: string;
 };
 
+export const publicationCategories: Record<string, string> = {
+  about: 'About the infrastructure',
+  enabled: 'Research enabled by CLARIAH',
+};
+
+/** "Checked" is expressed as a schema.org Review of the publication's relevance to CLARIAH. */
 export function publicationLd(p: Publication) {
   return clean({
     '@type': 'ScholarlyArticle',
@@ -294,6 +301,18 @@ export function publicationLd(p: Publication) {
     identifier: p.doi ? `doi:${p.doi}` : undefined,
     isPartOf: p.venue ? { '@type': 'Periodical', name: p.venue } : undefined,
     url: p.url,
+    genre: p.category ? publicationCategories[p.category] : undefined,
+    mentions: p.facilities?.length ? p.facilities.map((id) => ({ '@id': facilityId(id) })) : undefined,
+    review: p.status === 'verified'
+      ? {
+          '@type': 'Review',
+          reviewAspect: 'Relevance to CLARIAH',
+          reviewBody: 'Checked: this publication is about or enabled by the CLARIAH infrastructure.',
+          author: { '@type': 'Organization', name: p.checked_by === 'CLARIAH' ? 'CLARIAH-NL' : p.checked_by },
+          datePublished: p.checked || undefined,
+        }
+      : undefined,
+    creativeWorkStatus: p.status === 'unchecked' ? 'Found automatically, not yet checked' : undefined,
   });
 }
 

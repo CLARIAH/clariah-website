@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/roelandordelman/clariah-website/blob/main/docs/publications/publication-list.schema.json",
+  "title": "CLARIAH Publication List v0.1",
+  "description": "A core facility's own, checked list of publications about it or enabled by it. See README.md.",
+  "type": "object",
+  "required": ["spec", "facility", "maintainer", "updated", "items"],
+  "properties": {
+    "spec": { "const": "clariah-publication-list/0.1" },
+    "facility": { "type": "string", "format": "uri", "description": "CLARIAH id of the facility, e.g. https://clariah.nl/facilities/#media-suite" },
+    "maintainer": { "type": "string", "description": "Organisation or service that keeps the list (not a person)" },
+    "updated": { "type": "string", "format": "date" },
+    "complete_through": { "type": ["integer", "null"], "description": "All publications up to and including this year have been checked" },
+    "searches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string" },
+          "source": { "type": "string" },
+          "query": { "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "status"],
+        "anyOf": [{ "required": ["doi"] }, { "required": ["url"] }],
+        "properties": {
+          "title": { "type": "string" },
+          "authors": { "type": "string" },
+          "year": { "type": ["integer", "null"] },
+          "doi": { "type": "string", "pattern": "^10\\.\\d{4,9}/\\S+$" },
+          "url": { "type": "string", "format": "uri" },
+          "status": { "enum": ["verified", "rejected", "unchecked"] },
+          "category": { "enum": ["about", "enabled"] },
+          "checked": { "type": "string", "description": "Date of the decision (yyyy-mm-dd)" },
+          "found_by": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}
