@@ -1,0 +1,198 @@
+---
+title: "Publicaties op de CLARIAH-website"
+subtitle: "Hoe we impact zichtbaar maken: faciliteiten als bron, CLARIAH als aggregator"
+date: "december 2026"
+---
+
+# Samenvatting
+
+De publicatielijst is voor CLARIAH een van de belangrijkste bewijzen van impact. We onderscheiden twee soorten:
+
+- **About the infrastructure**: publicaties over CLARIAH en de faciliteiten zelf (ontwerp, ontwikkeling,
+  evaluatie, onderwijs).
+- **Research enabled by CLARIAH**: onderzoek dat een CLARIAH-faciliteit gebruikte of met een CLARIAH-grant is
+  gefinancierd.
+
+De tweede soort telt het zwaarst. Hij is ook het moeilijkst te vinden, want een tool wordt meestal ergens in de
+methodesectie genoemd, niet in de titel. Daarom leggen we de verantwoordelijkheid waar de kennis zit:
+
+1. **Faciliteiten houden zelf hun publicatielijst bij** en publiceren die op een vaste plek, in een eenvoudig
+   gedeeld formaat.
+2. **CLARIAH voegt samen en vult aan**: met eigen zoekopdrachten (CLARIAH in titel of samenvatting, de
+   grantnummers) en met eigen besluiten.
+3. **Elke publicatie draagt haar herkomst en status mee**: waar is ze gevonden, en heeft iemand gecontroleerd dat
+   ze erbij hoort?
+
+Dit is hetzelfde model als bij de faciliteitsbeschrijvingen (Facility Profiles). Net als die beschrijving kan het
+bijhouden van de publicatielijst onderdeel worden van de afspraken met de faciliteiten.
+
+# 1. Bronnen, en één lijst om te controleren
+
+| Wat | Wie | Waar |
+|---|---|---|
+| Lijsten van faciliteiten | elke kernfaciliteit, voor zichzelf | een *CLARIAH Publication List* op een vaste URL |
+| Zoekopdrachten van CLARIAH | CLARIAH-coördinatie | in Pages CMS: *Publications → Search settings* |
+| De publicaties zelf, één per regel | CLARIAH-coördinatie beoordeelt ze | in Pages CMS: *Publications → All publications* |
+
+Daarnaast kunnen onderzoekers hun publicaties zelf toevoegen aan een CLARIAH-groep in Zotero. Die worden er in de
+browser bij gehaald.
+
+**Elke nacht** draait er een zoekronde. Die haalt de lijsten van de faciliteiten op en voert de zoekopdrachten uit,
+en haalt dubbelingen weg (op DOI, anders op titel). Elke nieuwe vondst wordt een regel in Pages CMS, met de
+zoekopdracht waarmee hij gevonden is. In Pages CMS staat ook een knop **Harvest now**, waarmee een teamlid dezelfde
+zoekronde meteen start.
+
+Het team beoordeelt in Pages CMS: openklikken, *belongs here* of *does not belong here* kiezen, opslaan. De website
+leest die regels rechtstreeks. Een beoordeling staat daardoor na een paar minuten op de site, zonder dat er opnieuw
+gezocht hoeft te worden. Dezelfde regels voeden het blok *Publications* op elke faciliteitpagina, de open API en de
+CLARIAH-connector voor AI-assistenten.
+
+# 2. Gecontroleerd of nog niet: de status
+
+| Status | Betekenis | Op de site |
+|---|---|---|
+| Checked | gecontroleerd door een faciliteit of door CLARIAH | ja, met label *Checked* |
+| Rejected | gecontroleerd, hoort er niet bij | nee, maar blijft bewaard |
+| Not yet checked | automatisch gevonden door een zoekopdracht die direct mag tonen | ja, met label *Not yet checked* |
+| To check | gevonden door een zoekopdracht die eerst gecontroleerd moet worden | nee, wacht in Pages CMS |
+
+Een paar regels:
+
+- **Een beoordeling door een teamlid gaat altijd voor**, en wordt door de zoekronde nooit teruggedraaid. Daarna gaat
+  het oordeel van een faciliteit voor.
+- **Afgewezen publicaties blijven staan**, met de status *does not belong here*. Anders brengt de volgende zoekronde
+  ze terug. De Media Suite doet dit al zo.
+- **Gecontroleerd is vast.** Een nieuwe zoekronde verandert nooit iets aan een gecontroleerde publicatie.
+- **Een mislukte zoekopdracht verandert niets.** Valt een databank een nacht uit, dan blijft alles staan; op de site
+  staat bij die zoekopdracht "last run failed".
+
+## Terugwerkend controleren
+
+We werken de achterstand jaar voor jaar af. Per bron houden we bij tot en met welk jaar alles gecontroleerd is
+(`complete_through`; voor CLARIAH in *Search settings*). Zodra dat zover is, kan de site ook zeggen "alles tot en met 2023 is gecontroleerd". Recente
+jaren blijven open: nieuwe vondsten komen erbij als *Not yet checked* tot iemand ze bekijkt. Een oude publicatie die
+later opduikt, gaat eerst langs een mens.
+
+Tijdens de inhaalslag blijven ongecontroleerde publicaties van alle jaren zichtbaar, met hun label. Wie alleen
+gecontroleerde publicaties wil zien, vinkt *Checked only* aan.
+
+# 3. Zoekopdrachten als data
+
+Een zoekopdracht is geen verborgen code in een script, maar een gegeven dat iedereen kan lezen en de redactie in
+het CMS kan aanpassen. Per zoekopdracht staat vast:
+
+- de database: OpenAlex, OpenAIRE, Semantic Scholar of CORE;
+- waar gezocht wordt: titel of samenvatting, volledige tekst, financieringsgegevens (grantnummer), of overal;
+- de zoektermen;
+- of alleen resultaten met een Nederlandse connectie tellen;
+- de standaardcategorie (about of enabled) en eventueel de faciliteit;
+- of treffers **direct** op de site komen (als *Not yet checked*) of **pas na controle**.
+
+Onder *How this list is made* staat voor elke zoekopdracht hoeveel treffers ze heeft, met een link die dezelfde
+zoekopdracht opnieuw uitvoert in de open API van de database. De lijst is daardoor reproduceerbaar: practice what
+you preach. Dezelfde informatie staat als data in `/api/publication-sources.json`, en de geschiedenis van elke
+wijziging staat in Git.
+
+## De vier databases
+
+| Database | Sterk in | Aandachtspunt |
+|---|---|---|
+| OpenAlex | breed; doorzoekt ook volledige teksten en financieringsgegevens | volledige tekst alleen van een deel van de publicaties |
+| OpenAIRE | koppeling publicatie en project (NWO), Nederlandse repositories (opvolger van NARCIS) | metadata soms onvolledig (geen DOI) |
+| Semantic Scholar | goede dekking informatica en taaltechnologie | strenge limiet zonder API-sleutel |
+| CORE | open access-volledige teksten uit repositories | API-sleutel nodig |
+
+Alle vier zijn ook voor CLARIAH relevant, maar elke database levert eigen ruis. Daarom staan OpenAlex en OpenAIRE
+voor de grantnummers op *direct tonen*, en Semantic Scholar, CORE en de zoekopdrachten op volledige tekst op *na
+controle*.
+
+## Wat de eerste run liet zien (december 2026)
+
+| Zoekopdracht | Treffers | Keuze |
+|---|---|---|
+| CLARIAH in titel of samenvatting, Nederlandse connectie | 242 → 44 | direct |
+| CLARIAH-PLUS-grant: financieringsgegevens / volledige tekst / OpenAIRE | 21 / 17 / 20 | direct |
+| Macroscope-grant | 4 | direct |
+| SSHOC-NL-grant | 48 | na controle: vooral sociaalwetenschappelijk onderzoek van ODISSEI |
+| CLARIAH in de volledige tekst | 2150 | na controle |
+| Nederlab in de volledige tekst | 102 | na controle |
+| "Media Suite" in de volledige tekst | 495 | niet gebruikt: veel andere "media suites"; de Media Suite houdt een eigen lijst bij |
+
+Na de eerste run staan er 90 publicaties op de site, waarvan 29 gecontroleerd (de lijst van de Media Suite). Met
+Zotero erbij zijn het er ruim 450.
+
+# 4. Pilot: de Media Suite
+
+De Media Suite had al een eigen pijplijn (`mediasuite-publication-search`). Die zoekt in dezelfde vier databases;
+een medewerker beoordeelt elke vondst, en alle besluiten worden bewaard. Tot nu toe: 74 beoordeeld, 29 relevant.
+
+Aanpassingen:
+
+- De pijplijn schrijft nu ook `clariah-publications.json` in het gedeelde formaat: relevant → *verified*, niet
+  relevant → *rejected*, met datum en de zoekopdracht waarmee de publicatie gevonden is.
+- Bij het beoordelen is er een extra keuze: *relevant, over de Media Suite zelf* (about), naast *relevant,
+  onderzoek met de Media Suite* (enabled). Bij eerdere besluiten is de categorie afgeleid: "Media Suite" in de titel
+  geldt als about. Die indeling verdient een controle.
+
+Nog te doen, en mee te nemen in de overgang naar productie bij Beeld & Geluid:
+
+- **Vaste URL.** De lijst moet op een vaste, publieke URL staan, bijvoorbeeld in de B&G-repository of op de
+  Media Suite-website. Daarna zetten we die URL in het register (*Core facilities → Media Suite → Publication list
+  URL*) of in het Facility Profile (`clariah:publications`). Tot die tijd gebruikt de zoekronde de laatst
+  opgehaalde kopie, die we met de hand verversen.
+- **Vaste ritme.** Bijvoorbeeld maandelijks zoeken en beoordelen.
+- **Afbakening `complete_through`.** Vastleggen tot welk jaar alles beoordeeld is.
+
+# 5. Faciliteiten citeerbaar maken
+
+Zoeken op de naam van een tool in volledige teksten blijft een benadering. Exact tellen kan pas als onderzoekers een
+vaste identifier citeren. Mogelijkheden, van snel naar grondig:
+
+1. **Een citeerbare publicatie over de faciliteit** (tool- of datapaper) als aanbevolen citatie. Snel te regelen,
+   en OpenAlex telt citaties ernaar. De Media Suite heeft kandidaten op Zenodo, zoals *CLARIAH Media Suite: from
+   2014 to 2024*.
+2. **Software-DOI** via de koppeling tussen GitHub en Zenodo: één *concept DOI* voor alle versies, plus een
+   `CITATION.cff` in de repository, zodat GitHub *Cite this repository* toont. Geschikt voor faciliteiten met open
+   broncode.
+3. **Service-DOI bij DataCite**: DataCite kent het resourcetype *Service*. Nationale dienstencatalogi gebruiken
+   het al: er zijn er zo'n 570. Eén DOI per faciliteit, met de host als uitgever, aangevraagd via een
+   DataCite-lid zoals DANS of 4TU. Dit past het best bij een faciliteit als dienst.
+4. **re3data-DOI** voor datarepositories. Beeld & Geluid, Huygens ING en de DANS Data Stations hebben er al een.
+5. **RRID** (Research Resource Identifier): de standaard in de levenswetenschappen voor tools en kernfaciliteiten,
+   geciteerd in methodesecties. In de geesteswetenschappen nog weinig gebruikt.
+
+**Advies.**
+
+- Op korte termijn: per kernfaciliteit een aanbevolen citatie (optie 1 of 2).
+- Op langere termijn: een DataCite-service-DOI per kernfaciliteit (optie 3), te regelen als CLARIAH-brede
+  afspraak.
+- In alle gevallen:
+  - komt er een *How to cite* op de faciliteitpagina;
+  - komt de identifier in het Facility Profile (veld `citation`);
+  - voegen we een zoekopdracht toe die citaties naar die identifier telt.
+
+De drie NWO-grants (CLARIAH-PLUS, SSHOC-NL, Macroscope) hebben al een Crossref-grant-DOI (10.61686/…). Die staan bij
+de projecten.
+
+# 6. Wie doet wat
+
+| Rol | Taak |
+|---|---|
+| Kernfaciliteit | eigen lijst bijhouden en publiceren; vondsten beoordelen; `complete_through` bijwerken; aanbevolen citatie publiceren |
+| CLARIAH-coördinatie | zoekopdrachten beheren; kandidaten beoordelen die niet bij één faciliteit horen; besluiten vastleggen; inhaalslag per jaar |
+| Onderzoekers | publicaties toevoegen in Zotero; grant en faciliteit noemen in de acknowledgements, met de aanbevolen citatie |
+| Website (automatisch) | samenvoegen, herkomst bijhouden, tonen, open data |
+
+# 7. Volgende stappen
+
+1. **Ervaring opdoen met beoordelen in Pages CMS.** Blijkt openklikken per publicatie te omslachtig, dan kan er
+   later een eigen controlepagina bij, met kleuren en vinkjes per regel.
+2. **Media Suite naar productie** bij B&G, met een vaste URL voor de lijst.
+3. **Andere kernfaciliteiten uitnodigen**, te beginnen met de faciliteiten die al iets bijhouden (Nederlab,
+   Delpher, SANE).
+4. **API-sleutels** voor OpenAlex, Semantic Scholar en CORE, als geheimen in GitHub. Zonder sleutel is het gratis
+   dagbudget van OpenAlex na een paar volledige zoekrondes op.
+5. **Citeerbaarheid**: afspraak over een aanbevolen citatie per faciliteit, en verkennen van een DataCite-service-DOI.
+6. **Statistieken**: aantallen per jaar, per soort en per faciliteit voor de statistiekpagina en voor rapportages.
+
+Technische specificatie: `docs/publications/README.md` in de website-repository.

@@ -89,6 +89,16 @@ The sidebar (upcoming CLARIAH events, partner events, latest news, newsletter/Li
 
 INEO is intentionally left out for now.
 
+## Documentation (Dutch, for editors and partners)
+
+`docs/nl/` holds the Dutch documents as Markdown, the only source: `handleiding.md` (editors' manual),
+`publicaties.md` (how publications are organised), `datamodel-en-ai.md` (data model and AI/MCP, public version).
+`scripts/build_docs.sh` (pandoc + XeLaTeX, settings in `docs/nl/pdf.yaml`) builds PDF and Word into `public/docs/`
+(gitignored) in the deploy workflow; the manual is also a web page at `/handleiding/` (`noindex`, not in the menu).
+**When a change affects Pages CMS, the data model or a way of working, update the matching document in
+`docs/nl/` in the same commit.** The repository is public: internal strategy (the Roadmap-concept chapter on core
+facilities, INEO and SLAs) stays in the local, internal version of the data model document outside the repo.
+
 ## Background
 
 Requirements: `../November 2026 Website updates.docx` (Janessa & Silvia). Background documents (founding memo, Roadmap 2027–2032) are in the parent folder; they are internal and not part of the repo.

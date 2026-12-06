@@ -115,8 +115,7 @@ A facility publishes one JSON file at a stable URL and points to it with `public
 
 **Rules for facilities.** List rejected publications too: that is how CLARIAH knows not to show them. List
 `unchecked` only for high-confidence finds. Keep the URL stable; CLARIAH keeps the last good copy when it cannot
-be reached. Maintaining the list is part of the information agreement in the facility's SLA, next to the Facility
-Profile.
+be reached. Like the Facility Profile, maintaining the list can become part of the agreements with the facilities.
 
 **Pilot.** The Media Suite (`mediasuite-publication-search`: `export_clariah.py`, run by the review tool). Until
 its list is published at a URL, the last copy in `src/data/publication-lists/media-suite.json` is used; refresh it

@@ -1,0 +1,22 @@
+# pandoc defaults for the PDF versions of the documents in docs/nl/ (used by scripts/build_docs.sh).
+pdf-engine: xelatex
+table-of-contents: true
+variables:
+  lang: nl
+  papersize: a4
+  geometry: margin=2.2cm
+  fontsize: 10pt
+  linestretch: 1.15
+  toc-title: Inhoud
+  # TeX Gyre Heros (a Helvetica-like font that comes with TeX Live), loaded by file name so it works everywhere.
+  mainfont: texgyreheros
+  mainfontoptions:
+    - Extension=.otf
+    - UprightFont=*-regular
+    - BoldFont=*-bold
+    - ItalicFont=*-italic
+    - BoldItalicFont=*-bolditalic
+  colorlinks: true
+  linkcolor: NavyBlue
+  urlcolor: NavyBlue
+  toccolor: black
