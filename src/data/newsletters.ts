@@ -4,6 +4,8 @@
 export type Newsletter = { title: string; href: string };
 
 export const newsletters: Newsletter[] = [
+  { title: 'November 2026', href: 'https://clariah.email-provider.eu/web/4olzg7aznf/dvaxz4uhll' },
+  { title: 'October 2026', href: 'https://clariah.email-provider.eu/web/4olzg7aznf/6vxr6boznw' },
   { title: 'September 2026', href: '/images/files/clariahnlnewsletterseptember.pdf' },
   { title: 'July 2026', href: '/images/files/clariahnlnewsletterjuly.pdf' },
   { title: 'June 2026', href: '/images/files/clariahnlnewsletterjune.pdf' },
