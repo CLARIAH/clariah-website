@@ -2,7 +2,9 @@
 import { site } from '../data/site';
 import { url } from '../lib/base';
 import Logo from './Logo.astro';
+import { version, commit, commitUrl, changelogUrl, buildDate } from '../lib/version';
 const year = new Date().getFullYear();
+const built = buildDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Amsterdam' });
 ---
 
 <footer class="site-footer">
@@ -39,6 +41,11 @@ const year = new Date().getFullYear();
   </div>
   <div class="container footer-bottom">
     <span>© {year} CLARIAH-NL</span>
+    <span class="version">
+      <a href={changelogUrl} title="What changed in each version">Website v{version}</a>
+      <span> · {built}</span>
+      {commit && <> · <a href={commitUrl} title="The exact source code of this build">{commit}</a></>}
+    </span>
     <a href={url('privacy/')}>Privacy</a>
   </div>
 </footer>
@@ -62,4 +69,5 @@ const year = new Date().getFullYear();
     display: flex; gap: 1.5rem; justify-content: space-between; flex-wrap: wrap;
     border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 1.1rem; padding-bottom: 1.4rem; font-size: 0.85rem;
   }
+  .version { opacity: 0.85; font-size: 0.85rem; }
 </style>

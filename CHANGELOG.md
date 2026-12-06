@@ -1,0 +1,53 @@
+# Changelog
+
+Versions of the CLARIAH-NL website (this repository together with the CLARIAH registry). The version is in
+`package.json` and shown at the bottom of every page; the Dutch documents in `docs/nl/` (manual, publications, data
+model) carry the same version number. Version 1.0.0 will be the launch on clariah.nl.
+
+Numbering ([semantic versioning](https://semver.org)): a new **minor** version (0.**7**.0) for a set of new features
+or a change in how editors work; a **patch** (0.6.**1**) for fixes and small improvements. Content edited in Pages
+CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
+the exact build.
+
+## v0.6.0 (6 December 2026)
+
+- **Labs near you**: digital humanities labs and centres at universities and institutes, on a map of the
+  Netherlands (new registry collection `labs`).
+- **Stories**: interviews and portraits from the community (working with or building the infrastructure), with
+  click-to-load video; on the homepage as soon as there is one.
+- **Events**: optional photos after the event.
+- **Strategic agenda**: the values and principles of the Roadmap 2027–2032; project sections moved to Projects.
+- **Documentation**: Dutch manual, publications and data model documents in `docs/nl/`, built to PDF and Word on
+  every deploy; the manual also as a web page (`/handleiding/`).
+- Version number in the footer, the documents and `/api/index.json`.
+
+## v0.5.0 (6 December 2026)
+
+- **Publications**: two kinds (about the infrastructure, research enabled by it); one file per publication, checked
+  in Pages CMS (*Checked* / *Not yet checked*); facility publication lists (CLARIAH Publication List v0.1, Media Suite
+  pilot); searches in OpenAlex, OpenAIRE, Semantic Scholar and CORE as data, with provenance per publication; nightly
+  harvest and a *Harvest now* button.
+- Grant DOIs for projects (SSHOC-NL, Macroscope); publications page and facility pages show the grants and the
+  publications.
+
+## v0.4.0 (5 December 2026)
+
+- **CLARIAH MCP server** (read-only) and the page *In your AI assistant*; test deployment on Cloudflare Workers.
+- Menu *Data, Tools & Learn*; Roadmap theme icons, audience icons, project logos.
+
+## v0.3.0 (5 December 2026)
+
+- Master data moved to the separate **CLARIAH registry** repository; preview mode (noindex, preview bar).
+- **Pages CMS** for editors; structured person names, no personal e-mail addresses.
+- Events: audience label (public, by invitation, internal).
+
+## v0.2.0 (4 December 2026)
+
+- **Structured data model**: organisations, people, projects, work areas and core facilities as collections,
+  schema.org JSON-LD, `/api/` and `llms.txt`.
+- **CLARIAH Facility Profile** v0.1 specification, with the Media Suite as pilot.
+
+## v0.1.0 (4 December 2026)
+
+- New CLARIAH-NL website in Astro, migrated from the WordPress site clariah.nl: news, events, funding calls,
+  publications, fellows, about pages.

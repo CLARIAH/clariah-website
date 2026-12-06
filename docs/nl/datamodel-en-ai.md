@@ -1,7 +1,6 @@
 ---
 title: "Het datamodel van de CLARIAH-website"
 subtitle: "Waarom we het zo hebben ingericht, en hoe het aansluit op AI-assistenten en MCP"
-date: "December 2026 (preview-versie, openbare versie)"
 ---
 
 ## Samenvatting

@@ -1,7 +1,6 @@
 ---
 title: "Handleiding CLARIAH-website"
 subtitle: "Voor redacteuren: hoe de website in elkaar zit en hoe je iets aanpast"
-date: "Versie december 2026 (preview)"
 ---
 
 Deze handleiding is voor collega's die de CLARIAH-website bijhouden, zonder technische kennis. Je leest hoe de website
@@ -286,6 +285,10 @@ belangrijk:
 - **Verwijder geen oude events of nieuwsberichten**: ze vormen samen het archief.
 
 ## 10. Als er iets misgaat
+
+Onderaan elke pagina van de website staat het versienummer, bijvoorbeeld *Website v0.6.0*. Deze handleiding draagt
+hetzelfde nummer bovenaan. Noem dat nummer als je de beheerder een probleem meldt, en kijk bij twijfel of je
+handleiding bij de versie van de website hoort: de nieuwste staat altijd online onder `/handleiding/`.
 
 | Probleem | Wat te doen |
 |---|---|

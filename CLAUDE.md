@@ -89,6 +89,14 @@ The sidebar (upcoming CLARIAH events, partner events, latest news, newsletter/Li
 
 INEO is intentionally left out for now.
 
+## Version
+
+`package.json` `version` is the website version (semantic versioning, history in `CHANGELOG.md`); 1.0.0 = launch on
+clariah.nl. It is shown in the footer (with build date and commit, `src/lib/version.ts`), in `/api/index.json`, and
+as the date line of the PDF/Word documents and `/handleiding/`. Bump the minor version for a set of new features or a
+change in how editors work, the patch version for fixes; content edits in Pages CMS do not bump it. When bumping:
+update `package.json` and `CHANGELOG.md` in one commit, then tag it (`git tag -a vX.Y.Z -m …` and push the tag).
+
 ## Documentation (Dutch, for editors and partners)
 
 `docs/nl/` holds the Dutch documents as Markdown, the only source: `handleiding.md` (editors' manual),

@@ -4,12 +4,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { url } from '../lib/base';
 import { Content, frontmatter } from '../../docs/nl/handleiding.md';
+import { docVersionLine } from '../lib/version';
 ---
 <BaseLayout title={frontmatter.title} description={frontmatter.subtitle} sidebar={false} noindex>
   <h1>{frontmatter.title}</h1>
   <p class="lead">{frontmatter.subtitle}</p>
   <p class="downloads">
-    <span class="muted">{frontmatter.date}</span>
+    <span class="muted">{docVersionLine}</span>
     <a href={url('docs/handleiding.pdf')}>PDF</a>
     <a href={url('docs/handleiding.docx')}>Word</a>
   </p>

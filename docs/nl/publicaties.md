@@ -1,7 +1,6 @@
 ---
 title: "Publicaties op de CLARIAH-website"
 subtitle: "Hoe we impact zichtbaar maken: faciliteiten als bron, CLARIAH als aggregator"
-date: "december 2026"
 ---
 
 # Samenvatting
