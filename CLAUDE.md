@@ -30,8 +30,8 @@ Push to `main` → `.github/workflows/deploy.yml` builds and deploys. The workfl
 
 ## Editing without Git: Pages CMS
 
-`.pages.yml` (here: news, events, funding, fellows) and `registry/.pages.yml` (people, organisations, projects, work
-areas, facilities) configure https://pagescms.org: form-based editing, each save is a commit. References made in the
+`.pages.yml` (here: news, stories, events with photos, funding, publications with the *Harvest now* button and search
+settings, fellows) and `registry/.pages.yml` (people, organisations, projects, work areas, facilities, labs) configure https://pagescms.org: form-based editing, each save is a commit. References made in the
 CMS are stored as file paths (`data/organisations/kb.md`); `ref()` in `src/content.config.ts` and the registry's
 `validate.py` reduce them to ids. Keep `.pages.yml` in step when fields change in `src/content.config.ts`.
 
@@ -84,7 +84,8 @@ The sidebar (upcoming CLARIAH events, partner events, latest news, newsletter/Li
 - `/fellows/`, `/funding/` (calls + how CLARIAH can help, support request via pre-filled e-mail)
 - `/facilities/` (core facilities), `/labs/` (labs near you, map from `src/data/nl-map.ts`), `/publications/`, `/stories/`
 - About (right): `/about/`, `/about/organisation/`, `/about/strategy/` (values, principles, Roadmap themes), `/about/partners/`
-- `/privacy/` (site has no cookies/tracking; font is self-hosted via @fontsource)
+- `/privacy/` (site has no cookies/tracking; font is self-hosted via @fontsource; third-party requests only for the
+  Zotero API on /publications/ and for a story video after the reader clicks play)
 
 INEO is intentionally left out for now.
 
@@ -146,4 +147,5 @@ Read-only MCP server (no dependencies) that answers questions about CLARIAH from
 (`cd mcp && npx wrangler deploy`, https://clariah-mcp.clariah-mcp.workers.dev/mcp); production is planned on SURF
 Managed Kubernetes (MKS). The address is `site.mcpUrl` in `src/data/site.ts` (shown on `/ai/` and in `llms.txt`). Editing goes through Pages CMS (its own MCP),
 never through this server. When JSON-LD fields change in `src/lib/jsonld.ts`, check `mcp/src/server.js` (normalise,
-filters) and run the smoke test.
+filters) and run the smoke test. Known gap: the server's collection list does not yet include `labs` and `stories`
+(they are in `/api/` and `llms.txt`); add them when fine-tuning for production.

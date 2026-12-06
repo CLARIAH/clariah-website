@@ -32,11 +32,13 @@ files. The build checks every field and every cross-reference.
  │ themes   │◀───────│ projects  │◀────────│ people  │───────────▶│  funding   │
  └──────────┘        └─────▲─────┘         └─────────┘            └────────────┘
                            │ projects
-              ┌────────────┼────────────┐
-          ┌───┴───┐   ┌────┴───┐   ┌────┴────┐
-          │ news  │   │ events │   │ fellows │
-          └───────┘   └────────┘   └─────────┘
- publications: generated list (OpenAlex + Zotero), linked to people via ORCID later
+              ┌────────────┼────────────┬────────────┐
+          ┌───┴───┐   ┌────┴───┐   ┌────┴────┐  ┌────┴────┐
+          │ news  │   │ events │   │ fellows │  │ stories │──── facilities
+          └───────┘   └────────┘   └─────────┘  └─────────┘
+ labs: local nodes (DH labs and centres) → hosts (organisations), facilities they work with
+ publications: one file per publication (harvested, checked in Pages CMS) → facilities (mentions);
+               linked to people via ORCID later
 ```
 
 ## Collections
@@ -45,10 +47,11 @@ Each entry's id is its file name, for example `organisations/kb.md` → `kb`. A 
 (`data/organisations/kb.md`, as the Pages CMS editor stores it); it is reduced to the id. Empty values (`''`) count as
 not filled in.
 
-**Where the data lives.** Master data about CLARIAH — `organisations`, `people`, `projects`, `themes`, `facilities` —
+**Where the data lives.** Master data about CLARIAH — `organisations`, `people`, `projects`, `themes`, `facilities`,
+`labs` —
 is kept in the separate **CLARIAH registry** repository (`data/<collection>/`, with JSON Schemas and a validation
 check), so it outlives any particular website and can be read by other consumers (MCP server, assistant). Website
-content — `news`, `events`, `fellows`, `funding` — stays in `src/content/` of the website. The registry schemas are
+content — `news`, `events`, `stories`, `fellows`, `funding`, `publications` — stays in `src/content/` of the website. The registry schemas are
 generated from `src/content.config.ts` (`npm run registry:schemas`), so each field has one definition.
 
 ### organisations (`organisations/*.md`, front matter only) → schema.org `Organization` / `ResearchOrganization` / `FundingAgency`

@@ -1,6 +1,6 @@
-# Pages CMS (https://pagescms.org): form-based editing of news, events, funding calls, fellows and publications.
+# Pages CMS (https://pagescms.org): form-based editing of news, stories, events, funding calls, publications and fellows.
 # Every save is a commit to main, which rebuilds the website within a few minutes.
-# People, projects, organisations, work areas and core facilities are edited in the CLARIAH registry
+# People, projects, organisations, work areas, core facilities and labs are edited in the CLARIAH registry
 # repository (its own .pages.yml).
 
 media:

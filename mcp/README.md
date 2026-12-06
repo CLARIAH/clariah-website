@@ -38,6 +38,10 @@ assistant; the public only needs this one.
 
 All tools are annotated `readOnlyHint: true`.
 
+Not yet covered: `labs` (DH labs and centres) and `stories`, and the publication fields `category` (about / enabled),
+`status` (checked or not) and `found_by`. They are in `/api/*.json` and `llms.txt`; add them to `COLLECTIONS` and the
+tools when fine-tuning for production.
+
 ## Run
 
 ```bash
