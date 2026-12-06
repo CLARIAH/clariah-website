@@ -5,7 +5,7 @@ import { data, resolve, facilityRelations } from '../../lib/data';
 import { facilityLd } from '../../lib/jsonld';
 import { getProfile, profileHealth, publishedProfile, accessRightLabel } from '../../lib/profiles';
 import { formatDate, url } from '../../lib/base';
-import pubs from '../../data/publications.json';
+import { publications } from '../../lib/publications';
 import { publicationCategories } from '../../lib/jsonld';
 
 export async function getStaticPaths() {
@@ -20,8 +20,9 @@ const health = profileHealth(item.id);
 const hosts = resolve(d.maps.organisations, f.hosts);
 const rel = await facilityRelations(item.id);
 // Publications linked to this facility (its own list, or a CLARIAH search/decision); newest first.
-const facPubs = pubs.items.filter((p) => p.facilities.includes(item.id));
-const facList = pubs.lists.find((l) => l.facility === item.id);
+const pubs = await publications();
+const facPubs = pubs.items.filter((p) => p.facilities?.includes(item.id));
+const facList = pubs.sources.lists.find((l) => l.facility === item.id);
 const facChecked = facPubs.filter((p) => p.status === 'verified').length;
 
 // The profile is authoritative where it exists; otherwise the website's own entry.

@@ -3,7 +3,7 @@ import { data } from './data';
 import {
   clariahLd, orgLd, personLd, projectLd, themeLd, facilityLd, eventLd, newsLd, fundingLd, publicationLd,
 } from './jsonld';
-import pubs from '../data/publications.json';
+import { publications } from './publications';
 import { isUpcoming } from './base';
 
 export const collections = [
@@ -22,7 +22,7 @@ export async function build(collection: (typeof collections)[number]) {
     case 'news': return d.news.map(newsLd);
     case 'funding':
       return d.funding.filter((c) => !c.data.deadline || isUpcoming(c.data.deadline)).map(fundingLd);
-    case 'publications': return pubs.items.map(publicationLd);
+    case 'publications': return (await publications()).items.map(publicationLd);
   }
 }
 

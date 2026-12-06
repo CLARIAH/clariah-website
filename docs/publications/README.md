@@ -10,37 +10,48 @@ The Publications page shows two kinds of publications:
 For impact, the second kind matters most. It is also the hardest to find, because a facility is mentioned
 somewhere in the full text, not in the title. That is why facilities keep their own lists.
 
-## Three sources, one register
+## Facility lists, searches, and one file per publication
 
-| Source | Who | Where |
+| What | Who | Where |
 |---|---|---|
 | **Facility lists** | each core facility, for its own facility | a *CLARIAH Publication List* at a stable URL (this spec) |
-| **CLARIAH searches** | CLARIAH coordination | `src/data/publication-searches.yml` (Pages CMS: *Publications → Searches*) |
-| **CLARIAH decisions** | CLARIAH coordination | `src/data/publication-decisions.yml` (Pages CMS: *Publications → Checked publications*) |
+| **CLARIAH searches** | CLARIAH coordination | `src/data/publication-searches.yml` (Pages CMS: *Publications → Search settings*) |
+| **The publications** | CLARIAH coordination checks them | `src/content/publications/*.md`, one file each (Pages CMS: *Publications → All publications*) |
 
 Researchers can also add their publications to a CLARIAH Zotero group; those are merged in the browser.
 
-`scripts/harvest_publications.py` collects the three sources, removes duplicates (by DOI, then by title) and writes
-`src/data/publications.json`. Every publication records **where it was found** (`found_by`: search ids and
-`list:<facility>`) and **whether it was checked** (`status`). The page, `/api/publications.json` (schema.org
-JSON-LD) and `/api/publication-sources.json` (the lists and searches as data) are built from that file.
+`scripts/harvest_publications.py` runs every night (`.github/workflows/harvest-publications.yml`, 02:30 UTC) and from
+the **Harvest now** button in Pages CMS. It reads the facility lists and runs the searches, removes duplicates (by
+DOI, OpenAlex id, then title), creates a file for every new find and updates existing files (metadata gaps,
+`found_by`, facilities). It then commits and starts the deploy. Every file records **where it was found**
+(`found_by`: search ids and `list:<facility>`) and **whether it was checked** (`status`).
+
+The website reads the files directly, so a check made in Pages CMS is on the site after the normal rebuild (a few
+minutes), without harvesting again. `/api/publications.json` (schema.org JSON-LD) and
+`/api/publication-sources.json` (lists and searches as data, written by the harvester to
+`src/data/publication-sources.json`) are built from the same files.
 
 ### Status
 
 | Status | Meaning | On the site |
 |---|---|---|
-| `verified` | checked by a facility (in its list) or by CLARIAH (in the register) | yes, labelled *Checked* |
-| `rejected` | checked, does not belong here; kept so searches do not bring it back | no |
+| `verified` | checked by a facility (in its list) or by the CLARIAH team (in Pages CMS) | yes, labelled *Checked* |
+| `rejected` | checked, does not belong here; the file stays so searches do not bring it back | no |
 | `unchecked` | found by a search with `show: auto`, or listed as unchecked by a facility | yes, labelled *Not yet checked* |
-| candidate | found only by a search with `show: review` | no; `scripts/candidates.json` |
+| `candidate` | found only by searches with `show: review` | no; waits in Pages CMS |
 
-Precedence: a CLARIAH decision always wins; otherwise a facility's `verified` wins; a facility's `rejected` removes
-the link to that facility (the publication can still be shown if a CLARIAH search found it).
+**A person's decision is never overwritten.** The harvester writes the status it computes to both `status` and
+the hidden `harvest_status`. When they differ, a person changed the status in Pages CMS, and the harvester leaves
+status, kind and facilities alone (it only fills in `checked` and `checked_by: CLARIAH` when empty). While a file is
+untouched, the harvester may update it: a facility's `verified` makes it verified; a facility's `rejected` (with no
+CLARIAH search finding it) makes it rejected. "Shown at once" counts every search that ever found a publication,
+so a search that fails on a given night demotes nothing. A failed search changes nothing; its last known numbers stay
+on the page, marked *last run failed*.
 
 ### Checking backwards, fixed once checked
 
 Checked entries never change when searches run again. CLARIAH and the facilities work through earlier years and
-record how far they are with `complete_through` (a year: everything up to and including it has been checked).
+record how far they are with `complete_through` (Pages CMS: *Search settings*; a year: everything up to and including it has been checked).
 Recent publications stay open: searches add them as *not yet checked* until someone looks at them. During the
 catch-up period, unchecked publications of every year stay visible with their label.
 
@@ -108,7 +119,8 @@ be reached. Maintaining the list is part of the information agreement in the fac
 Profile.
 
 **Pilot.** The Media Suite (`mediasuite-publication-search`: `export_clariah.py`, run by the review tool). Until
-its list is published at a URL, harvest it locally:
+its list is published at a URL, the last copy in `src/data/publication-lists/media-suite.json` is used; refresh it
+locally:
 
 ```bash
 python3 scripts/harvest_publications.py --local media-suite=../../mediasuite-publication-search/clariah-publications.json

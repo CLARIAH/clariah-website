@@ -1,0 +1,264 @@
+{
+ "harvested": "2026-12-06",
+ "complete_through": null,
+ "lists": [
+  {
+   "facility": "media-suite",
+   "url": null,
+   "maintainer": "CLARIAH Media Suite (Netherlands Institute for Sound & Vision)",
+   "updated": "2026-12-06",
+   "complete_through": null,
+   "fetched": "2026-12-06",
+   "ok": true,
+   "searches": [
+    {
+     "id": "OpenAlex:T1-high",
+     "source": "OpenAlex",
+     "query": "\"Media Suite\" CLARIAH",
+     "tier": "T1-high"
+    },
+    {
+     "id": "OpenAlex:T2-medium",
+     "source": "OpenAlex",
+     "query": "\"Media Suite\" \"Sound and Vision\"",
+     "tier": "T2-medium"
+    },
+    {
+     "id": "OpenAlex:T3-medium",
+     "source": "OpenAlex",
+     "query": "\"Netherlands Institute for Sound and Vision\" audiovisual research",
+     "tier": "T3-medium"
+    },
+    {
+     "id": "Semantic Scholar:T1-high",
+     "source": "Semantic Scholar",
+     "query": "\"Media Suite\" CLARIAH",
+     "tier": "T1-high"
+    },
+    {
+     "id": "Semantic Scholar:T2-medium",
+     "source": "Semantic Scholar",
+     "query": "\"Media Suite\" \"Sound and Vision\"",
+     "tier": "T2-medium"
+    },
+    {
+     "id": "Semantic Scholar:T3-medium",
+     "source": "Semantic Scholar",
+     "query": "\"Netherlands Institute for Sound and Vision\" research",
+     "tier": "T3-medium"
+    },
+    {
+     "id": "CORE:T1-high",
+     "source": "CORE",
+     "query": "\"Media Suite\" CLARIAH",
+     "tier": "T1-high"
+    },
+    {
+     "id": "CORE:T2-medium",
+     "source": "CORE",
+     "query": "\"Media Suite\" \"Sound and Vision\"",
+     "tier": "T2-medium"
+    },
+    {
+     "id": "OpenAIRE:T1-high",
+     "source": "OpenAIRE",
+     "query": "\"Media Suite\" CLARIAH",
+     "tier": "T1-high"
+    },
+    {
+     "id": "OpenAIRE:T2-medium",
+     "source": "OpenAIRE",
+     "query": "\"Media Suite\" \"Sound and Vision\"",
+     "tier": "T2-medium"
+    }
+   ],
+   "verified": 29,
+   "rejected": 45,
+   "unchecked": 0
+  }
+ ],
+ "searches": [
+  {
+   "id": "clariah-title-abstract",
+   "label": "CLARIAH in the title or abstract, with a Dutch affiliation or the Netherlands named",
+   "source": "openalex",
+   "where": "title_abstract",
+   "terms": "CLARIAH",
+   "category": "about",
+   "facility": null,
+   "show": "auto",
+   "api": "https://api.openalex.org/works?filter=title_and_abstract.search%3ACLARIAH",
+   "matches": null,
+   "kept": 0,
+   "ok": false
+  },
+  {
+   "id": "grant-clariah-plus",
+   "label": "Funded by the CLARIAH-PLUS grant (NWO 184.034.023), from the funding data",
+   "source": "openalex",
+   "where": "award",
+   "terms": "184.034.023",
+   "category": "enabled",
+   "facility": null,
+   "show": "auto",
+   "api": "https://api.openalex.org/works?filter=awards.funder_award_id%3A184.034.023",
+   "matches": null,
+   "kept": 0,
+   "ok": false
+  },
+  {
+   "id": "grant-clariah-plus-text",
+   "label": "Acknowledges the CLARIAH-PLUS grant (NWO 184.034.023) in the full text",
+   "source": "openalex",
+   "where": "fulltext",
+   "terms": "184.034.023",
+   "category": "enabled",
+   "facility": null,
+   "show": "auto",
+   "api": "https://api.openalex.org/works?filter=fulltext.search%3A%22184.034.023%22",
+   "matches": null,
+   "kept": 0,
+   "ok": false
+  },
+  {
+   "id": "grant-clariah-plus-openaire",
+   "label": "Linked to the CLARIAH-PLUS project (NWO 184.034.023) in OpenAIRE",
+   "source": "openaire",
+   "where": "award",
+   "terms": "184.034.023",
+   "category": "enabled",
+   "facility": null,
+   "show": "auto",
+   "api": "https://api.openaire.eu/search/researchProducts?format=json&size=100&projectID=184.034.023&funder=NWO",
+   "matches": 20,
+   "kept": 20,
+   "ok": true
+  },
+  {
+   "id": "grant-sshoc-nl",
+   "label": "Funded by the SSHOC-NL grant (NWO 184.036.020), from the funding data",
+   "source": "openalex",
+   "where": "award",
+   "terms": "184.036.020",
+   "category": "enabled",
+   "facility": null,
+   "show": "review",
+   "api": "https://api.openalex.org/works?filter=awards.funder_award_id%3A184.036.020",
+   "matches": null,
+   "kept": 0,
+   "ok": false
+  },
+  {
+   "id": "grant-sshoc-nl-text",
+   "label": "Acknowledges the SSHOC-NL grant (NWO 184.036.020) in the full text",
+   "source": "openalex",
+   "where": "fulltext",
+   "terms": "184.036.020",
+   "category": "enabled",
+   "facility": null,
+   "show": "review",
+   "api": "https://api.openalex.org/works?filter=fulltext.search%3A%22184.036.020%22",
+   "matches": null,
+   "kept": 0,
+   "ok": false
+  },
+  {
+   "id": "grant-sshoc-nl-openaire",
+   "label": "Linked to the SSHOC-NL project (NWO 184.036.020) in OpenAIRE",
+   "source": "openaire",
+   "where": "award",
+   "terms": "184.036.020",
+   "category": "enabled",
+   "facility": null,
+   "show": "review",
+   "api": "https://api.openaire.eu/search/researchProducts?format=json&size=100&projectID=184.036.020&funder=NWO",
+   "matches": 0,
+   "kept": 0,
+   "ok": true
+  },
+  {
+   "id": "grant-macroscope",
+   "label": "Funded by the Macroscope grant (NWO 184.037.001), from the funding data",
+   "source": "openalex",
+   "where": "award",
+   "terms": "184.037.001",
+   "category": "enabled",
+   "facility": null,
+   "show": "auto",
+   "api": "https://api.openalex.org/works?filter=awards.funder_award_id%3A184.037.001",
+   "matches": null,
+   "kept": 0,
+   "ok": false
+  },
+  {
+   "id": "grant-macroscope-text",
+   "label": "Acknowledges the Macroscope grant (NWO 184.037.001) in the full text",
+   "source": "openalex",
+   "where": "fulltext",
+   "terms": "184.037.001",
+   "category": "enabled",
+   "facility": null,
+   "show": "auto",
+   "api": "https://api.openalex.org/works?filter=fulltext.search%3A%22184.037.001%22",
+   "matches": null,
+   "kept": 0,
+   "ok": false
+  },
+  {
+   "id": "clariah-fulltext",
+   "label": "CLARIAH mentioned in the full text only",
+   "source": "openalex",
+   "where": "fulltext",
+   "terms": "CLARIAH",
+   "category": "enabled",
+   "facility": null,
+   "show": "review",
+   "api": "https://api.openalex.org/works?filter=fulltext.search%3ACLARIAH",
+   "matches": null,
+   "kept": 0,
+   "ok": false
+  },
+  {
+   "id": "clariah-semanticscholar",
+   "label": "CLARIAH in Semantic Scholar",
+   "source": "semanticscholar",
+   "where": "any",
+   "terms": "CLARIAH",
+   "category": "about",
+   "facility": null,
+   "show": "review",
+   "api": "https://api.semanticscholar.org/graph/v1/paper/search?query=CLARIAH&fields=title%2Cyear%2CexternalIds%2Cauthors%2Cvenue%2Curl%2Cabstract&limit=100",
+   "matches": 98,
+   "kept": 17,
+   "ok": true
+  },
+  {
+   "id": "clariah-core",
+   "label": "CLARIAH in CORE (open access repositories)",
+   "source": "core",
+   "where": "any",
+   "terms": "CLARIAH",
+   "category": "about",
+   "facility": null,
+   "show": "review",
+   "api": "https://api.core.ac.uk/v3/search/outputs?q=CLARIAH&limit=100",
+   "matches": null,
+   "kept": 0,
+   "ok": false
+  },
+  {
+   "id": "nederlab-fulltext",
+   "label": "Nederlab mentioned in the full text",
+   "source": "openalex",
+   "where": "fulltext",
+   "terms": "Nederlab",
+   "category": "enabled",
+   "facility": "nederlab",
+   "show": "review",
+   "api": "https://api.openalex.org/works?filter=fulltext.search%3ANederlab",
+   "matches": null,
+   "kept": 0,
+   "ok": false
+  }
+ ]
+}

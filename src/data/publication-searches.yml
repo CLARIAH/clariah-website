@@ -15,6 +15,9 @@
 #   facility    optional: facility id in the registry; matches count for that facility
 #   show        auto = show at once, labelled "Not yet checked" | review = candidates only, until checked
 #   active      false = keep the search, but do not run it
+# All publications up to and including this year have been checked (leave empty until we are there).
+complete_through:
+
 searches:
   - id: clariah-title-abstract
     label: CLARIAH in the title or abstract, with a Dutch affiliation or the Netherlands named

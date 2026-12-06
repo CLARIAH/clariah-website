@@ -1,0 +1,67 @@
+name: Harvest publications
+
+# Collects new publications into src/content/publications/ (one file each), commits them and rebuilds the site.
+# Runs every night, and from the "Harvest now" button in Pages CMS (Publications → All publications).
+# Checks made by the team are never overwritten. See docs/publications/README.md.
+
+on:
+  schedule:
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS context as JSON (set when started from Pages CMS)
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: harvest-publications
+  cancel-in-progress: false
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Facilities point to their publication lists from the registry.
+      - name: Checkout CLARIAH registry
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.REGISTRY_REPO || 'roelandordelman/clariah-registry' }}
+          path: registry
+
+      - name: Install Python packages
+        run: pip install --quiet pyyaml
+
+      # API keys are optional repository secrets. Without them OpenAlex and Semantic Scholar are used within
+      # their free daily limits and CORE is skipped; a search that fails changes nothing.
+      - name: Harvest
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
+          CORE_API_KEY: ${{ secrets.CORE_API_KEY }}
+        run: python3 scripts/harvest_publications.py 2>&1 | tee harvest.log
+
+      - name: Commit and rebuild the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "CLARIAH publications harvester"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/publications src/data/publication-sources.json src/data/publication-lists
+          if git diff --cached --quiet; then
+            echo "No changes." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -m "Harvest publications ($(date -u +%Y-%m-%d))"
+          git pull --rebase
+          git push
+          # A push made with the workflow token does not start other workflows, so start the deploy explicitly.
+          gh workflow run deploy.yml --ref main
+          { echo '```'; tail -n 1 harvest.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

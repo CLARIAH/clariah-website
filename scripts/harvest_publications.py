@@ -1,30 +1,33 @@
-"""Collect CLARIAH-related publications: facility lists + CLARIAH's own searches + CLARIAH's decisions.
+"""Collect CLARIAH-related publications into one file per publication, for checking in Pages CMS.
 
-Usage (from the repo root):
+Usage (from the repo root; also run nightly and by the "Harvest now" button in Pages CMS,
+.github/workflows/harvest-publications.yml):
     python3 scripts/harvest_publications.py
     python3 scripts/harvest_publications.py --local media-suite=../../mediasuite-publication-search/clariah-publications.json
 
 How the list is organised (docs/publications/README.md):
-  1. Facility lists   Core facilities publish their own checked list (CLARIAH Publication List). The URL is the
-                      facility's `publications` field in the registry, or `clariah:publications` in its
-                      Facility Profile. --local id=path reads a list from a file (pilots).
-  2. Searches         src/data/publication-searches.yml (Pages CMS): CLARIAH's own searches in OpenAlex,
-                      OpenAIRE, Semantic Scholar and CORE. `show: auto` → on the site, labelled "not yet
-                      checked"; `show: review` → scripts/candidates.json only.
-  3. Decisions        src/data/publication-decisions.yml (Pages CMS): verified / rejected, by CLARIAH.
-                      Always wins. Rejected publications stay in the register so searches don't bring them back.
+  - Facility lists   Core facilities publish their own checked list (CLARIAH Publication List). The URL is the
+                     facility's `publications` field in the registry, or `clariah:publications` in its Facility
+                     Profile. --local id=path reads a list from a file (pilots). The last good copy is kept in
+                     src/data/publication-lists/<id>.json and used when the source cannot be reached.
+  - Searches         src/data/publication-searches.yml (Pages CMS): searches in OpenAlex, OpenAIRE, Semantic
+                     Scholar and CORE. `show: auto` → new finds are shown, labelled "not yet checked";
+                     `show: review` → new finds wait for checking.
+  - Publications     src/content/publications/*.md (Pages CMS "Publications"): one file per publication. This is
+                     where the team checks: status verified / rejected. A status set by a person is never changed
+                     by the harvester (detected by comparing `status` with the hidden `harvest_status`).
 
-Writes:
-  src/data/publications.json          shown on the Publications page and in /api/publications.json,
-                                      with provenance (which search or list found each publication)
-  src/data/publication-lists/<id>.json  last good copy of each facility list (fallback when a source fails)
-  scripts/candidates.json             found by review-only searches, not decided yet (for checking)
+Status: unchecked (shown, "not yet checked") · candidate (not shown, to check) · verified (shown, "checked") ·
+rejected (not shown; the file stays, so searches do not bring it back).
+
+Writes: new and updated files in src/content/publications/, src/data/publication-sources.json (lists and searches
+with their API URLs and counts: the provenance shown under "How this list is made").
 
 Optional API keys (environment): OPENALEX_API_KEY, SEMANTIC_SCHOLAR_API_KEY, CORE_API_KEY. Without a key, OpenAlex
-and Semantic Scholar are used within their free daily limits (full-text searches in OpenAlex are expensive: a few
-runs a day exhaust the free budget) and CORE is skipped. A search that fails reuses its results from the last run.
+and Semantic Scholar are used within their free daily limits (full-text searches in OpenAlex are expensive) and CORE
+is skipped. A search that fails changes nothing: existing files stay as they are.
 """
-import argparse, json, os, re, subprocess, sys, time, urllib.parse
+import argparse, hashlib, json, os, re, subprocess, sys, time, urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -34,6 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'src' / 'data'
 REGISTRY = ROOT / 'registry' / 'data' / 'facilities'
 LIST_CACHE = DATA / 'publication-lists'
+PUBS = ROOT / 'src' / 'content' / 'publications'
 KEEP_TYPES = {'article', 'book-chapter', 'book', 'preprint', 'dissertation', 'report', 'review', 'other'}
 SPEC = 'clariah-publication-list/0.1'
 UA = 'clariah-website-harvester'
@@ -250,9 +254,8 @@ SOURCES = {'openalex': run_openalex, 'openaire': run_openaire, 'semanticscholar'
 # ─────────────────────────────── Facility lists ───────────────────────────────
 
 def front_matter(path):
-    text = path.read_text()
-    m = re.match(r'^---\n(.*?)\n---', text, re.S)
-    return yaml.safe_load(m.group(1)) if m else {}
+    m = re.match(r'^---\n(.*?)\n---', path.read_text(), re.S)
+    return (yaml.safe_load(m.group(1)) or {}) if m else {}
 
 
 def facility_list_urls():
@@ -271,61 +274,95 @@ def facility_list_urls():
 def load_list(fid, source, local):
     """Read a facility's publication list; fall back to the last good copy."""
     cache = LIST_CACHE / f'{fid}.json'
-    data = json.loads(Path(source).read_text()) if local else fetch(source)
-    ok = isinstance(data, dict) and isinstance(data.get('items'), list)
-    if ok:
+    data = None
+    if source:
+        data = json.loads(Path(source).read_text()) if local else fetch(source)
+    if isinstance(data, dict) and isinstance(data.get('items'), list):
         LIST_CACHE.mkdir(exist_ok=True)
-        data['_fetched'] = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+        data['_fetched'] = TODAY
         cache.write_text(json.dumps(data, ensure_ascii=False, indent=1))
         return data, True
-    log(f'  list {fid}: could not read {source}; using cached copy' if cache.exists() else f'  list {fid}: unavailable')
+    if source:
+        log(f'  list {fid}: could not read {source}; using the last good copy' if cache.exists() else f'  list {fid}: unavailable')
     return (json.loads(cache.read_text()), False) if cache.exists() else (None, False)
 
 
+# ─────────────────────────────── Publication files ───────────────────────────────
+
+FIELDS = ['title', 'authors', 'year', 'doi', 'url', 'venue', 'type', 'openalex', 'status', 'category', 'facilities',
+          'checked', 'checked_by', 'note', 'found_by', 'first_found', 'harvest_status']
+META = ['title', 'authors', 'year', 'doi', 'url', 'venue', 'type', 'openalex']
+
+
+def slugify(r, key):
+    words = re.sub(r'[^a-z0-9]+', ' ', (r['title'] or '').lower()).split()[:7]
+    h = hashlib.sha1(key.encode()).hexdigest()[:5]
+    return f"{r.get('year') or 'undated'}-{'-'.join(words) or 'untitled'}-{h}"
+
+
+def write_pub(path, fm):
+    clean = {k: fm[k] for k in FIELDS if fm.get(k) not in (None, '', [])}
+    for k in ('checked', 'first_found'):
+        if k in clean:
+            clean[k] = str(clean[k])
+    body = yaml.safe_dump(clean, sort_keys=False, allow_unicode=True, width=1000)
+    text = f'---\n{body}---\n'
+    if not path.exists() or path.read_text() != text:
+        path.write_text(text)
+        return True
+    return False
+
+
 # ─────────────────────────────── Main ───────────────────────────────
+
+TODAY = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--local', action='append', default=[], help='id=path: read a facility publication list from a file')
     args = ap.parse_args()
     local = dict(x.split('=', 1) for x in args.local)
+    config = yaml.safe_load((DATA / 'publication-searches.yml').read_text())
+    searches = config['searches']
+    PUBS.mkdir(parents=True, exist_ok=True)
 
-    searches = [s for s in yaml.safe_load((DATA / 'publication-searches.yml').read_text())['searches']]
-    reg = yaml.safe_load((DATA / 'publication-decisions.yml').read_text()) or {}
-    decisions = {norm_doi(d['id']) if not str(d['id']).startswith('http') else d['id'].lower(): d
-                 for d in reg.get('decisions') or []}
+    # Existing publication files, indexed by DOI, OpenAlex id and title.
+    files, index = {}, {}
+    for f in sorted(PUBS.glob('*.md')):
+        fm = front_matter(f)
+        files[f] = fm
+        for k in (norm_doi(fm.get('doi')), (fm.get('openalex') or '').lower(), 't:' + title_key(fm.get('title'))):
+            if k and k != 't:':
+                index.setdefault(k, f)
 
-    pubs = {}           # key -> merged record
-    by_title = {}       # title key -> key
-
-    def key_of(r):
-        return r['doi'] or (r['openalex'].lower() if r['openalex'] else 't:' + title_key(r['title']))
+    found, by_title = {}, {}
 
     def add(r):
         if not r['title']:
             return None
-        k, tk = key_of(r), title_key(r['title'])
-        k = k if k in pubs else by_title.get(tk, k)
-        p = pubs.get(k)
+        tk = 't:' + title_key(r['title'])
+        k = r['doi'] or (r['openalex'].lower() if r['openalex'] else tk)
+        k = k if k in found else by_title.get(tk, k)
+        p = found.get(k)
         if p is None:
-            # facilities: status per facility from its own list; linked: facilities named by a search
-            p = pubs[k] = {**r, 'found_by': [], 'auto': False, 'categories': [], 'facilities': {}, 'linked': set(),
-                           'checks': []}
+            p = found[k] = {**r, 'found_by': [], 'auto': False, 'categories': [], 'lists': {}, 'linked': set(),
+                            'checks': []}
             by_title[tk] = k
         else:  # fill gaps; OpenAlex metadata is the most complete
-            for f in ('doi', 'venue', 'type', 'openalex', 'authors', 'year'):
+            for f in META:
                 if not p.get(f) and r.get(f):
                     p[f] = r[f]
             if r['source'] == 'OpenAlex' and p['source'] != 'OpenAlex':
                 p.update({f: r[f] for f in ('title', 'url', 'venue', 'source') if r.get(f)})
         return p
 
-    # 1. Facility lists
+    # 1. Facility lists (configured URL, --local file, or the last good copy)
     lists_meta, maintainers = [], {}
     urls = facility_list_urls()
-    for fid in sorted(set(urls) | set(local)):
-        src = local.get(fid) or urls[fid]
-        data, fresh = load_list(fid, src, fid in local)
+    cached = {f.stem for f in LIST_CACHE.glob('*.json')} if LIST_CACHE.exists() else set()
+    for fid in sorted(set(urls) | set(local) | cached):
+        data, fresh = load_list(fid, local.get(fid) or urls.get(fid), fid in local)
         if not data:
             lists_meta.append({'facility': fid, 'url': urls.get(fid), 'ok': False})
             continue
@@ -335,44 +372,32 @@ def main():
             st = it.get('status', 'unchecked')
             counts[st] = counts.get(st, 0) + 1
             p = add(record(it.get('title'), it.get('authors'), it.get('year'), it.get('doi'), it.get('url'),
-                           it.get('venue'), '', '', data.get('maintainer') or fid))
+                           it.get('venue'), '', '', maintainers[fid]))
             if not p:
                 continue
             p['found_by'].append(f'list:{fid}')
-            p['facilities'][fid] = st
+            p['lists'][fid] = st
             if it.get('category'):
                 p['categories'].append(it['category'])
-            if st == 'verified':
-                p['checks'].append((it.get('checked') or '', fid))
+            if st in ('verified', 'rejected'):
+                p['checks'].append((str(it.get('checked') or ''), fid, st))
         lists_meta.append({
             'facility': fid, 'url': urls.get(fid), 'maintainer': data.get('maintainer'),
             'updated': data.get('updated'), 'complete_through': data.get('complete_through'),
-            'fetched': data.get('_fetched'), 'ok': fresh, 'searches': data.get('searches', []), **counts,
+            'fetched': data.get('_fetched'), 'ok': fresh or not urls.get(fid), 'searches': data.get('searches', []),
+            **counts,
         })
         log(f'  list {fid}: {counts}')
 
-    # 2. Searches. A search that fails reuses what it found last time (previous output), so that a database
-    # being down or rate-limiting never makes publications silently disappear.
-    previous = []
-    for f in (DATA / 'publications.json', ROOT / 'scripts' / 'candidates.json'):
-        if f.exists():
-            prev = json.loads(f.read_text())
-            previous += prev['items'] if isinstance(prev, dict) else prev
-    prev_meta = {}
-    if (DATA / 'publications.json').exists():
-        prev_meta = {m['id']: m for m in json.loads((DATA / 'publications.json').read_text()).get('searches', [])}
+    # 2. Searches (when one fails, the last known numbers are kept, with the date of the last success)
+    prev_file = DATA / 'publication-sources.json'
+    prev = {m['id']: m for m in json.loads(prev_file.read_text()).get('searches', [])} if prev_file.exists() else {}
     search_meta = []
     for s in searches:
         if s.get('active') is False:
             continue
         log(f"  search {s['id']} ({s['source']})")
         results, api, total = SOURCES[s['source']](s)
-        reused = results is None
-        if reused:
-            results = [record(e['title'], e['authors'], e['year'], e['doi'], e['url'], e['venue'], e['type'],
-                              e['openalex'], e['source'], True) for e in previous if s['id'] in e.get('found_by', [])]
-            total = (prev_meta.get(s['id']) or {}).get('matches')
-            log(f'    failed; reusing {len(results)} results from the previous run')
         kept = 0
         for r in results or []:
             if s.get('require_nl') and (FOREIGN.search(r['title']) or r['_nl'] is False):
@@ -384,73 +409,91 @@ def main():
             if s['id'] not in p['found_by']:
                 p['found_by'].append(s['id'])
             p['categories'].append(s.get('category', 'enabled'))
-            if s.get('facility') and s.get('show', 'auto') == 'auto':
-                p['linked'].add(s['facility'])  # review-only searches link a facility only once checked
+            if s.get('facility'):
+                p['linked'].add(s['facility'])
             if s.get('show', 'auto') == 'auto':
                 p['auto'] = True
+        last = prev.get(s['id']) or {}
+        ok = results is not None
         search_meta.append({k: s.get(k) for k in ('id', 'label', 'source', 'where', 'terms', 'category', 'facility', 'show')}
-                           | {'api': api, 'matches': total, 'kept': kept, 'ok': not reused})
+                           | {'api': api, 'ok': ok,
+                              'matches': total if ok else last.get('matches'),
+                              'kept': kept if ok else last.get('kept'),
+                              'last_success': TODAY if ok else last.get('last_success')})
+        if results is None:
+            log('    failed: nothing changes for this search')
         time.sleep(1)
 
-    # 3. Decide
-    shown, candidates = [], []
-    for k, p in pubs.items():
-        d = decisions.get(p['doi']) or decisions.get(p['openalex'].lower() if p['openalex'] else None)
-        facs = p['facilities']
-        linked = sorted(({f for f, st in facs.items() if st != 'rejected'} | p['linked'])
-                        - {f for f, st in facs.items() if st == 'rejected'})
-        if d:
-            status = d['status']
-            checked, checked_by = str(d.get('checked') or ''), 'CLARIAH'
-            linked = d.get('facilities') or linked
-            category = d.get('category')
+    # 3. Update the publication files. "Shown at once" counts every search that ever found it (found_by in the
+    # file), not only this run's: a search that failed today must not demote a publication.
+    auto_ids = {s['id'] for s in searches if s.get('show', 'auto') == 'auto' and s.get('active') is not False}
+    created = updated = 0
+    for k, p in found.items():
+        path = next((index[x] for x in (p['doi'], (p['openalex'] or '').lower(), 't:' + title_key(p['title']))
+                     if x and x in index), None)
+        earlier = (files[path].get('found_by') or []) if path else []
+        p['auto'] = p['auto'] or any(f in auto_ids for f in earlier)
+        lists = p['lists']
+        decided = [(c, f, st) for c, f, st in p['checks']]
+        verified = [(c, f) for c, f, st in decided if st == 'verified']
+        if verified:
+            status, checked, checked_by = 'verified', max(c for c, _ in verified), ', '.join(maintainers[f] for _, f in verified)
+        elif p['auto'] or 'unchecked' in lists.values():
+            status, checked, checked_by = 'unchecked', '', ''
+        elif lists and all(st == 'rejected' for st in lists.values()):
+            status = 'rejected'
+            checked = max(c for c, _, _ in decided)
+            checked_by = ', '.join(maintainers[f] for _, f, _ in decided)
         else:
-            verified_by = [(c, f) for c, f in p['checks'] if facs.get(f) == 'verified']
-            if verified_by:
-                status = 'verified'
-                checked = max(c for c, _ in verified_by)
-                checked_by = ', '.join(maintainers[f] for _, f in verified_by)
-            elif p['auto'] or any(st == 'unchecked' for st in facs.values()):
-                status, checked, checked_by = 'unchecked', '', ''
-            elif facs and all(st == 'rejected' for st in facs.values()):
-                status = 'rejected'
-            else:
-                status = 'candidate'
-            category = None
-        if not category:
-            listed = [c for c in p['categories'] if c]
-            category = 'about' if 'about' in listed else (listed[0] if listed else 'enabled')
-        out = {f: p[f] for f in ('title', 'authors', 'year', 'doi', 'url', 'venue', 'type', 'openalex', 'source')}
-        out.update(status=status, category=category, facilities=sorted(linked), found_by=p['found_by'])
-        if status == 'verified':
-            out.update(checked=checked, checked_by=checked_by)
-        if status in ('verified', 'unchecked'):
-            shown.append(out)
-        elif status == 'candidate':
-            candidates.append(out)
+            status, checked, checked_by = 'candidate', '', ''
+        rejected_by = {f for f, st in lists.items() if st == 'rejected'}
+        facs = sorted(({f for f, st in lists.items() if st != 'rejected'} |
+                       (p['linked'] if status in ('verified', 'unchecked') else set())) - rejected_by)
+        listed = [c for c in p['categories'] if c]
+        category = 'about' if 'about' in listed else (listed[0] if listed else 'enabled')
 
-    order = lambda e: (-(e['year'] or 0), e['title'].lower())
-    shown.sort(key=order)
-    candidates.sort(key=order)
-    stamp = datetime.now(timezone.utc).strftime('%Y-%m-%d')
-    summary = {
-        'verified': sum(e['status'] == 'verified' for e in shown),
-        'unchecked': sum(e['status'] == 'unchecked' for e in shown),
-        'about': sum(e['category'] == 'about' for e in shown),
-        'enabled': sum(e['category'] == 'enabled' for e in shown),
-        'rejected': sum(d['status'] == 'rejected' for d in decisions.values()),
-        'candidates': len(candidates),
-    }
-    (DATA / 'publications.json').write_text(json.dumps({
-        'harvested': stamp,
-        'complete_through': reg.get('complete_through'),
-        'summary': summary,
-        'lists': lists_meta,
-        'searches': search_meta,
-        'items': shown,
+        if path is None:
+            # A facility's rejection that no CLARIAH search found is not worth a file.
+            if status == 'rejected' and not any(not f.startswith('list:') for f in p['found_by']):
+                continue
+            path = PUBS / (slugify(p, k) + '.md')
+            fm = {f: p[f] for f in META}
+            fm.update(status=status, harvest_status=status, category=category, facilities=facs,
+                      found_by=p['found_by'], first_found=TODAY, checked=checked, checked_by=checked_by)
+            files[path] = fm
+            write_pub(path, fm)
+            created += 1
+            continue
+
+        fm = dict(files[path])
+        for f in META:
+            if not fm.get(f) and p.get(f):
+                fm[f] = p[f]
+        fm['found_by'] = list(dict.fromkeys((fm.get('found_by') or []) + p['found_by']))
+        fm['facilities'] = sorted(set(fm.get('facilities') or []) | set(facs))
+        if fm.get('status') == fm.get('harvest_status'):  # not touched by a person: the harvester may update it
+            fm.update(status=status, harvest_status=status)
+            if status in ('verified', 'rejected'):
+                fm.update(checked=checked, checked_by=checked_by)
+        files[path] = fm
+        if write_pub(path, fm):
+            updated += 1
+
+    # Decisions made in Pages CMS: record date and checker once.
+    for path, fm in files.items():
+        if fm.get('status') != fm.get('harvest_status') and fm.get('status') in ('verified', 'rejected') and not fm.get('checked'):
+            fm = dict(fm, checked=TODAY, checked_by=fm.get('checked_by') or 'CLARIAH')
+            if write_pub(path, fm):
+                updated += 1
+
+    (DATA / 'publication-sources.json').write_text(json.dumps({
+        'harvested': TODAY, 'complete_through': config.get('complete_through'),
+        'lists': lists_meta, 'searches': search_meta,
     }, ensure_ascii=False, indent=1))
-    (ROOT / 'scripts' / 'candidates.json').write_text(json.dumps(candidates, ensure_ascii=False, indent=1))
-    log(f'shown: {len(shown)} ({summary}), candidates: {len(candidates)}')
+    counts = {}
+    for fm in files.values():
+        counts[fm.get('status')] = counts.get(fm.get('status'), 0) + 1
+    log(f'files: {len(files)} {counts}; created {created}, updated {updated}')
 
 
 if __name__ == '__main__':

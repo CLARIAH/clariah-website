@@ -207,4 +207,30 @@ const funding = defineCollection({
   }),
 });
 
-export const collections = { organisations, people, themes, facilities, projects, news, events, fellows, funding };
+// One file per publication, written by scripts/harvest_publications.py and checked in Pages CMS.
+// See docs/publications/README.md. Only `verified` and `unchecked` are shown.
+const ymdString = z.preprocess((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v), z.string());
+const publications = defineCollection({
+  loader: md('publications'),
+  schema: fields({
+    title: z.string(),
+    authors: z.string().default(''),
+    year: z.number().int().optional(),
+    doi: z.string().optional(),
+    url: z.string().optional(),
+    venue: z.string().optional(),
+    type: z.string().optional(),
+    openalex: z.string().optional(),
+    status: z.enum(['unchecked', 'candidate', 'verified', 'rejected']),
+    category: z.enum(['about', 'enabled']).default('enabled'),
+    facilities: z.array(z.preprocess(toId, z.string())).default([]),
+    checked: ymdString.optional(),
+    checked_by: z.string().optional(),
+    note: z.string().optional(),
+    found_by: z.array(z.string()).default([]),
+    first_found: ymdString.optional(),
+    harvest_status: z.string().optional(),
+  }),
+});
+
+export const collections = { organisations, people, themes, facilities, projects, news, events, fellows, funding, publications };

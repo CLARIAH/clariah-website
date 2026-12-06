@@ -128,46 +128,78 @@ content:
       - { name: body, label: Extra text, type: rich-text }
 
   # ───────────────────────────── Publications ─────────────────────────────
-  # How the publication list is organised: docs/publications/README.md. Changes take effect at the next harvest.
-  - name: publications
+  # One file per publication, written by scripts/harvest_publications.py (nightly, or the "Harvest now" button).
+  # The team checks them here; a status set by a person is never changed by the harvester.
+  # How it works: docs/publications/README.md. Keep the fields in step with src/content.config.ts.
+  - name: publications-group
     label: Publications
     type: group
     items:
-      - name: publication-decisions
-        label: Checked publications
-        icon: CheckCircle
-        type: file
-        path: src/data/publication-decisions.yml
+      - name: publications
+        label: All publications
+        icon: Book02
+        type: collection
+        path: src/content/publications
+        format: yaml-frontmatter
+        exclude: [_template.md]
+        create: { label: Add a publication }
+        view:
+          fields: [title, year, status, category]
+          primary: title
+          sort: [status, year, title]
+          search: [title, authors, doi, venue]
+          default: { sort: status, order: asc }
+        actions:
+          - name: harvest
+            label: Harvest now
+            icon: Refresh
+            workflow: harvest-publications.yml
+            scope: collection
+            confirm:
+              title: Harvest publications now?
+              message: Searches the databases and the facility lists for new publications. This takes a few minutes; the website updates afterwards. Checks made here are never overwritten.
+              button: Harvest
         fields:
-          - { name: complete_through, label: All checked up to and including (year), type: number, description: 'Leave empty until every earlier publication has been checked' }
-          - name: decisions
-            label: Checked publications
-            type: object
-            list: true
-            fields:
-              - { name: id, label: DOI or OpenAlex id, type: string, required: true, description: 'e.g. 10.18146/2213-7653.2018.370 or https://openalex.org/W123' }
-              - { name: title, label: Title (for reference), type: string }
-              - name: status
-                label: Decision
-                type: select
-                required: true
-                options: { values: [{ value: verified, label: 'Checked: belongs on the list' }, { value: rejected, label: 'Checked: does not belong here' }] }
-              - name: category
-                label: Kind
-                type: select
-                options: { values: [{ value: about, label: About the infrastructure }, { value: enabled, label: Research enabled by CLARIAH }] }
-              - { name: facilities, label: Facilities (registry ids), type: string, list: true, description: 'e.g. media-suite' }
-              - { name: checked, label: Date checked, type: date, options: { format: yyyy-MM-dd } }
-              - { name: note, label: Note, type: text }
+          - name: status
+            label: Status
+            type: select
+            required: true
+            description: 'Checking a publication: choose "Belongs here" or "Does not belong here" and save. The website updates within a few minutes.'
+            options:
+              values:
+                - { value: candidate, label: 'To check (not on the website yet)' }
+                - { value: unchecked, label: 'To check (on the website as "not yet checked")' }
+                - { value: verified, label: 'Checked: belongs here' }
+                - { value: rejected, label: 'Checked: does not belong here' }
+          - name: category
+            label: Kind
+            type: select
+            options: { values: [{ value: about, label: About the infrastructure }, { value: enabled, label: Research enabled by CLARIAH }] }
+          - { name: facilities, label: Facilities used, type: string, list: true, description: 'Registry ids, e.g. media-suite, nederlab, sane' }
+          - { name: note, label: Note, type: text, description: 'Optional: why, or anything worth knowing' }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: authors, label: Authors, type: string }
+          - { name: year, label: Year, type: number }
+          - { name: doi, label: DOI, type: string, description: 'Without https://doi.org/' }
+          - { name: url, label: Link, type: string }
+          - { name: venue, label: Journal or publisher, type: string }
+          - { name: checked, label: Checked on, type: date, options: { format: yyyy-MM-dd }, description: 'Filled in automatically if left empty' }
+          - { name: checked_by, label: Checked by, type: string, description: 'Filled in automatically (CLARIAH, or the facility that checked it)' }
+          - { name: found_by, label: Found via, type: string, list: true, readonly: true }
+          - { name: first_found, label: First found, type: string, readonly: true }
+          - { name: openalex, label: OpenAlex id, type: string, readonly: true }
+          - { name: type, label: Type, type: string, hidden: true }
+          - { name: harvest_status, label: Status set by the harvester, type: string, hidden: true }
 
       - name: publication-searches
-        label: Searches
-        icon: Search
+        label: Search settings
+        icon: Search01
         type: file
         path: src/data/publication-searches.yml
         fields:
+          - { name: complete_through, label: All checked up to and including (year), type: number, description: 'Leave empty until every earlier publication has been checked' }
           - name: searches
-            label: Searches
+            label: Searches (change only after consultation)
             type: object
             list: true
             fields:
@@ -192,9 +224,9 @@ content:
                 options: { values: [{ value: about, label: About the infrastructure }, { value: enabled, label: Research enabled by CLARIAH }] }
               - { name: facility, label: Facility (registry id), type: string }
               - name: show
-                label: On the site
+                label: New finds
                 type: select
-                options: { values: [{ value: auto, label: 'At once, labelled "not yet checked"' }, { value: review, label: After checking }] }
+                options: { values: [{ value: auto, label: 'On the website at once, as "not yet checked"' }, { value: review, label: 'Only after checking' }] }
               - { name: active, label: Active, type: boolean, default: true }
 
   # ───────────────────────────── Fellows ─────────────────────────────
