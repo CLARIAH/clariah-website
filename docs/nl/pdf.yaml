@@ -8,14 +8,7 @@ variables:
   fontsize: 10pt
   linestretch: 1.15
   toc-title: Inhoud
-  # TeX Gyre Heros (a Helvetica-like font that comes with TeX Live), loaded by file name so it works everywhere.
-  mainfont: texgyreheros
-  mainfontoptions:
-    - Extension=.otf
-    - UprightFont=*-regular
-    - BoldFont=*-bold
-    - ItalicFont=*-italic
-    - BoldItalicFont=*-bolditalic
+  # Main font: TeX Gyre Heros (Helvetica-like), chosen by scripts/build_docs.sh (by file in TeX Live, by name elsewhere).
   colorlinks: true
   linkcolor: NavyBlue
   urlcolor: NavyBlue
