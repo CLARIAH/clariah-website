@@ -2,11 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Sidebar from '../components/Sidebar.astro';
 import NewsCard from '../components/NewsCard.astro';
+import StoryCard from '../components/StoryCard.astro';
+import { data } from '../lib/data';
 import Logo from '../components/Logo.astro';
 import { getNews } from '../lib/collections';
 import { url } from '../lib/base';
 
 const news = (await getNews()).slice(0, 4);
+// Stories from the community appear on the homepage as soon as there is one.
+const stories = (await data()).stories.slice(0, 2);
 
 const offers = [
   {
@@ -122,6 +126,16 @@ const audiences = [
           </a>
         </div>
       </section>
+
+      {stories.length > 0 && (
+        <section aria-labelledby="stories">
+          <div class="section-head">
+            <h2 id="stories">Stories from the community</h2>
+            <a href={url('stories/')}>All stories →</a>
+          </div>
+          <div class="cards two">{stories.map((s) => <StoryCard item={s} />)}</div>
+        </section>
+      )}
 
       <section aria-labelledby="latest">
         <div class="section-head">

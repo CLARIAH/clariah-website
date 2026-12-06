@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/base';
+import { storyPerspective } from '../lib/jsonld';
+import Logo from './Logo.astro';
+interface Props { item: CollectionEntry<'stories'>; }
+const { item } = Astro.props;
+const d = item.data;
+---
+<article class="card story-card">
+  {d.image ? (
+    <div class="card-img"><img src={url(d.image)} alt={d.image_alt ?? ''} loading="lazy" />{d.video && <span class="vid" aria-label="With video">▶</span>}</div>
+  ) : (
+    <div class="card-img placeholder"><Logo size={56} inverted /></div>
+  )}
+  <div class="card-body">
+    <div class="meta"><span class={`persp ${d.perspective}`}>{storyPerspective[d.perspective]}</span></div>
+    <h3><a href={url(`stories/${item.id}/`)}>{d.title}</a></h3>
+    <p class="who"><strong>{d.person}</strong>{d.person_role && <>, {d.person_role}</>}</p>
+    <p>{d.description}</p>
+  </div>
+</article>
+
+<style>
+  .story-card .card-img { position: relative; }
+  .vid {
+    position: absolute; right: 0.6rem; bottom: 0.6rem; width: 2rem; height: 2rem; border-radius: 50%;
+    display: grid; place-items: center; background: var(--blue); color: #fff; font-size: 0.8rem; padding-left: 0.1rem;
+  }
+  .persp { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+  .persp.using { color: var(--blue); }
+  .persp.building { color: var(--navy); }
+  .who { font-size: 0.9rem; margin: 0.2rem 0 0.4rem; }
+</style>

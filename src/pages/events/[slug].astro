@@ -57,6 +57,19 @@ const icsHref = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
       <figure class="hero-img"><img src={url(d.image)} alt={d.image_alt ?? ''} /></figure>
     )}
     <div class="prose"><Content /></div>
+    {d.photos.length > 0 && (
+      <section class="photos" aria-labelledby="photos">
+        <h2 id="photos">Photos</h2>
+        <div class="gallery">
+          {d.photos.map((p) => (
+            <figure>
+              <a href={url(p.image)}><img src={url(p.image)} alt={p.alt} loading="lazy" /></a>
+              {p.caption && <figcaption>{p.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
     <p><a href={url('events/')}>← All events</a></p>
   </article>
 </BaseLayout>
@@ -69,5 +82,10 @@ const icsHref = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
   .event-facts dt { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
   .event-facts dd { margin: 0.15rem 0 0; font-weight: 600; color: var(--navy); }
   .hero-img { margin: 0 0 2rem; }
+  .photos { margin: 2rem 0; }
+  .gallery { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .gallery figure { margin: 0; }
+  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }
+  .gallery figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
   .hero-img img { width: 100%; max-height: 460px; object-fit: contain; background: var(--surface); border-radius: var(--radius); display: block; }
 </style>

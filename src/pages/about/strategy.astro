@@ -2,6 +2,25 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { url } from '../../lib/base';
 
+// Values and principles: chapter 2 of the CLARIAH Roadmap 2027–2032 (settled). Summarised for the website; the
+// Roadmap itself is still being finalised.
+const values = [
+  ['Reproducibility', 'Methods, data and outcomes can be reproduced, in ways that do justice to how the humanities work.'],
+  ['Provenance', 'Every step in the life of data and research outputs is documented, transparently and persistently. AI makes this more urgent, not less.'],
+  ['Trust', 'Tools, data, workflows and learning materials inspire trust by design, so researchers can show their findings are valid.'],
+  ['Relevance', 'CLARIAH helps researchers do research that matters to society, in constant dialogue with its communities.'],
+  ['Sustainability', 'The highest priority: what has been built over fifteen years stays available, on a viable long-term footing.'],
+  ['Reliability', 'Users know what each component does and can count on it. Partners commit to that in service level agreements.'],
+  ['Energy demand', 'The energy cost of computing and storage is weighed when choosing facilities and models, and how they are used.'],
+];
+const principles = [
+  ['FAIR', 'Everything CLARIAH offers (data, tools, workflows, learning materials, vocabularies) is findable, accessible, interoperable and reusable, based on standards agreed with the research community and reviewed regularly.'],
+  ['CARE', 'Where data come from or concern communities, those communities share in the benefits and the control, and the data are governed responsibly and ethically.'],
+  ['Digital sovereignty', 'Services run with European, preferably Dutch, suppliers where possible. Where CLARIAH depends on a supplier it cannot run, inspect or replace, it names the risk and the way out.'],
+  ["Don't duplicate", 'If a partner such as SURF, NDE, ODISSEI, DARIAH or CLARIN already provides a service, CLARIAH does not build its own but makes sure CLARIAH users can reach it.'],
+  ['Durable data, disposable applications', 'The long-term commitment is to the data and the APIs that deliver it. Applications on top are experiments: their lifespan is set from the start, success is measured by use, and stopping one is decided as visibly as starting it.'],
+  ['AI as a supporting step', 'AI is built in as separate steps in a workflow, such as speech or entity recognition, so modelling choices stay with the researcher. AI output is labelled as machine-generated, records how it was made, and counts as research data, not as part of the collection.'],
+];
 const themes = [
   ['A', 'AI in and for the humanities'],
   ['B', 'An organised landscape, local and national'],
@@ -12,27 +31,43 @@ const themes = [
   ['G', 'Standards and European embedding'],
 ];
 ---
-<BaseLayout title="Strategic agenda" description="The CLARIAH Roadmap 2027–2032 and the projects through which CLARIAH-NL develops the infrastructure: SSHOC-NL and the Macroscope.">
+<BaseLayout title="Strategic agenda" description="The values, principles and themes of the CLARIAH Roadmap 2027–2032.">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('about/')}>About</a></nav>
   <h1>Strategic agenda</h1>
   <p class="lead">
-    Where is CLARIAH heading? The Roadmap sets out what the infrastructure should make possible in the
-    coming years. Projects such as SSHOC-NL and the Macroscope are how that work gets done and funded.
+    Where is CLARIAH heading? The Roadmap 2027–2032 sets out what researchers and institutions should be able to
+    do by 2032, and which shared facilities, agreements, standards and people are needed to get there. It rests on
+    a set of values and principles that guide every design choice.
   </p>
+
+  <section class="block" id="values">
+    <h2>Values</h2>
+    <p class="intro">What we want the infrastructure to stand for: in how research is done, in its relation to society, and in how the infrastructure is run.</p>
+    <ul class="values">
+      {values.map(([t, x]) => <li><strong>{t}</strong><span>{x}</span></li>)}
+    </ul>
+  </section>
+
+  <section class="block" id="principles">
+    <h2>Principles</h2>
+    <p class="intro">How those values translate into design choices for the infrastructure.</p>
+    <ol class="principles">
+      {principles.map(([t, x]) => <li><h3>{t}</h3><p>{x}</p></li>)}
+    </ol>
+    <p class="muted">
+      This website tries to follow the same principles: its information is open data with its sources recorded
+      (see how the <a href={url('publications/#how')}>publication list</a> is made), and it shows what partners
+      already offer rather than duplicating it.
+    </p>
+  </section>
 
   <section class="block" id="roadmap">
     <h2>CLARIAH Roadmap 2027–2032</h2>
     <div class="prose">
       <p>
-        The Roadmap describes what researchers and institutions should be able to do by 2032 that they cannot
-        do now, and which shared facilities, agreements, standards and people are needed to get there. It gives
-        direction to the choices CLARIAH-NL makes: which parts of the infrastructure to develop, which
-        improvements are urgent, which areas of the humanities are underserved, and which funding to pursue.
-      </p>
-      <p>
-        The Roadmap was written in 2026 in consultation with partners and users, including at the
-        <a href={url('events/clariah-community-event-what-are-you-looking-for/')}>Community Connect</a> events,
-        and is adopted by the Supervisory Board in December 2026. It is organised in seven themes:
+        The Roadmap gives direction to the choices CLARIAH-NL makes: which parts of the infrastructure to develop,
+        which improvements are urgent, which areas of the humanities are underserved, and which funding to pursue.
+        It is organised in seven themes:
       </p>
     </div>
     <ol class="themes">
@@ -43,47 +78,33 @@ const themes = [
         </li>
       ))}
     </ol>
-    <p class="notice">The final Roadmap will be published here after adoption by the Supervisory Board.</p>
-  </section>
-
-  <section class="block" id="sshoc-nl">
-    <h2>SSHOC-NL</h2>
-    <p class="meta"><span>2024–2033</span><span>With ODISSEI</span><span>Funded by NWO</span></p>
-    <div class="prose">
-      <p>
-        SSHOC-NL (Social Sciences and Humanities Open Cloud, the Netherlands) is a joint project of CLARIAH and
-        ODISSEI on the national roadmap for large-scale research infrastructures. It builds shared facilities
-        for the social sciences and humanities: secure environments for working with sensitive data, better ways
-        to find and combine data across disciplines, and support for researchers and lecturers. The
-        <a href={url('fellows/')}>CLARIAH Fellowships</a> are funded through SSHOC-NL.
-      </p>
-      <p><a href={url('projects/sshoc-nl/')}>More about CLARIAH in SSHOC-NL</a> · <a href="https://www.nwo.nl/en/projects/184036020">SSHOC-NL on the NWO website</a></p>
-    </div>
-  </section>
-
-  <section class="block" id="macroscope">
-    <h2>The Macroscope</h2>
-    <p class="meta"><span>2026–2035</span><span>With ODISSEI</span><span>€16.8 million from NWO</span></p>
-    <div class="prose">
-      <p>
-        The Macroscope is the world's first population-level research infrastructure designed to observe and
-        understand how societies change over time. It allows researchers to securely link and analyse large
-        datasets across social, cultural and digital domains for the entire Dutch population. CLARIAH contributes
-        cultural and historical data, access to audiovisual, library and archival collections, and the
-        interpretive expertise of the humanities. The project brings together 14 Dutch universities and leading
-        institutes, including Statistics Netherlands (CBS), SURF, the KB and the Netherlands Institute for Sound
-        &amp; Vision.
-      </p>
-      <p><a href={url('projects/macroscope/')}>More about CLARIAH in the Macroscope</a> · <a href={url('news/macroscope/')}>Announcement</a></p>
-    </div>
+    <p class="notice">
+      The Roadmap is being finalised with partners and users. The final version will be published here.
+    </p>
+    <p>
+      The work itself is carried out and funded through projects such as SSHOC-NL, the Macroscope and the PDI-SSH
+      projects: see <a href={url('projects/')}>Projects</a>.
+    </p>
   </section>
 </BaseLayout>
 
 <style>
   .block { padding: 1.5rem 0 1rem; border-top: 1px solid var(--border); margin-top: 1.5rem; }
   .block h2 { margin-top: 0.5rem; }
-  .meta { margin: -0.25rem 0 1rem; }
-  .meta span { background: var(--surface); padding: 0.15em 0.65em; border-radius: 4px; font-weight: 600; }
+  .intro { color: var(--muted); margin-top: -0.3rem; }
+  .values { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .values li { background: var(--surface); border-radius: var(--radius); padding: 0.85rem 1rem; }
+  .values strong { display: block; color: var(--navy); margin-bottom: 0.2rem; }
+  .values span { font-size: 0.93rem; }
+  .principles { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); counter-reset: p; }
+  .principles li {
+    counter-increment: p; border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: var(--radius);
+    padding: 0.9rem 1.1rem; background: #fff;
+  }
+  .principles h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--navy); }
+  .principles h3::before { content: counter(p) '. '; color: var(--blue); }
+  .principles p { margin: 0; font-size: 0.95rem; }
+  .muted { color: var(--muted); font-size: 0.92rem; }
   .themes { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
   .themes li {
     display: flex; gap: 0.75rem; align-items: center; padding: 0.75rem 1rem; border: 1px solid var(--border);

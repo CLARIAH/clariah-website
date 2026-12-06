@@ -57,11 +57,13 @@ project labels via `projects: [...]` and then appear automatically on the projec
 | What | Where | Notes |
 |---|---|---|
 | News | `src/content/news/*.md` | `title`, `date`, `description`, `image`, `image_alt`, `author` — see `_template.md` |
-| Events | `src/content/events/*.md` | `date`, `end_date`, `time`, `location`, `organiser` (`clariah`/`partner`), `registration_url`, `image` — see `_template.md` |
+| Events | `src/content/events/*.md` | `date`, `end_date`, `time`, `location`, `organiser` (`clariah`/`partner`), `registration_url`, `image`, `photos` (after the event, with consent) — see `_template.md` |
 | Organisations | `registry/data/organisations/*.md` (front matter only) | partners (`partner: true`), funders, networks; ROR ids; referenced everywhere by file name |
 | Projects | `registry/data/projects/*.md` | programmes (SSHOC-NL, Macroscope, PDI-SSH) and projects (`parent`); framing "CLARIAH in …", indicative only |
 | Work areas | `registry/data/themes/*.md` | cross-project topics derived from the SSH-RI tasks |
 | Core facilities | `registry/data/facilities/*.md` | `hosts` → organisations; category `thematic` / `generic` / `discovery` |
+| Labs (local nodes) | `registry/data/labs/*.md` | DH labs, centres, DCCs, RSE teams (Roadmap B2); `hosts`, `city`, `lat`/`lon` for the map, `facilities` they work with; page `/labs/` ("Labs near you"); not core facilities (no SLA) |
+| Stories | `src/content/stories/*.md` | interviews/portraits; `perspective` `using` / `building`; optional `video` (YouTube/Vimeo, click-to-load via `VideoEmbed.astro`); on the homepage once one exists |
 | People (Organisation page) | `registry/data/people/*.md` | `group`: `supervisory-board`, `management-board`, `european-coordination`, `coordination-team`, `former`; `honorific_prefix`/`given_name`/`family_name` (display via `personName()` in `src/lib/data.ts`); optional `orcid`; **no personal e-mail addresses anywhere on the site, only info@clariah.nl**; body = 1–3 plain-language sentences, no acronyms |
 | Fellows | `src/content/fellows/*.md` | see `_template.md` |
 | Newsletter archive | `src/data/newsletters.ts` | PDFs in `public/images/files/` |
@@ -80,8 +82,8 @@ The sidebar (upcoming CLARIAH events, partner events, latest news, newsletter/Li
 - News & Events: `/news/`, `/events/`, `/newsletter/` (subscribe form posts to clariah.email-provider.eu)
 - `/projects/` (programmes, PDI-SSH projects, work areas) and `/projects/<id>/`
 - `/fellows/`, `/funding/` (calls + how CLARIAH can help, support request via pre-filled e-mail)
-- `/facilities/` (core facilities), `/publications/`
-- About (right): `/about/`, `/about/organisation/`, `/about/strategy/`, `/about/partners/`
+- `/facilities/` (core facilities), `/labs/` (labs near you, map from `src/data/nl-map.ts`), `/publications/`, `/stories/`
+- About (right): `/about/`, `/about/organisation/`, `/about/strategy/` (values, principles, Roadmap themes), `/about/partners/`
 - `/privacy/` (site has no cookies/tracking; font is self-hosted via @fontsource)
 
 INEO is intentionally left out for now.

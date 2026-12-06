@@ -105,6 +105,29 @@ const facilities = defineCollection({
   }),
 });
 
+// Labs, DH centres and other local nodes: where researchers find support close by (Roadmap theme B2,
+// "a connected network of local nodes"). Not core facilities: no SLA; part of a faculty or institute.
+const labs = defineCollection({
+  loader: registry('labs'),
+  schema: fields({
+    name: z.string(),
+    short: z.string().optional(),
+    kind: z.enum(['lab', 'centre', 'dcc', 'rse-team']), // DH lab · DH centre · data competence centre · research software team
+    hosts: z.array(ref('organisations')).default([]),
+    city: z.string(),
+    lat: z.number(),
+    lon: z.number(),
+    summary: z.string(), // 1–2 sentences, plain language
+    offers: z.array(z.enum(['advice', 'software', 'training', 'data', 'digitisation', 'compute', 'community'])).default([]),
+    can_do: z.array(z.string()).default([]),
+    facilities: z.array(ref('facilities')).default([]), // CLARIAH core facilities the lab works with or supports
+    url: z.string().url(),
+    contact_url: z.string().url().optional(), // a contact page or role-based address page, never a personal e-mail
+    order: z.number().default(99),
+    ...lifecycle,
+  }),
+});
+
 const projects = defineCollection({
   loader: registry('projects'),
   schema: fields({
@@ -171,6 +194,29 @@ const events = defineCollection({
     image_alt: z.string().optional(),
     registration_url: z.string().url().optional(),
     website: z.string().url().optional(),
+    // Photos after the event (optional). Only photos of people who agreed to be photographed for publication.
+    photos: z.array(fields({ image: z.string(), alt: z.string().default(''), caption: z.string().optional() })).default([]),
+  }),
+});
+
+// Stories from the whole community: interviews and portraits of people who work with the infrastructure and of
+// people who build or coordinate it. Text, with optional video.
+const stories = defineCollection({
+  loader: md('stories'),
+  schema: fields({
+    title: z.string(),
+    date: z.coerce.date(),
+    description: z.string(), // teaser, 1–2 sentences
+    perspective: z.enum(['using', 'building']), // works WITH the infrastructure · builds or coordinates it
+    format: z.enum(['interview', 'portrait', 'video']).default('interview'),
+    person: z.string(), // who the story is about, e.g. "Jane Doe"
+    person_role: z.string().optional(), // e.g. "PhD candidate in media history, Utrecht University"
+    image: z.string().optional(),
+    image_alt: z.string().optional(),
+    video: z.string().url().optional(), // YouTube or Vimeo link; loaded only when the reader clicks play
+    facilities: z.array(ref('facilities')).default([]),
+    projects: z.array(ref('projects')).default([]),
+    author: z.string().optional(),
   }),
 });
 
@@ -233,4 +279,4 @@ const publications = defineCollection({
   }),
 });
 
-export const collections = { organisations, people, themes, facilities, projects, news, events, fellows, funding, publications };
+export const collections = { organisations, people, themes, facilities, labs, projects, news, events, stories, fellows, funding, publications };

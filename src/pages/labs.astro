@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { data, resolve } from '../lib/data';
+import { labLd } from '../lib/jsonld';
+import { url } from '../lib/base';
+import { site } from '../data/site';
+import { NL_PATH, NL_VIEWBOX, project } from '../data/nl-map';
+
+const d = await data();
+const labs = d.labs;
+
+const kindLabel: Record<string, string> = {
+  lab: 'Digital humanities lab', centre: 'Digital humanities centre', dcc: 'Data competence centre', 'rse-team': 'Research software team',
+};
+const offerLabel: Record<string, string> = {
+  advice: 'Advice', software: 'Research software', training: 'Training', data: 'Data services',
+  digitisation: 'Digitisation', compute: 'Computing', community: 'Community and events',
+};
+
+// One marker per city (several labs can share a city), placed at the average position.
+const cities = [...new Set(labs.map((l) => l.data.city))].map((city) => {
+  const here = labs.filter((l) => l.data.city === city);
+  const lat = here.reduce((s, l) => s + l.data.lat, 0) / here.length;
+  const lon = here.reduce((s, l) => s + l.data.lon, 0) / here.length;
+  const slug = city.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const pt = project(lat, lon);
+  // Labels near the coast go to the left of the marker, the others to the right.
+  return { city, slug, n: here.length, ...pt, left: lon < 4.7, ly: pt.y + 3, labs: here };
+});
+// Keep labels on the same side at least 10 units apart vertically.
+for (const side of [true, false]) {
+  const group = cities.filter((c) => c.left === side).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < group.length; i++) group[i].ly = Math.max(group[i].ly, group[i - 1].ly + 10);
+}
+---
+<BaseLayout title="Labs near you" description="Digital humanities labs and centres at Dutch universities and institutes, where researchers find support close by." sidebar={false}>
+  <JsonLd data={labs.map(labLd)} slot="head" />
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('resources/')}>Data, Tools &amp; Learn</a></nav>
+  <h1>Labs near you</h1>
+  <p class="lead">
+    Much digital humanities work happens close to the researcher: in labs and centres at universities and
+    institutes. They help with advice, training and research software, and know the way to the national
+    <a href={url('facilities/')}>core facilities</a>. CLARIAH connects these local nodes to each other and to the
+    national infrastructure.
+  </p>
+
+  <div class="layout">
+    <figure class="map">
+      <svg viewBox={NL_VIEWBOX} role="img" aria-labelledby="map-title">
+        <title id="map-title">Map of the Netherlands with the cities where the labs are</title>
+        <path d={NL_PATH} class="land" />
+        {cities.map((c) => (
+          <a href={`#${c.slug}`} aria-label={`${c.city}: ${c.n} ${c.n === 1 ? 'lab' : 'labs'}`}>
+            <circle cx={c.x} cy={c.y} r={c.n > 1 ? 7 : 5.5} class="dot" />
+            {c.n > 1 && <text x={c.x} y={c.y + 2.6} class="count">{c.n}</text>}
+            <text x={c.left ? c.x - 9 : c.x + 9} y={c.ly} class="city" text-anchor={c.left ? 'end' : 'start'}>{c.city}</text>
+          </a>
+        ))}
+      </svg>
+      <figcaption>{labs.length} labs and centres in {cities.length} cities</figcaption>
+    </figure>
+
+    <div class="list">
+      {cities.map((c) => (
+        <section id={c.slug} class="city-group">
+          <h2>{c.city}</h2>
+          {c.labs.map((l) => {
+            const hosts = resolve(d.maps.organisations, l.data.hosts);
+            const facs = resolve(d.maps.facilities, l.data.facilities);
+            return (
+              <article class="lab" id={l.id}>
+                <p class="kind">{kindLabel[l.data.kind]} · {hosts.map((h) => h.data.name).join(', ')}</p>
+                <h3><a href={l.data.url}>{l.data.name}</a>{l.data.short && <span class="short"> ({l.data.short})</span>}</h3>
+                <p>{l.data.summary}</p>
+                {l.data.can_do.length > 0 && <ul>{l.data.can_do.map((c) => <li>{c}</li>)}</ul>}
+                {l.data.offers.length > 0 && <p class="offers">{l.data.offers.map((o) => <span>{offerLabel[o]}</span>)}</p>}
+                {facs.length > 0 && (
+                  <p class="facs">Works with {facs.map((f, i) => <>{i > 0 && ', '}<a href={url(`facilities/${f.id}/`)}>{f.data.name}</a></>)}</p>
+                )}
+                <p class="links">
+                  <a href={l.data.url}>Website</a>
+                  {l.data.contact_url && <> · <a href={l.data.contact_url}>Contact</a></>}
+                </p>
+              </article>
+            );
+          })}
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <aside class="callout">
+    <h2>Core facilities and labs</h2>
+    <p>
+      <strong>Core facilities</strong> are national services that CLARIAH partners keep running for everyone, with
+      agreements on availability and support. <strong>Labs and centres</strong> are part of their university or
+      institute and work first of all for their own researchers and students; they are the place to start when you
+      want help nearby. Is your lab or centre missing? Let us know at
+      <a href={`mailto:${site.contactEmail}?subject=Labs%20near%20you`}>{site.contactEmail}</a>.
+    </p>
+  </aside>
+</BaseLayout>
+
+<style>
+  .layout { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 2rem; align-items: start; margin: 1.5rem 0 2rem; }
+  @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } .map { max-width: 320px; margin: 0 auto; } }
+  .map { margin: 0; position: sticky; top: 90px; background: var(--surface); border-radius: var(--radius); padding: 1rem; }
+  @media (max-width: 760px) { .map { position: static; } }
+  .map svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .land { fill: #dfe5fb; stroke: #b9c4ee; stroke-width: 0.8; }
+  .dot { fill: var(--blue); stroke: #fff; stroke-width: 1.5; }
+  .map a:hover .dot, .map a:focus .dot { fill: var(--navy); }
+  .count { fill: #fff; font-size: 7.5px; font-weight: 800; text-anchor: middle; pointer-events: none; }
+  .city { fill: var(--navy); font-size: 9px; font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+  .map figcaption { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 0.5rem; }
+  .city-group { scroll-margin-top: 90px; }
+  .city-group h2 { margin: 0 0 0.5rem; font-size: 1.15rem; border-bottom: 3px solid var(--blue); padding-bottom: 0.3rem; }
+  .city-group + .city-group { margin-top: 1.75rem; }
+  .lab { padding: 0.9rem 0 1rem; border-bottom: 1px solid var(--border); scroll-margin-top: 90px; }
+  .lab .kind { margin: 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+  .lab h3 { margin: 0.2rem 0 0.4rem; font-size: 1.1rem; }
+  .lab h3 a { color: var(--navy); text-decoration: none; }
+  .lab h3 a:hover { text-decoration: underline; }
+  .lab .short { color: var(--muted); font-weight: 600; }
+  .lab ul { margin: 0.4rem 0; padding-left: 1.1rem; }
+  .offers { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0; }
+  .offers span { background: var(--blue-soft); color: var(--navy); font-size: 0.78rem; font-weight: 600; padding: 0.1em 0.55em; border-radius: 4px; }
+  .facs, .links { margin: 0.3rem 0 0; font-size: 0.92rem; }
+</style>

@@ -7,6 +7,8 @@ export type Person = CollectionEntry<'people'>;
 export type Project = CollectionEntry<'projects'>;
 export type Theme = CollectionEntry<'themes'>;
 export type Facility = CollectionEntry<'facilities'>;
+export type Lab = CollectionEntry<'labs'>;
+export type Story = CollectionEntry<'stories'>;
 
 type Ref = { id: string };
 const byOrder = <T extends { data: { order?: number } }>(a: T, b: T) => (a.data.order ?? 99) - (b.data.order ?? 99);
@@ -14,14 +16,16 @@ const byOrder = <T extends { data: { order?: number } }>(a: T, b: T) => (a.data.
 let cache: Awaited<ReturnType<typeof load>> | undefined;
 
 async function load() {
-  let [organisations, people, projects, themes, facilities, news, events, funding] = await Promise.all([
+  let [organisations, people, projects, themes, facilities, labs, news, events, stories, funding] = await Promise.all([
     getCollection('organisations'),
     getCollection('people'),
     getCollection('projects'),
     getCollection('themes'),
     getCollection('facilities'),
+    getCollection('labs'),
     getCollection('news'),
     getCollection('events'),
+    getCollection('stories'),
     getCollection('funding'),
   ]);
   // Lifecycle: drafts and retired entries are not published.
@@ -29,11 +33,14 @@ async function load() {
   projects = live(projects);
   themes = live(themes);
   facilities = live(facilities);
+  labs = live(labs);
   organisations.sort(byOrder);
   people.sort(byOrder);
   projects.sort((a, b) => (a.data.kind === 'programme' ? 0 : 1) - (b.data.kind === 'programme' ? 0 : 1) || byOrder(a, b));
   themes.sort(byOrder);
   facilities.sort(byOrder);
+  labs.sort(byOrder);
+  stories.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
   news.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
   events.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
@@ -44,8 +51,9 @@ async function load() {
     projects: index(projects),
     themes: index(themes),
     facilities: index(facilities),
+    labs: index(labs),
   };
-  return { organisations, people, projects, themes, facilities, news, events, funding, maps };
+  return { organisations, people, projects, themes, facilities, labs, news, events, stories, funding, maps };
 }
 
 export async function data() {

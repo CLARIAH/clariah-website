@@ -157,6 +157,35 @@ Existing fields, plus `projects: ref[] → projects`, and `organiser_org: ref �
 
 Existing fields, plus `organisation: ref → organisations` and `orcid`.
 
+### labs (`labs/*.md`, registry) → `ResearchOrganization`
+
+Labs, DH centres, data competence centres and research software teams where researchers find support close by
+(Roadmap theme B2, "a connected network of local nodes"). Not core facilities: no SLA, part of a faculty or institute.
+
+| Field | Type | schema.org | Notes |
+|---|---|---|---|
+| `name`, `short` | string | `name`, `alternateName` | |
+| `kind` | `lab` · `centre` · `dcc` · `rse-team` | `additionalType` | |
+| `hosts` | ref[] → organisations | `parentOrganization` | |
+| `city`, `lat`, `lon` | string, number | `location` (`PostalAddress`, `GeoCoordinates`) | map on `/labs/` |
+| `summary`, `can_do` | string, string[] | `description`, `knowsAbout` | |
+| `offers` | `advice` · `software` · `training` · `data` · `digitisation` · `compute` · `community` | `makesOffer` | |
+| `facilities` | ref[] → facilities | `mentions` | shown as "Help nearby" on the facility page |
+| `url`, `contact_url` | URL | `url` | contact page, never a personal e-mail |
+| lifecycle | | | as for facilities |
+
+### stories (`stories/*.md`) → `Article`
+
+Interviews and portraits from the community. `perspective`: `using` (works with the infrastructure) or `building`
+(builds or coordinates it) → `genre`; `format`: interview · portrait · video; `person`, `person_role` → `about`
+(`Person`); `video` (YouTube/Vimeo) → `video` (`VideoObject`), loaded only on click; `facilities` → `mentions`;
+`projects` → `about`.
+
+### events: photos afterwards
+
+`photos`: list of `{ image, alt, caption }`, shown under the event and added to its `image` in JSON-LD. Only photos of
+people who agreed to publication.
+
 ### funding (`funding/*.md`) → `Grant`
 
 Existing fields, plus `funder_org: ref → organisations` (where the funder is in the organisations collection).

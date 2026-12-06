@@ -10,7 +10,7 @@
 // Usage: npm run registry:schemas   (runs astro sync first)
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const COLLECTIONS = ['organisations', 'people', 'projects', 'themes', 'facilities'];
+const COLLECTIONS = ['organisations', 'people', 'projects', 'themes', 'facilities', 'labs'];
 const config = readFileSync('src/content.config.ts', 'utf8');
 
 // field -> referenced collection, per collection, read from the Zod source

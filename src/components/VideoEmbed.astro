@@ -1,0 +1,63 @@
+---
+// A YouTube or Vimeo video that loads only when the reader clicks play, so the page sets no third-party cookies
+// and makes no requests to the video platform before that (youtube-nocookie / Vimeo with dnt=1).
+import { url as withBase } from '../lib/base';
+interface Props { src: string; title: string; poster?: string; }
+const { src, title, poster } = Astro.props;
+
+function embed(u: string): { url: string; platform: string } | undefined {
+  const yt = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  if (yt) return { url: `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0`, platform: 'YouTube' };
+  const vm = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vm) return { url: `https://player.vimeo.com/video/${vm[1]}?autoplay=1&dnt=1`, platform: 'Vimeo' };
+  return undefined;
+}
+const e = embed(src);
+---
+{e ? (
+  <div class="video" data-embed={e.url} data-title={title}>
+    {poster && <img src={withBase(poster)} alt="" loading="lazy" />}
+    <button type="button" class="play">
+      <span class="icon" aria-hidden="true">▶</span>
+      <span>Play video <span class="note">(loads from {e.platform})</span></span>
+    </button>
+  </div>
+) : (
+  <p><a href={src}>Watch the video</a></p>
+)}
+
+<script is:inline>
+  document.querySelectorAll('.video[data-embed]').forEach(function (box) {
+    var btn = box.querySelector('.play');
+    if (!btn || btn.dataset.ready) return;
+    btn.dataset.ready = '1';
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = box.dataset.embed;
+      f.title = box.dataset.title;
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      box.innerHTML = '';
+      box.appendChild(f);
+    });
+  });
+</script>
+
+<style>
+  .video {
+    position: relative; aspect-ratio: 16 / 9; background: var(--navy); border-radius: var(--radius); overflow: hidden;
+    margin: 0 0 2rem;
+  }
+  .video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.75; }
+  .video :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .play {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+    background: none; border: 0; color: #fff; font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer;
+  }
+  .play .icon {
+    display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--blue);
+    font-size: 1.3rem; padding-left: 0.2rem;
+  }
+  .play:hover .icon, .play:focus-visible .icon { background: var(--accent, var(--blue)); }
+  .play .note { display: block; font-weight: 400; font-size: 0.8rem; opacity: 0.85; }
+</style>

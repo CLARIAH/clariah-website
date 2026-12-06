@@ -15,11 +15,13 @@ export const GET: APIRoute = async () => {
   [
     ['About CLARIAH', 'about/', 'what CLARIAH-NL is and does, history and European context'],
     ['Organisation', 'about/organisation/', 'boards, European coordination, coordination team, contact'],
-    ['Strategic agenda', 'about/strategy/', 'Roadmap 2027–2032, SSHOC-NL, Macroscope'],
+    ['Strategic agenda', 'about/strategy/', 'values, principles and themes of the Roadmap 2027–2032'],
     ['Partners', 'about/partners/', 'partner organisations and networks'],
     ['Core facilities', 'facilities/', 'services such as the Media Suite, SANE and Delpher, and what researchers can do with them'],
+    ['Labs and local support', 'labs/', 'digital humanities labs and centres at universities and institutes where researchers find support close by'],
     ['Projects', 'projects/', 'CLARIAH in SSHOC-NL, in the Macroscope and in PDI-SSH projects; work areas'],
-    ['Publications', 'publications/', 'research using CLARIAH'],
+    ['Publications', 'publications/', 'publications about the infrastructure and research enabled by it, with provenance'],
+    ['Stories', 'stories/', 'interviews and portraits from the CLARIAH community'],
     ['Events', 'events/', 'CLARIAH and partner events'],
     ['News', 'news/', 'news items'],
     ['Fellowships', 'fellows/', 'CLARIAH Fellowships for research and teaching'],
@@ -30,6 +32,10 @@ export const GET: APIRoute = async () => {
   d.projects.forEach((p) => L.push(`- [${p.data.acronym ?? p.data.title}](${abs(`projects/${p.id}/`)}): ${p.data.summary}`));
   L.push('', '## Core facilities', '');
   d.facilities.forEach((f) => L.push(`- [${f.data.name}](${f.data.url}): ${f.data.summary}`));
+  if (d.labs.length) {
+    L.push('', '## Labs and local support', '');
+    d.labs.forEach((l) => L.push(`- [${l.data.name}${l.data.short ? ` (${l.data.short})` : ''}](${l.data.url}), ${l.data.city}: ${l.data.summary}`));
+  }
   L.push('', '## Structured data (schema.org JSON-LD)', '');
   collections.forEach((c) => L.push(`- [${c}](${abs(`api/${c}.json`)})`));
   if (site.mcpUrl) L.push('', '## MCP server', '', `- [CLARIAH MCP (read-only, Streamable HTTP)](${site.mcpUrl}): tools to search facilities, projects, events, news, funding calls, people and publications. How to connect: ${abs('ai/')}`);

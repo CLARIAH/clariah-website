@@ -24,6 +24,7 @@ const pubs = await publications();
 const facPubs = pubs.items.filter((p) => p.facilities?.includes(item.id));
 const facList = pubs.sources.lists.find((l) => l.facility === item.id);
 const facChecked = facPubs.filter((p) => p.status === 'verified').length;
+const facLabs = d.labs.filter((l) => l.data.facilities.some((r) => r.id === item.id));
 
 // The profile is authoritative where it exists; otherwise the website's own entry.
 const description = profile?.description ?? f.summary;
@@ -141,6 +142,14 @@ const wfClass = (s?: string) => (s === 'Fully supported' ? 'ok' : s === 'Partial
           ))}</dd></div>
         )}
       </dl>
+    </section>
+  )}
+
+  {facLabs.length > 0 && (
+    <section>
+      <h2>Help nearby</h2>
+      <p>These labs and centres work with {f.name} and can help you get started:</p>
+      <ul>{facLabs.map((l) => <li><a href={url(`labs/#${l.id}`)}>{l.data.name}</a> <span class="muted">({l.data.city})</span></li>)}</ul>
     </section>
   )}
 

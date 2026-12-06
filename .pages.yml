@@ -14,6 +14,16 @@ media:
     input: public/images/events
     output: /images/events
     rename: safe
+  - name: stories
+    label: Story images
+    input: public/images/stories
+    output: /images/stories
+    rename: safe
+  - name: events-photos
+    label: Event photos
+    input: public/images/events/photos
+    output: /images/events/photos
+    rename: safe
   - name: files
     label: Documents
     input: public/images/files
@@ -48,6 +58,45 @@ content:
       - { name: tags, label: Tags, type: string, list: true }
       - { name: linkedin_text, label: LinkedIn text, type: text }
       - { name: body, label: Text, type: rich-text, options: { media: news } }
+
+  # ───────────────────────────── Stories ─────────────────────────────
+  # Interviews and portraits from the whole community. Ask for consent for the text and photos before publishing.
+  - name: stories
+    label: Stories
+    icon: Mic01
+    type: collection
+    path: src/content/stories
+    format: yaml-frontmatter
+    exclude: [_template.md]
+    filename: '{title}.md'
+    view:
+      fields: [title, person, date, perspective]
+      primary: title
+      sort: [date, title]
+      search: [title, person]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true, description: 'Short and inviting, for example a quote' }
+      - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: description, label: Teaser, type: text, required: true, description: One or two sentences for the overview }
+      - name: perspective
+        label: Perspective
+        type: select
+        required: true
+        options: { values: [{ value: using, label: Works with the infrastructure }, { value: building, label: Builds or coordinates the infrastructure }] }
+      - name: format
+        label: Format
+        type: select
+        options: { values: [interview, portrait, video] }
+      - { name: person, label: Who, type: string, required: true, description: 'Name of the person the story is about' }
+      - { name: person_role, label: Role, type: string, description: 'e.g. PhD candidate in media history, Utrecht University' }
+      - { name: image, label: Photo, type: image, options: { media: stories }, description: 'Portrait or photo, at most 1600 px wide; with consent' }
+      - { name: image_alt, label: Photo description, type: string, description: What is in the photo (for screen readers) }
+      - { name: video, label: Video link, type: string, description: 'Optional: YouTube or Vimeo. It only loads when a reader clicks play (no cookies before that).' }
+      - { name: facilities, label: Core facilities in this story, type: string, list: true, description: 'Facility ids, e.g. media-suite, sane' }
+      - *projects
+      - { name: author, label: Interviewer or author, type: string }
+      - { name: body, label: Text, type: rich-text, options: { media: stories } }
 
   # ───────────────────────────── Events ─────────────────────────────
   - name: events
@@ -92,6 +141,15 @@ content:
       - { name: image_alt, label: Image description, type: string }
       - { name: registration_url, label: Registration link, type: string, description: Shows a Register button }
       - { name: website, label: Event website, type: string }
+      - name: photos
+        label: Photos afterwards
+        type: object
+        list: true
+        description: 'Optional, after the event. Only photos of people who agreed to be photographed for publication.'
+        fields:
+          - { name: image, label: Photo, type: image, required: true, options: { media: events-photos } }
+          - { name: alt, label: Photo description, type: string, description: What is in the photo (for screen readers) }
+          - { name: caption, label: Caption, type: string }
       - { name: body, label: Description and programme, type: rich-text, options: { media: events } }
 
   # ───────────────────────────── Funding calls ─────────────────────────────

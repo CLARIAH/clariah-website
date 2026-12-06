@@ -25,6 +25,7 @@ export const nav: NavGroup[] = [
     items: [
       { label: 'Overview', href: 'resources/', description: 'What CLARIAH offers and where to find it' },
       { label: 'Core facilities', href: 'facilities/', description: 'Media Suite, SANE, Delpher and more' },
+      { label: 'Labs near you', href: 'labs/', description: 'Digital humanities labs and centres for local support' },
       { label: 'Education', href: 'learn/', description: 'Teaching with CLARIAH' },
       { label: 'Summer School', href: 'learn/summer-school/' },
       { label: 'Documents', href: 'resources/#documents', description: 'CLARIAH-NL reports on Zenodo' },
@@ -45,6 +46,7 @@ export const nav: NavGroup[] = [
     label: 'News & Events',
     items: [
       { label: 'News', href: 'news/' },
+      { label: 'Stories', href: 'stories/', description: 'Interviews from the CLARIAH community' },
       { label: 'Events', href: 'events/' },
       { label: 'Newsletter', href: 'newsletter/' },
     ],

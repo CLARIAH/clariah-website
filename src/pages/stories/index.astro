@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import { data } from '../../lib/data';
+import { storyPerspective } from '../../lib/jsonld';
+import { site } from '../../data/site';
+
+const { stories } = await data();
+const perspectives = ['using', 'building'] as const;
+const intro: Record<string, string> = {
+  using: 'Researchers, lecturers and students on what they do with CLARIAH data and tools.',
+  building: 'The people who build, run and coordinate the infrastructure, and why.',
+};
+---
+<BaseLayout title="Stories" description="Interviews and portraits from the CLARIAH community: people who work with the infrastructure, and people who build it.">
+  <h1>Stories</h1>
+  <p class="lead">
+    CLARIAH is people. Here they tell their story: researchers who work with the infrastructure, and the people
+    who build and coordinate it.
+  </p>
+
+  {stories.length === 0 ? (
+    <section class="callout empty">
+      <h2>The first stories are on their way</h2>
+      <p>
+        Interviews with people from across the community: for example a researcher who found new sources through
+        a CLARIAH facility, a developer who keeps a core facility running, or a lecturer who teaches with CLARIAH
+        data. In text, and sometimes on video.
+      </p>
+      <p>
+        Do you have a story to tell, or know someone who does? Write to
+        <a href={`mailto:${site.contactEmail}?subject=A%20story%20for%20the%20CLARIAH%20website`}>{site.contactEmail}</a>.
+      </p>
+    </section>
+  ) : (
+    perspectives.map((p) => {
+      const list = stories.filter((s) => s.data.perspective === p);
+      return list.length > 0 && (
+        <section>
+          <h2>{storyPerspective[p]}</h2>
+          <p class="sub">{intro[p]}</p>
+          <div class="cards">{list.map((s) => <StoryCard item={s} />)}</div>
+        </section>
+      );
+    })
+  )}
+</BaseLayout>
+
+<style>
+  .sub { color: var(--muted); margin-top: -0.4rem; }
+  .empty { margin-top: 2rem; }
+  .empty h2 { margin-top: 0; }
+</style>

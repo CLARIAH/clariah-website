@@ -50,6 +50,7 @@ export const personId = (id: string) => pid(`about/organisation/#${id}`);
 export const projectId = (id: string) => pid(`projects/${id}/`);
 export const themeId = (id: string) => pid(`projects/#${id}`);
 export const facilityId = (id: string) => pid(`facilities/#${id}`);
+export const labId = (id: string) => pid(`labs/#${id}`);
 const ymdOpt = (d?: Date) => (d ? d.toISOString().slice(0, 10) : undefined);
 const role = (roleName: string, id: string) => ({ '@type': 'OrganizationRole', roleName, member: { '@id': id } });
 
@@ -235,13 +236,64 @@ export function eventLd(e: CollectionEntry<'events'>) {
       : d.organiser_org
         ? { '@id': orgId(d.organiser_org.id) }
         : d.organiser_name ? { '@type': 'Organization', name: d.organiser_name } : undefined,
-    image: d.image ? abs(d.image) : undefined,
+    image: [d.image, ...d.photos.map((p) => p.image)].filter((x): x is string => !!x).map((x) => abs(x)),
     url: abs(`events/${e.id}/`),
     offers: d.registration_url ? { '@type': 'Offer', url: d.registration_url } : undefined,
     about: d.projects.map((r) => ({ '@id': projectId(r.id) })),
     keywords: d.categories,
     audience: { '@type': 'Audience', audienceType: [{ public: 'Open to all', invitation: 'By invitation', internal: 'Internal' }[d.audience], d.audience_note].filter(Boolean).join(': ') },
     subjectOf: pageText(abs(`events/${e.id}/`), e.body),
+  });
+}
+
+const labKind: Record<string, string> = {
+  lab: 'Digital humanities lab', centre: 'Digital humanities centre', dcc: 'Data competence centre', 'rse-team': 'Research software team',
+};
+
+/** A lab or local node: part of its host institution, connected to CLARIAH (Roadmap theme B2). */
+export function labLd(l: CollectionEntry<'labs'>) {
+  const d = l.data;
+  return clean({
+    '@type': 'ResearchOrganization',
+    '@id': labId(l.id),
+    additionalType: labKind[d.kind],
+    name: d.name,
+    alternateName: d.short,
+    description: d.summary,
+    url: d.url,
+    parentOrganization: d.hosts.map((r) => ({ '@id': orgId(r.id) })),
+    memberOf: { '@id': CLARIAH_ID },
+    location: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: d.city, addressCountry: 'NL' }, geo: { '@type': 'GeoCoordinates', latitude: d.lat, longitude: d.lon } },
+    knowsAbout: d.can_do,
+    makesOffer: d.offers.map((o) => ({ '@type': 'Offer', name: o })),
+    mentions: d.facilities.map((r) => ({ '@id': facilityId(r.id) })),
+    dateModified: ymdOpt(d.last_reviewed),
+    mainEntityOfPage: abs(`labs/#${l.id}`),
+  });
+}
+
+export const storyPerspective: Record<string, string> = {
+  using: 'Working with the infrastructure',
+  building: 'Building the infrastructure',
+};
+
+export function storyLd(n: CollectionEntry<'stories'>) {
+  const d = n.data;
+  return clean({
+    '@type': 'Article',
+    '@id': pid(`stories/${n.id}/`),
+    headline: d.title,
+    description: d.description,
+    genre: `${d.format} · ${storyPerspective[d.perspective]}`,
+    datePublished: ymd(d.date),
+    author: d.author ? { '@type': 'Person', name: d.author } : { '@id': CLARIAH_ID },
+    publisher: { '@id': CLARIAH_ID },
+    about: [{ '@type': 'Person', name: d.person, jobTitle: d.person_role }, ...d.projects.map((r) => ({ '@id': projectId(r.id) }))],
+    mentions: d.facilities.map((r) => ({ '@id': facilityId(r.id) })),
+    image: d.image ? abs(d.image) : undefined,
+    video: d.video ? { '@type': 'VideoObject', name: d.title, embedUrl: d.video, description: d.description, uploadDate: ymd(d.date), thumbnailUrl: d.image ? abs(d.image) : undefined } : undefined,
+    url: abs(`stories/${n.id}/`),
+    articleBody: bodyText(n.body),
   });
 }
 
