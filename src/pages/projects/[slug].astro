@@ -52,7 +52,9 @@ const ld = await projectLd(item);
     {funder && <div><dt>Funder</dt><dd>{orgLabel(funder)}{p.scheme && <span class="muted"> · {p.scheme}</span>}</dd></div>}
     {p.start && <div><dt>Period</dt><dd>{p.start}–{p.end ?? ''}</dd></div>}
     {withOrgs.length > 0 && <div><dt>Together with</dt><dd>{withOrgs.map((o, i) => <>{i > 0 && ', '}<a href={o.data.url}>{orgLabel(o)}</a></>)}</dd></div>}
-    {p.grant_id && <div><dt>Grant</dt><dd>NWO {p.grant_id}</dd></div>}
+    {(p.grant_id || p.grant_doi) && <div><dt>Grant</dt><dd>{p.grant_doi
+      ? <a href={`https://doi.org/${p.grant_doi}`}>{funder?.data.short ?? ''} {p.grant_id ?? p.grant_doi}</a>
+      : <>{funder?.data.short ?? ''} {p.grant_id}</>}</dd></div>}
     {p.website && <div><dt>Website</dt><dd><a href={p.website}>{new URL(p.website).hostname.replace(/^www\./, '')}</a></dd></div>}
   </dl>
 

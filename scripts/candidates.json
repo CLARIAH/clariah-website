@@ -30,7 +30,7 @@
   "doi": "10.5281/zenodo.20715476",
   "url": "https://doi.org/10.5281/zenodo.20715476",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7164896293",
   "source": "OpenAlex",
   "tier": "T1"
@@ -210,7 +210,7 @@
   "doi": "10.5281/zenodo.23369647",
   "url": "https://doi.org/10.5281/zenodo.23369647",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7221772541",
   "source": "OpenAlex",
   "tier": "T3"
@@ -318,7 +318,7 @@
   "doi": "10.5281/zenodo.23078238",
   "url": "https://doi.org/10.5281/zenodo.23078238",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7215067653",
   "source": "OpenAlex",
   "tier": "T1"
@@ -426,7 +426,7 @@
   "doi": "10.5281/zenodo.18301756",
   "url": "https://doi.org/10.5281/zenodo.18301756",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7124748457",
   "source": "OpenAlex",
   "tier": "T3"
@@ -510,7 +510,7 @@
   "doi": "10.5281/zenodo.20310789",
   "url": "https://doi.org/10.5281/zenodo.20310789",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7161777343",
   "source": "OpenAlex",
   "tier": "T3"
@@ -558,7 +558,7 @@
   "doi": "10.5281/zenodo.18877439",
   "url": "https://doi.org/10.5281/zenodo.18877439",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7133996730",
   "source": "OpenAlex",
   "tier": "T3"
@@ -582,7 +582,7 @@
   "doi": "10.5281/zenodo.19094662",
   "url": "https://doi.org/10.5281/zenodo.19094662",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7139133215",
   "source": "OpenAlex",
   "tier": "T3"
@@ -594,7 +594,7 @@
   "doi": "10.5281/zenodo.20702278",
   "url": "https://doi.org/10.5281/zenodo.20702278",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7164815817",
   "source": "OpenAlex",
   "tier": "T1"
@@ -654,7 +654,7 @@
   "doi": "10.5281/zenodo.19566189",
   "url": "https://doi.org/10.5281/zenodo.19566189",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7154275218",
   "source": "OpenAlex",
   "tier": "T1"
@@ -786,7 +786,7 @@
   "doi": "10.5281/zenodo.20697919",
   "url": "https://doi.org/10.5281/zenodo.20697919",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7164850242",
   "source": "OpenAlex",
   "tier": "T1"
@@ -798,7 +798,7 @@
   "doi": "10.5281/zenodo.20727709",
   "url": "https://doi.org/10.5281/zenodo.20727709",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7165048403",
   "source": "OpenAlex",
   "tier": "T1"
@@ -870,7 +870,7 @@
   "doi": "10.5281/zenodo.18667842",
   "url": "https://doi.org/10.5281/zenodo.18667842",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7129429894",
   "source": "OpenAlex",
   "tier": "T1"
@@ -954,7 +954,7 @@
   "doi": "10.5281/zenodo.18839301",
   "url": "https://doi.org/10.5281/zenodo.18839301",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7133195476",
   "source": "OpenAlex",
   "tier": "T1"
@@ -990,7 +990,7 @@
   "doi": "10.5281/zenodo.20918079",
   "url": "https://doi.org/10.5281/zenodo.20918079",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7166158219",
   "source": "OpenAlex",
   "tier": "T3"
@@ -1002,7 +1002,7 @@
   "doi": "10.5281/zenodo.18412224",
   "url": "https://doi.org/10.5281/zenodo.18412224",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7126089980",
   "source": "OpenAlex",
   "tier": "T3"
@@ -1038,7 +1038,7 @@
   "doi": "10.5281/zenodo.20729250",
   "url": "https://doi.org/10.5281/zenodo.20729250",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7164994929",
   "source": "OpenAlex",
   "tier": "T1"
@@ -1086,7 +1086,7 @@
   "doi": "10.5281/zenodo.20036481",
   "url": "https://doi.org/10.5281/zenodo.20036481",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7160283319",
   "source": "OpenAlex",
   "tier": "T3"
@@ -1134,7 +1134,7 @@
   "doi": "10.5281/zenodo.23077945",
   "url": "https://doi.org/10.5281/zenodo.23077945",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7215027340",
   "source": "OpenAlex",
   "tier": "T3"
@@ -1206,7 +1206,7 @@
   "doi": "10.5281/zenodo.18851373",
   "url": "https://doi.org/10.5281/zenodo.18851373",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7133349100",
   "source": "OpenAlex",
   "tier": "T1"
@@ -1225,12 +1225,12 @@
  },
  {
   "title": "Islandora Introduction: Core Features and Beyond",
-  "authors": "Vlastimil Krejčíř, Illyria Brejchová, Alžbeta Strakošová, Adler, Jan",
+  "authors": "Vlastimil Krejčíř, Illyria Brejchová, Alžbeta Strakošová, Jan Adler",
   "year": 2026,
   "doi": "10.5281/zenodo.20789126",
   "url": "https://doi.org/10.5281/zenodo.20789126",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7165478892",
   "source": "OpenAlex",
   "tier": "T3"
@@ -1254,7 +1254,7 @@
   "doi": "10.5281/zenodo.22144456",
   "url": "https://doi.org/10.5281/zenodo.22144456",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7208739334",
   "source": "OpenAlex",
   "tier": "T3"
@@ -1290,10 +1290,22 @@
   "doi": "10.5281/zenodo.24502146",
   "url": "https://doi.org/10.5281/zenodo.24502146",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7239408230",
   "source": "OpenAlex",
   "tier": "T1"
+ },
+ {
+  "title": "Koloniale koekenstad: de collectie ‘Koloniaal Congo, Rwanda en Burundi’ in de Erfgoedbibliotheek Hendrik Conscience",
+  "authors": "M. de Bont, Casper Van Waesberghe",
+  "year": 2026,
+  "doi": "",
+  "url": "https://hdl.handle.net/10067/2277130151162165141",
+  "venue": "Institutional Repository University of Antwerp (University of Antwerp)",
+  "type": "book-chapter",
+  "openalex": "https://openalex.org/W7240110626",
+  "source": "OpenAlex",
+  "tier": "T3"
  },
  {
   "title": "La biblioteca com a partner estratègic en la recerca digital : definició de serveis i perfil competencial del bibliotecari/ària d’enllaç a les Humanitats Digitals",
@@ -1326,7 +1338,7 @@
   "doi": "10.5281/zenodo.20797533",
   "url": "https://doi.org/10.5281/zenodo.20797533",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7165655321",
   "source": "OpenAlex",
   "tier": "T3"
@@ -1374,7 +1386,7 @@
   "doi": "10.5281/zenodo.20528055",
   "url": "https://doi.org/10.5281/zenodo.20528055",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7208732916",
   "source": "OpenAlex",
   "tier": "T3"
@@ -1410,7 +1422,7 @@
   "doi": "10.5281/zenodo.21277765",
   "url": "https://doi.org/10.5281/zenodo.21277765",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7167819042",
   "source": "OpenAlex",
   "tier": "T3"
@@ -1434,7 +1446,7 @@
   "doi": "10.5281/zenodo.22709593",
   "url": "https://doi.org/10.5281/zenodo.22709593",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7212628823",
   "source": "OpenAlex",
   "tier": "T3"
@@ -1472,6 +1484,18 @@
   "venue": "Transactions of the Association for Computational Linguistics",
   "type": "article",
   "openalex": "https://openalex.org/W7125477356",
+  "source": "OpenAlex",
+  "tier": "T3"
+ },
+ {
+  "title": "Multiword expressions in Natural Language Processing: Current trends and challenges",
+  "authors": "Verginica Barbu Mititelu, Voula Giouli",
+  "year": 2026,
+  "doi": "10.5281/zenodo.21276754",
+  "url": "https://doi.org/10.5281/zenodo.21276754",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "type": "book",
+  "openalex": "https://openalex.org/W7203865548",
   "source": "OpenAlex",
   "tier": "T3"
  },
@@ -1524,13 +1548,25 @@
   "tier": "T3"
  },
  {
+  "title": "ODISSEI Annual Plan 2027",
+  "authors": "Tom Emery, Theodora Canciu, Daniel Leonard Oberski, Kasia Karpińska, ODISSEI Coordination Team",
+  "year": 2026,
+  "doi": "10.5281/zenodo.24776301",
+  "url": "https://doi.org/10.5281/zenodo.24776301",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "type": "report",
+  "openalex": "https://openalex.org/W7242507409",
+  "source": "OpenAlex",
+  "tier": "T3"
+ },
+ {
   "title": "Olympos. Staging of Ancient drama",
   "authors": "Eliška Šolcová",
   "year": 2026,
   "doi": "10.5281/zenodo.24164769",
   "url": "https://doi.org/10.5281/zenodo.24164769",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7225861280",
   "source": "OpenAlex",
   "tier": "T3"
@@ -1554,7 +1590,7 @@
   "doi": "10.5281/zenodo.24686341",
   "url": "https://doi.org/10.5281/zenodo.24686341",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7241673905",
   "source": "OpenAlex",
   "tier": "T3"
@@ -1572,13 +1608,25 @@
   "tier": "T3"
  },
  {
+  "title": "OPEN SCIENCE II",
+  "authors": "Ján Tuček, Kateřina Zvoníková",
+  "year": 2026,
+  "doi": "10.5281/zenodo.18985638",
+  "url": "https://doi.org/10.5281/zenodo.18985638",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "type": "other",
+  "openalex": "https://openalex.org/W7135138118",
+  "source": "OpenAlex",
+  "tier": "T3"
+ },
+ {
   "title": "Open Tool Registries with Wikidata",
   "authors": "Till Grallert",
   "year": 2026,
   "doi": "10.5281/zenodo.20271580",
   "url": "https://doi.org/10.5281/zenodo.20271580",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7161570926",
   "source": "OpenAlex",
   "tier": "T3"
@@ -1722,7 +1770,7 @@
   "doi": "10.5281/zenodo.20716129",
   "url": "https://doi.org/10.5281/zenodo.20716129",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7164908693",
   "source": "OpenAlex",
   "tier": "T1"
@@ -1746,7 +1794,7 @@
   "doi": "10.5281/zenodo.19018580",
   "url": "https://doi.org/10.5281/zenodo.19018580",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7135409653",
   "source": "OpenAlex",
   "tier": "T1"
@@ -1806,7 +1854,7 @@
   "doi": "10.5281/zenodo.21641168",
   "url": "https://doi.org/10.5281/zenodo.21641168",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7171485194",
   "source": "OpenAlex",
   "tier": "T1"
@@ -1986,7 +2034,7 @@
   "doi": "10.5281/zenodo.20717442",
   "url": "https://doi.org/10.5281/zenodo.20717442",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7165057018",
   "source": "OpenAlex",
   "tier": "T1"
@@ -2202,7 +2250,7 @@
   "doi": "10.5281/zenodo.20737677",
   "url": "https://doi.org/10.5281/zenodo.20737677",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7165659445",
   "source": "OpenAlex",
   "tier": "T1"
@@ -2454,7 +2502,7 @@
   "doi": "10.5281/zenodo.17828842",
   "url": "https://doi.org/10.5281/zenodo.17828842",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7109165769",
   "source": "OpenAlex",
   "tier": "T1"
@@ -2466,7 +2514,7 @@
   "doi": "10.5281/zenodo.18876412",
   "url": "https://doi.org/10.5281/zenodo.18876412",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7133851642",
   "source": "OpenAlex",
   "tier": "T1"
@@ -2748,6 +2796,18 @@
   "tier": "T3"
  },
  {
+  "title": "Automatic Processing of the Natural Russian Language (NRL) with Bunyatova's UniTag and Its Transformation into the Artificial Language Fabuche@ru",
+  "authors": "Bunyatova, Fatma knanim",
+  "year": 2025,
+  "doi": "10.5281/zenodo.17413518",
+  "url": "https://doi.org/10.5281/zenodo.17413518",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "type": "article",
+  "openalex": "https://openalex.org/W7106126673",
+  "source": "OpenAlex",
+  "tier": "T3"
+ },
+ {
   "title": "Automatická morfologická disambiguace korpusů řady SYN: spolupráce lingvistické introspekce a strojového učení",
   "authors": "Vladimír Petkevič, Tomáš Jelínek",
   "year": 2025,
@@ -2916,6 +2976,30 @@
   "tier": "T3"
  },
  {
+  "title": "D4.1 Initial list of community established metrics good practices for evaluating the quality of software as well as established training platforms recognition activities in the science clusters.",
+  "authors": "Tassos Stavropoulos, Stefania Amodeo, Fotis E Psomopoulos, Nikolaos Pechlivanis, Aspasia Orfanou, Elena Bakoglidou et al.",
+  "year": 2025,
+  "doi": "10.5281/zenodo.14978384",
+  "url": "https://doi.org/10.5281/zenodo.14978384",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "type": "report",
+  "openalex": "https://openalex.org/W7234801649",
+  "source": "OpenAlex",
+  "tier": "T3"
+ },
+ {
+  "title": "D6.3 Dissemination and Exploitation (D&E) Plan",
+  "authors": "Elena Bakoglidou, Nikolaos Pechlivanis, Aspasia Orfanou, Fotis E Psomopoulos, Sanje Antona Fenkart, F. Diblen et al.",
+  "year": 2025,
+  "doi": "10.5281/zenodo.14978739",
+  "url": "https://doi.org/10.5281/zenodo.14978739",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "type": "report",
+  "openalex": "https://openalex.org/W7235280982",
+  "source": "OpenAlex",
+  "tier": "T3"
+ },
+ {
   "title": "DARIAH-EU Annual Report 2024",
   "authors": "Digital Research Infrastructure for the Arts and Humanities",
   "year": 2025,
@@ -2924,6 +3008,18 @@
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
   "type": "article",
   "openalex": "https://openalex.org/W7133320082",
+  "source": "OpenAlex",
+  "tier": "T3"
+ },
+ {
+  "title": "DARIAH-FI - Educational resource development",
+  "authors": "Sanna Kumpulainen, Anna Sendra, Inés Matres",
+  "year": 2025,
+  "doi": "10.5281/zenodo.17696183",
+  "url": "https://doi.org/10.5281/zenodo.17696183",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "type": "report",
+  "openalex": "https://openalex.org/W7106506360",
   "source": "OpenAlex",
   "tier": "T3"
  },
@@ -3024,13 +3120,25 @@
   "tier": "T3"
  },
  {
+  "title": "Establishing Trust and Reliance on AI in History and Cultural Heritage Research – A social epistemology based view of the challenges of epistemically dependable multimodal AI systems for accessing collections.",
+  "authors": "Lähteenmäki, Ilkka",
+  "year": 2025,
+  "doi": "10.5281/zenodo.17700647",
+  "url": "https://doi.org/10.5281/zenodo.17700647",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "type": "article",
+  "openalex": "https://openalex.org/W7106579159",
+  "source": "OpenAlex",
+  "tier": "T3"
+ },
+ {
   "title": "Euskal soziolinguistika historikorantz, corpus digitalak bidaide",
   "authors": "Dorota Krajewska",
   "year": 2025,
   "doi": "10.5281/zenodo.17978254",
   "url": "https://doi.org/10.5281/zenodo.17978254",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7116094121",
   "source": "OpenAlex",
   "tier": "T1"
@@ -3042,7 +3150,7 @@
   "doi": "10.5281/zenodo.17978333",
   "url": "https://doi.org/10.5281/zenodo.17978333",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7116069484",
   "source": "OpenAlex",
   "tier": "T1"
@@ -3282,7 +3390,7 @@
   "doi": "10.5281/zenodo.17978499",
   "url": "https://doi.org/10.5281/zenodo.17978499",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7116130537",
   "source": "OpenAlex",
   "tier": "T1"
@@ -3600,6 +3708,18 @@
   "tier": "T3"
  },
  {
+  "title": "National training and community platform for research data professionals",
+  "authors": "Data Archiving and Networked Services, SURFsara (Netherlands), Health-RI, 4TU.ResearchData",
+  "year": 2025,
+  "doi": "10.5281/zenodo.17952712",
+  "url": "https://doi.org/10.5281/zenodo.17952712",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "type": "article",
+  "openalex": "https://openalex.org/W7115702923",
+  "source": "OpenAlex",
+  "tier": "T3"
+ },
+ {
   "title": "Nationalbibliotekets digitaliseringsprogram 2025-2028",
   "authors": "Anna-Elina Ukkonen, Johanna Lilja",
   "year": 2025,
@@ -3704,6 +3824,18 @@
   "venue": "arXiv",
   "type": "preprint",
   "openalex": "https://openalex.org/W4416150372",
+  "source": "OpenAlex",
+  "tier": "T3"
+ },
+ {
+  "title": "Probing Multilingual BERT for Syntactic and Semantic Representations in Spanish",
+  "authors": "Vaibhav Mishra",
+  "year": 2025,
+  "doi": "10.5281/zenodo.16327793",
+  "url": "https://doi.org/10.5281/zenodo.16327793",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "type": "preprint",
+  "openalex": "https://openalex.org/W7235569464",
   "source": "OpenAlex",
   "tier": "T3"
  },
@@ -3852,6 +3984,18 @@
   "tier": "T3"
  },
  {
+  "title": "Seminario \"Descubre CLARIN ERIC: Common Language Resources and Technology Infrastructure\"",
+  "authors": "Montejo Ráez, Arturo, Sistemas Inteligentes de Acceso a la Información (SINAI), CLARIAH-ES, Universidad de Jaén",
+  "year": 2025,
+  "doi": "10.5281/zenodo.17699301",
+  "url": "https://doi.org/10.5281/zenodo.17699301",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "type": "other",
+  "openalex": "https://openalex.org/W7106512521",
+  "source": "OpenAlex",
+  "tier": "T3"
+ },
+ {
   "title": "skLEP: A Slovak General Language Understanding Benchmark",
   "authors": "Marek Šuppa, Andrej Ridzik, Daniel Hládek, T. Javůrek, Viktória Ondrejová, Kristína Sásiková et al.",
   "year": 2025,
@@ -3870,7 +4014,7 @@
   "doi": "10.5281/zenodo.17941038",
   "url": "https://doi.org/10.5281/zenodo.17941038",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7115568147",
   "source": "OpenAlex",
   "tier": "T1"
@@ -4080,6 +4224,18 @@
   "tier": "T3"
  },
  {
+  "title": "TRALIMA-ITZULIK",
+  "authors": "Zuriñe Sanz Villar, Elizabete Manterola Agirrezabalaga",
+  "year": 2025,
+  "doi": "10.5281/zenodo.19310416",
+  "url": "https://doi.org/10.5281/zenodo.19310416",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "type": "article",
+  "openalex": "https://openalex.org/W7142762409",
+  "source": "OpenAlex",
+  "tier": "T3"
+ },
+ {
   "title": "Treebanking Spoken Slovenian: New Data, Models, and Lessons Learned",
   "authors": "Kaja Dobrovoljc",
   "year": 2025,
@@ -4158,7 +4314,7 @@
   "doi": "10.5281/zenodo.17978408",
   "url": "https://doi.org/10.5281/zenodo.17978408",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7116056025",
   "source": "OpenAlex",
   "tier": "T1"
@@ -4170,10 +4326,22 @@
   "doi": "10.5281/zenodo.17978148",
   "url": "https://doi.org/10.5281/zenodo.17978148",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7116047403",
   "source": "OpenAlex",
   "tier": "T1"
+ },
+ {
+  "title": "Ábrete a Europa: aprende a usar Zenodo. Cómo publicar con Zenodo tus trabajos y datos de investigación",
+  "authors": "Amaranta Saguar García, Marina Míguez Lamanuzzi",
+  "year": 2025,
+  "doi": "10.5281/zenodo.17589491",
+  "url": "https://doi.org/10.5281/zenodo.17589491",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "type": "other",
+  "openalex": "https://openalex.org/W7105914698",
+  "source": "OpenAlex",
+  "tier": "T3"
  },
  {
   "title": "České Budějovice za vlády Jiřího z Poděbrad: Mezi loajalitou a konfliktem se Zelenohorskou jednotou",
@@ -4782,7 +4950,7 @@
   "doi": "10.5281/zenodo.20037127",
   "url": "https://doi.org/10.5281/zenodo.20037127",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7160305360",
   "source": "OpenAlex",
   "tier": "T1"
@@ -5007,8 +5175,8 @@
   "title": "Luxembourg Court Cultures in the Long Fourteenth Century: Performing Empire, Celebrating Kingship",
   "authors": "Karl Kügle, Ingrid Ciulisová, Václav Žůrek, Tess Knighton, Helen Deeming, Julia Burkhardt et al.",
   "year": 2024,
-  "doi": "10.7722/ryzr7982",
-  "url": "https://doi.org/10.7722/ryzr7982",
+  "doi": "10.2307/jj.10782305",
+  "url": "https://doi.org/10.2307/jj.10782305",
   "venue": "Boydell and Brewer eBooks",
   "type": "book",
   "openalex": "https://openalex.org/W4391055454",
@@ -5070,7 +5238,7 @@
   "doi": "10.5281/zenodo.19568235",
   "url": "https://doi.org/10.5281/zenodo.19568235",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W7154407562",
   "source": "OpenAlex",
   "tier": "T1"
@@ -9447,9 +9615,9 @@
   "title": "Connecting Research: The Interdisciplinary Potential of Digital Analysis in the Context of A. Kluge's Televisual Corpus",
   "authors": "Birgit Haberpeuntner, Klaus Illmayer",
   "year": 2021,
-  "doi": "10.1515/9783839451458-013",
-  "url": "https://doi.org/10.1515/9783839451458-013",
-  "venue": "transcript Verlag eBooks",
+  "doi": "10.14361/9783839451458-013",
+  "url": "https://doi.org/10.14361/9783839451458-013",
+  "venue": "Musik und Klangkultur",
   "type": "book-chapter",
   "openalex": "https://openalex.org/W3176782009",
   "source": "OpenAlex",
@@ -9666,7 +9834,7 @@
   "doi": "10.5281/zenodo.5140062",
   "url": "https://doi.org/10.5281/zenodo.5140062",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W3208218363",
   "source": "OpenAlex",
   "tier": "T1"
@@ -10299,9 +10467,9 @@
   "title": "Modelling in Digital Humanities: An Introduction to Methods and Practices of Knowledge Representation",
   "authors": "Franziska Diehr",
   "year": 2021,
-  "doi": "10.1515/9783839451458-014",
-  "url": "https://doi.org/10.1515/9783839451458-014",
-  "venue": "transcript Verlag eBooks",
+  "doi": "10.14361/9783839451458-014",
+  "url": "https://doi.org/10.14361/9783839451458-014",
+  "venue": "Musik und Klangkultur",
   "type": "book-chapter",
   "openalex": "https://openalex.org/W3175206619",
   "source": "OpenAlex",
@@ -11223,9 +11391,9 @@
   "title": "Das digitalisierte Museum - Erweiterung oder Transformation? Zur Selbstpositionierung von Museen im 21. Jahrhundert",
   "authors": "Hans Hahn",
   "year": 2020,
-  "doi": "10.1515/9783839455715-004",
-  "url": "https://doi.org/10.1515/9783839455715-004",
-  "venue": "transcript Verlag eBooks",
+  "doi": "10.14361/9783839455715-004",
+  "url": "https://doi.org/10.14361/9783839455715-004",
+  "venue": "Digitale Gesellschaft",
   "type": "book-chapter",
   "openalex": "https://openalex.org/W3136505478",
   "source": "OpenAlex",
@@ -12144,6 +12312,18 @@
   "tier": "T3"
  },
  {
+  "title": "CLARIN at Universities",
+  "authors": "Fišer, Darja, Steven Krauwer",
+  "year": 2019,
+  "doi": "10.5281/zenodo.17964778",
+  "url": "https://doi.org/10.5281/zenodo.17964778",
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "type": "report",
+  "openalex": "https://openalex.org/W7115906857",
+  "source": "OpenAlex",
+  "tier": "T3"
+ },
+ {
   "title": "Climate and society in long‐term perspective: Opportunities and pitfalls in the use of historical datasets",
   "authors": "Bas van Bavel, Daniel R. Curtis, Matthew Hannaford, Michail Moatsos, Joris Roosen, Tim Soens",
   "year": 2019,
@@ -12786,7 +12966,7 @@
   "doi": "10.5281/zenodo.3707744",
   "url": "https://doi.org/10.5281/zenodo.3707744",
   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-  "type": "article",
+  "type": "other",
   "openalex": "https://openalex.org/W3209702285",
   "source": "OpenAlex",
   "tier": "T3"

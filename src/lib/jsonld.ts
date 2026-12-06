@@ -129,7 +129,15 @@ export async function projectLd(p: CollectionEntry<'projects'>) {
     identifier: [d.grant_id ? `NWO:${d.grant_id}` : undefined, d.raid].filter(Boolean),
     parentOrganization: d.parent ? { '@id': projectId(d.parent.id) } : undefined,
     funder: funder ? { '@id': orgId(funder.id), name: funder.data.name } : undefined,
-    funding: d.scheme ? { '@type': 'Grant', name: d.scheme, identifier: d.grant_id } : undefined,
+    funding: d.scheme || d.grant_id || d.grant_doi
+      ? {
+          '@type': 'Grant',
+          '@id': d.grant_doi ? `https://doi.org/${d.grant_doi}` : undefined,
+          name: d.scheme,
+          identifier: d.grant_id,
+          funder: funder ? { '@id': orgId(funder.id) } : undefined,
+        }
+      : undefined,
     foundingDate: d.start ? String(d.start) : undefined,
     dissolutionDate: d.end ? String(d.end) : undefined,
     member: [

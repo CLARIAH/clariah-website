@@ -1,5 +1,5 @@
 {
- "harvested": "2026-12-04",
+ "harvested": "2026-12-06",
  "items": [
   {
    "title": "CLARIAH Media Suite Workshop: Zoeken en/in Metadata",
@@ -20,7 +20,7 @@
    "doi": "10.5281/zenodo.21357683",
    "url": "https://doi.org/10.5281/zenodo.21357683",
    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-   "type": "article",
+   "type": "other",
    "openalex": "https://openalex.org/W7168250447",
    "source": "OpenAlex",
    "tier": "T1"
@@ -44,7 +44,7 @@
    "doi": "10.5281/zenodo.23063384",
    "url": "https://doi.org/10.5281/zenodo.23063384",
    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-   "type": "article",
+   "type": "other",
    "openalex": "https://openalex.org/W7214919093",
    "source": "OpenAlex",
    "tier": "T1"
@@ -68,10 +68,22 @@
    "doi": "10.5281/zenodo.21267660",
    "url": "https://doi.org/10.5281/zenodo.21267660",
    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-   "type": "article",
+   "type": "other",
    "openalex": "https://openalex.org/W7167829588",
    "source": "OpenAlex",
    "tier": "T1"
+  },
+  {
+   "title": "Looking for social sciences data? - Discover the ODISSEI Portal",
+   "authors": "Ricarda Braukmann",
+   "year": 2026,
+   "doi": "10.5281/zenodo.21903536",
+   "url": "https://doi.org/10.5281/zenodo.21903536",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "type": "other",
+   "openalex": "https://openalex.org/W7202277790",
+   "source": "OpenAlex",
+   "tier": "T2"
   },
   {
    "title": "Macroscope",
@@ -96,6 +108,18 @@
    "openalex": "https://openalex.org/W7239836661",
    "source": "OpenAlex",
    "tier": "T1"
+  },
+  {
+   "title": "SYNERGY+: A Large-Scale, Curated Benchmark Dataset of Expert Screening Decisions for Systematic Reviews",
+   "authors": "Timo van der Kuil, Emily Westerbeek, Jonathan De Bruin, Qixiang Fang, Rens van de Schoot",
+   "year": 2026,
+   "doi": "10.5281/zenodo.23687207",
+   "url": "https://dspace.library.uu.nl/handle/1874/494077",
+   "venue": "Utrecht University Repository (Utrecht University)",
+   "type": "preprint",
+   "openalex": "https://openalex.org/W7223837468",
+   "source": "OpenAlex",
+   "tier": "T2"
   },
   {
    "title": "Utility of Croissant metadata in the ODISSEI Portal: An assessment of the current implementation",
@@ -128,7 +152,7 @@
    "doi": "10.5281/zenodo.17530974",
    "url": "https://doi.org/10.5281/zenodo.17530974",
    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-   "type": "article",
+   "type": "other",
    "openalex": "https://openalex.org/W7104038004",
    "source": "OpenAlex",
    "tier": "T1"
@@ -140,10 +164,22 @@
    "doi": "10.5281/zenodo.17780020",
    "url": "https://doi.org/10.5281/zenodo.17780020",
    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-   "type": "article",
+   "type": "other",
    "openalex": "https://openalex.org/W7108242412",
    "source": "OpenAlex",
    "tier": "T1"
+  },
+  {
+   "title": "Improving the Transparency of Data Access Conditions in the SSH Domain: Recommendations based on a small-scale analysis of the conditions applied to restricted access datasets",
+   "authors": "Deborah Ellen Thorpe, Ricarda Braukmann, Angelica Maineri",
+   "year": 2025,
+   "doi": "10.2218/ijdc.v19i1.1048",
+   "url": "https://doi.org/10.2218/ijdc.v19i1.1048",
+   "venue": "International Journal of Digital Curation",
+   "type": "article",
+   "openalex": "https://openalex.org/W4409736878",
+   "source": "OpenAlex",
+   "tier": "T2"
   },
   {
    "title": "Let's talk FAIR: Vocabularies in the Humanities and Social Sciences (SSH)",
@@ -152,7 +188,7 @@
    "doi": "10.5281/zenodo.16917896",
    "url": "https://doi.org/10.5281/zenodo.16917896",
    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
-   "type": "article",
+   "type": "other",
    "openalex": "https://openalex.org/W7156961314",
    "source": "OpenAlex",
    "tier": "T1"

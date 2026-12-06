@@ -115,6 +115,7 @@ const projects = defineCollection({
     funder: ref('organisations').optional(),
     scheme: z.string().optional(),
     grant_id: z.string().optional(),
+    grant_doi: z.string().regex(/^10\.\d{4,9}\/\S+$/, 'DOI without https://doi.org/').optional(),
     raid: z.string().optional(),
     start: z.number().optional(),
     end: z.number().optional(),

@@ -10,7 +10,8 @@ Writes:
 Tiers
   T1  "CLARIAH" in the title or abstract, with a Dutch affiliation or the Netherlands named
       (other national CLARIAHs such as CLARIAH-AT/-CM/-DE go to candidates)
-  T2  acknowledges the CLARIAH-PLUS grant (NWO 184.034.023) in the full text
+  T2  acknowledges a CLARIAH grant in the full text: CLARIAH-PLUS (NWO 184.034.023),
+      SSHOC-NL (NWO 184.036.020) or the Macroscope (NWO 184.037.001)
   T3  mentions CLARIAH somewhere in the full text only (review before promoting)
 
 Curation
@@ -105,7 +106,9 @@ def main():
 
     batches = [
         ('T1', 'title_and_abstract.search:CLARIAH'),
-        ('T2', 'fulltext.search:"184.034.023"'),
+        ('T2', 'fulltext.search:"184.034.023"'),   # CLARIAH-PLUS
+        ('T2', 'fulltext.search:"184.036.020"'),   # SSHOC-NL
+        ('T2', 'fulltext.search:"184.037.001"'),   # The Macroscope
         ('T3', 'fulltext.search:CLARIAH'),
     ]
     for tier, flt in batches:

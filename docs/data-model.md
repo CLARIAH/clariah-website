@@ -105,7 +105,8 @@ collection. `parent` links a project to its programme.
 | `facilities` | ref[] → facilities | `owns` / `makesOffer` | facilities the project builds or funds |
 | `contacts` | ref[] → people | `contactPoint` | |
 | `website` | url? | `url` | external site, if any |
-| `raid`, `grant_id` | string? | `identifier` | RAiD, NWO file number |
+| `raid`, `grant_id` | string? | `identifier` | RAiD, NWO file number (award number) |
+| `grant_doi` | string? | `funding` Grant `@id` (`https://doi.org/…`) | Crossref grant DOI: the persistent id of the grant itself; resolves to the funder's project page |
 | body | Markdown | `description` | Framing for joint projects: **"CLARIAH in …"**, i.e. what CLARIAH contributes. Indicative only. |
 
 ### themes (`themes/*.md`) → `DefinedTerm`

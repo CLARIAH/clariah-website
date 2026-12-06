@@ -93,7 +93,7 @@ Requirements: `../November 2026 Website updates.docx` (Janessa & Silvia). Backgr
 ## Publications harvesting
 
 `python3 scripts/harvest_publications.py` queries OpenAlex (page-based paging; cursor paging needs an API key):
-T1 = CLARIAH in title/abstract with a Dutch affiliation or the Netherlands mentioned; T2 = acknowledges NWO grant 184.034.023;
+T1 = CLARIAH in title/abstract with a Dutch affiliation or the Netherlands mentioned; T2 = acknowledges NWO grant 184.034.023 (CLARIAH-PLUS), 184.036.020 (SSHOC-NL) or 184.037.001 (Macroscope);
 T3 = fulltext-only mentions → `scripts/candidates.json` (not shown). Curate with `scripts/publications_exclude.txt` and
 `scripts/publications_include.txt` (DOIs or OpenAlex IDs), then rerun. Other national CLARIAHs (CLARIAH-AT/-DE/-CM…) are filtered out.
 
