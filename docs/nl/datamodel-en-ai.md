@@ -248,8 +248,9 @@ Allebei stellen we bij op basis van echt gebruik, niet vooraf.
 - **Geen volwaardige kennisgraaf (nog).** De API is JSON-LD en kan dus direct in een triple store worden geladen, maar
   we draaien zelf geen SPARQL-endpoint. Dat ligt meer voor de hand op het niveau van de gecombineerde kennisbank.
 - **Engelstalig.** Het model kan later meertaligheid ondersteunen. Nu is alleen de content Engels.
-- **Wijzigingen in het register zijn met een vertraging zichtbaar.** Ze staan na de nachtelijke build online. Een
-  directe trigger is eenvoudig toe te voegen.
+- **Wijzigingen in het register gaan niet vanzelf direct online.** Een redacteur publiceert ze met de knop *Publish
+  website* in Pages CMS (een workflow in het register die de website-build start, met een token dat alleen dat mag);
+  anders gaan ze mee met de nachtelijke build.
 - **Hosting.** De website is statisch en kan overal draaien. Alleen de MCP-server heeft een host nodig.
 
 ## 5. Volgende stappen

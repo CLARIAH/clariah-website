@@ -9,6 +9,12 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.7.0 (7 December 2026)
+
+- **Publish website** button in the registry's Pages CMS: editors make several changes to people, organisations,
+  projects, facilities or labs and then put them online in one go (a few minutes), instead of waiting for the nightly
+  build. The registry is validated first.
+
 ## v0.6.0 (6 December 2026)
 
 - **Labs near you**: digital humanities labs and centres at universities and institutes, on a map of the

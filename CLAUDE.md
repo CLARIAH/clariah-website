@@ -31,7 +31,8 @@ Push to `main` → `.github/workflows/deploy.yml` builds and deploys. The workfl
 ## Editing without Git: Pages CMS
 
 `.pages.yml` (here: news, stories, events with photos, funding, publications with the *Harvest now* button and search
-settings, fellows) and `registry/.pages.yml` (people, organisations, projects, work areas, facilities, labs) configure https://pagescms.org: form-based editing, each save is a commit. References made in the
+settings, fellows) and `registry/.pages.yml` (people, organisations, projects, work areas, facilities, labs, and the
+sidebar button *Publish website*) configure https://pagescms.org: form-based editing, each save is a commit. References made in the
 CMS are stored as file paths (`data/organisations/kb.md`); `ref()` in `src/content.config.ts` and the registry's
 `validate.py` reduce them to ids. Keep `.pages.yml` in step when fields change in `src/content.config.ts`.
 
@@ -48,6 +49,9 @@ in the CLARIAH registry, `../clariah-registry` (GitHub `roelandordelman/clariah-
 publications) stays in this repo. After changing a registry field in `src/content.config.ts`, run
 `npm run registry:schemas` to regenerate `registry/schemas/*.schema.json`, and `python3 scripts/validate.py` in the
 registry. Commit registry changes in the registry repo.
+Registry changes reach the site only when the website rebuilds: nightly, or via the registry's *Publish website*
+button (`registry/.github/workflows/publish-website.yml`, dispatches `deploy.yml` here with the registry secret
+`WEBSITE_DEPLOY_TOKEN`, a fine-grained token with *Actions: Read and write* on this repo only).
 
 The full data model (fields, schema.org mapping, references) is in `docs/data-model.md`. Collections refer to each
 other by file name (e.g. `organisation: kb`, `projects: [sshoc-nl]`); a wrong id breaks the build. News and events get

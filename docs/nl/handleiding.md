@@ -33,7 +33,7 @@ De informatie staat op twee plekken. In Pages CMS zie je ze als twee aparte omge
 |---|---|---|
 | Wat | wat vaak verandert | vaste gegevens over CLARIAH |
 | Inhoud | nieuws, verhalen, events, funding calls, publicaties, fellows | mensen, organisaties en partners, projecten, werkgebieden, core facilities, labs |
-| Wanneer zichtbaar | binnen een paar minuten na opslaan | uiterlijk de volgende ochtend (de website wordt elke nacht opnieuw opgebouwd) |
+| Wanneer zichtbaar | binnen een paar minuten na opslaan | na **Publish website** (een paar minuten), anders uiterlijk de volgende ochtend |
 
 Waarom twee kasten? De gegevens in het register worden ook door andere systemen gebruikt dan de website, zoals de
 CLARIAH-connector voor AI-assistenten. Zo hoeven we ze maar op één plek bij te houden.
@@ -44,7 +44,8 @@ CLARIAH-connector voor AI-assistenten. Zo hoeven we ze maar op één plek bij te
 - **Funding calls** verdwijnen vanzelf van de website na de deadline.
 - **Nieuws en events met een projectlabel** verschijnen vanzelf ook op de pagina van dat project.
 - De **sidebar** (rechts op bijna elke pagina) toont vanzelf de eerstvolgende events en het laatste nieuws.
-- Elke nacht wordt de hele website opnieuw opgebouwd. Daarbij gaan wijzigingen in het register online.
+- Elke nacht wordt de hele website opnieuw opgebouwd. Daarbij gaan ook wijzigingen in het register online, als je
+  ze nog niet zelf hebt gepubliceerd.
 - **Links naar andere websites** openen vanzelf in een nieuw venster.
 
 ### Wat je niet in Pages CMS aanpast
@@ -213,7 +214,18 @@ Omgeving: **Publications** → **Search settings**.
 
 ## 7. Het register: mensen, partners, projecten
 
-Omgeving: **clariah-registry**. Wijzigingen hier staan **uiterlijk de volgende ochtend** online.
+Omgeving: **clariah-registry**. Opslaan zet een wijziging nog niet op de website. Dat gebeurt pas als de website
+opnieuw wordt opgebouwd.
+
+### Publiceren: de knop Publish website
+
+Je kunt eerst rustig meerdere wijzigingen doen, bijvoorbeeld een persoon met foto en een nieuw project. Klaar? Klik
+dan in de zijbalk van clariah-registry op **Publish website** en bevestig met **Publish**. Pages CMS laat zien dat
+het bezig is. Na een paar minuten staan al je wijzigingen online. Lukt het niet, dan staat er een foutmelding bij de
+knop: meestal klopt er dan iets niet in de invoer (bijvoorbeeld een verwijzing naar een project dat niet bestaat).
+Neem dan contact op met de beheerder.
+
+Vergeet je te publiceren, dan gaan je wijzigingen uiterlijk de volgende ochtend online, met de nachtelijke build.
 
 ### Een persoon toevoegen of wijzigen (People)
 
@@ -292,7 +304,7 @@ handleiding bij de versie van de website hoort: de nieuwste staat altijd online 
 
 | Probleem | Wat te doen |
 |---|---|
-| Mijn wijziging staat er na tien minuten nog niet | Bij het register is dat normaal: wijzigingen daar staan er de volgende ochtend. Bij nieuws, events, calls en fellows: vernieuw de pagina in je browser (Cmd+Shift+R). Helpt dat niet, neem dan contact op met de beheerder. Soms klopt er iets niet in de invoer, bijvoorbeeld een projectlabel dat niet bestaat, en wordt de website niet opnieuw opgebouwd. |
+| Mijn wijziging staat er na tien minuten nog niet | Bij het register: heb je op **Publish website** geklikt? Zonder die klik staat een wijziging er pas de volgende ochtend. Bij nieuws, events, calls en fellows: vernieuw de pagina in je browser (Cmd+Shift+R). Helpt dat niet, neem dan contact op met de beheerder. Soms klopt er iets niet in de invoer, bijvoorbeeld een projectlabel dat niet bestaat, en wordt de website niet opnieuw opgebouwd. |
 | Ik heb per ongeluk iets verwijderd of overschreven | Geen paniek. Alles wordt bewaard en de beheerder kan de vorige versie terugzetten. |
 | Een veld of keuze ontbreekt | Vraag de beheerder: de formulieren zijn aan te passen. |
 | Een pagina met vaste opbouw moet anders | Vraag de beheerder (zie hoofdstuk 1). |
@@ -313,6 +325,7 @@ handleiding bij de versie van de website hoort: de nieuwste staat altijd online 
 | Work areas | clariah-registry → Work areas (na overleg) |
 | Core facilities | clariah-registry → Core facilities (na overleg) |
 | Labs near you | clariah-registry → Labs |
+| Wijzigingen in het register publiceren | clariah-registry → zijbalk → Publish website |
 | Stories | clariah-website → Stories |
 | Foto's bij een event | clariah-website → Events → Photos afterwards |
 | Publications: beoordelen, toevoegen, Harvest now | clariah-website → Publications → All publications |
