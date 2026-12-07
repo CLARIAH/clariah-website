@@ -220,10 +220,17 @@ opnieuw wordt opgebouwd.
 ### Publiceren: de knop Publish website
 
 Je kunt eerst rustig meerdere wijzigingen doen, bijvoorbeeld een persoon met foto en een nieuw project. Klaar? Klik
-dan in de zijbalk van clariah-registry op **Publish website** en bevestig met **Publish**. Pages CMS laat zien dat
-het bezig is. Na een paar minuten staan al je wijzigingen online. Lukt het niet, dan staat er een foutmelding bij de
-knop: meestal klopt er dan iets niet in de invoer (bijvoorbeeld een verwijzing naar een project dat niet bestaat).
-Neem dan contact op met de beheerder.
+dan in de zijbalk van clariah-registry op **Publish website** en bevestig met **Publish**. Zie je de knop niet,
+herlaad Pages CMS dan.
+
+Wat er gebeurt:
+
+1. Eerst wordt het register gecontroleerd, bijvoorbeeld of elke verwijzing naar een organisatie of project klopt.
+2. Daarna wordt de website opnieuw opgebouwd, met alle wijzigingen sinds de vorige keer, ook die van collega's.
+3. Na ongeveer drie minuten staat alles online. Pages CMS laat zien dat het bezig is en of het gelukt is.
+
+Mislukt het, dan klopt er meestal iets niet in de invoer, bijvoorbeeld een verwijzing naar een project dat niet
+bestaat. De foutmelding staat bij de knop. Kom je er niet uit, neem dan contact op met de beheerder.
 
 Vergeet je te publiceren, dan gaan je wijzigingen uiterlijk de volgende ochtend online, met de nachtelijke build.
 
@@ -285,6 +292,10 @@ belangrijk:
 - Geef de foto een duidelijke bestandsnaam, bijvoorbeeld `summer-school-2026.jpg`.
 - Vul altijd de **beschrijving** in. Die is er voor mensen die een schermlezer gebruiken.
 - Gebruik alleen foto's waarvoor we toestemming hebben, en vermeld de fotograaf als dat gevraagd wordt.
+- **Portretfoto's** (People): vierkant, ongeveer 600 × 600 pixels is genoeg. Een foto rechtstreeks van een telefoon
+  of fotograaf is vaak 5 MB of meer; verklein hem eerst.
+- **Verkeerde foto geüpload?** Kies of upload de goede. De oude blijft in **Media** staan, ook als hij nergens meer
+  wordt gebruikt. Verwijder hem daar, of vraag de beheerder om op te ruimen.
 
 ## 9. Afspraken
 
@@ -305,6 +316,7 @@ handleiding bij de versie van de website hoort: de nieuwste staat altijd online 
 | Probleem | Wat te doen |
 |---|---|
 | Mijn wijziging staat er na tien minuten nog niet | Bij het register: heb je op **Publish website** geklikt? Zonder die klik staat een wijziging er pas de volgende ochtend. Bij nieuws, events, calls en fellows: vernieuw de pagina in je browser (Cmd+Shift+R). Helpt dat niet, neem dan contact op met de beheerder. Soms klopt er iets niet in de invoer, bijvoorbeeld een projectlabel dat niet bestaat, en wordt de website niet opnieuw opgebouwd. |
+| **Publish website** geeft een foutmelding over `WEBSITE_DEPLOY_TOKEN` | Het toegangsbewijs waarmee het register de website mag bijwerken is verlopen. Vraag de beheerder het te vernieuwen. Tot die tijd gaan wijzigingen in het register 's nachts online. |
 | Ik heb per ongeluk iets verwijderd of overschreven | Geen paniek. Alles wordt bewaard en de beheerder kan de vorige versie terugzetten. |
 | Een veld of keuze ontbreekt | Vraag de beheerder: de formulieren zijn aan te passen. |
 | Een pagina met vaste opbouw moet anders | Vraag de beheerder (zie hoofdstuk 1). |
