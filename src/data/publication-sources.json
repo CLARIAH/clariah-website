@@ -1,5 +1,5 @@
 {
- "harvested": "2026-12-06",
+ "harvested": "2026-12-07",
  "complete_through": null,
  "lists": [
   {
@@ -91,7 +91,7 @@
    "ok": true,
    "matches": 242,
    "kept": 44,
-   "last_success": "2026-12-06"
+   "last_success": "2026-12-07"
   },
   {
    "id": "grant-clariah-plus",
@@ -106,7 +106,7 @@
    "ok": true,
    "matches": 21,
    "kept": 12,
-   "last_success": "2026-12-06"
+   "last_success": "2026-12-07"
   },
   {
    "id": "grant-clariah-plus-text",
@@ -121,7 +121,7 @@
    "ok": true,
    "matches": 17,
    "kept": 8,
-   "last_success": "2026-12-06"
+   "last_success": "2026-12-07"
   },
   {
    "id": "grant-clariah-plus-openaire",
@@ -136,7 +136,7 @@
    "ok": true,
    "matches": 20,
    "kept": 20,
-   "last_success": "2026-12-06"
+   "last_success": "2026-12-07"
   },
   {
    "id": "grant-sshoc-nl",
@@ -149,9 +149,9 @@
    "show": "review",
    "api": "https://api.openalex.org/works?filter=awards.funder_award_id%3A184.036.020",
    "ok": true,
-   "matches": 48,
-   "kept": 42,
-   "last_success": "2026-12-06"
+   "matches": 51,
+   "kept": 45,
+   "last_success": "2026-12-07"
   },
   {
    "id": "grant-sshoc-nl-text",
@@ -166,7 +166,7 @@
    "ok": true,
    "matches": 5,
    "kept": 3,
-   "last_success": "2026-12-06"
+   "last_success": "2026-12-07"
   },
   {
    "id": "grant-sshoc-nl-openaire",
@@ -181,7 +181,7 @@
    "ok": true,
    "matches": 0,
    "kept": 0,
-   "last_success": "2026-12-06"
+   "last_success": "2026-12-07"
   },
   {
    "id": "grant-macroscope",
@@ -196,7 +196,7 @@
    "ok": true,
    "matches": 4,
    "kept": 4,
-   "last_success": "2026-12-06"
+   "last_success": "2026-12-07"
   },
   {
    "id": "grant-macroscope-text",
@@ -211,7 +211,7 @@
    "ok": true,
    "matches": 1,
    "kept": 1,
-   "last_success": "2026-12-06"
+   "last_success": "2026-12-07"
   },
   {
    "id": "clariah-fulltext",
@@ -224,9 +224,9 @@
    "show": "review",
    "api": "https://api.openalex.org/works?filter=fulltext.search%3ACLARIAH",
    "ok": true,
-   "matches": 2150,
-   "kept": 289,
-   "last_success": "2026-12-06"
+   "matches": 2181,
+   "kept": 294,
+   "last_success": "2026-12-07"
   },
   {
    "id": "clariah-semanticscholar",
@@ -269,9 +269,9 @@
    "show": "review",
    "api": "https://api.openalex.org/works?filter=fulltext.search%3ANederlab",
    "ok": true,
-   "matches": 102,
-   "kept": 68,
-   "last_success": "2026-12-06"
+   "matches": 106,
+   "kept": 72,
+   "last_success": "2026-12-07"
   }
  ]
 }
