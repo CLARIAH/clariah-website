@@ -126,6 +126,10 @@ set (it compares `status` with the hidden `harvest_status`). Sources: facility l
 in the registry facility field `publications` or the profile's `clariah:publications`; last copy in
 `src/data/publication-lists/`) and searches (`src/data/publication-searches.yml`, Pages CMS *Search settings*, also
 `complete_through`). Provenance per file: `found_by`; per search: `src/data/publication-sources.json`.
+Citations (OpenAlex, also for the Zotero items with a DOI; Zotero groups in `src/data/publication-zotero-groups.json`):
+`src/data/publication-citations.json` and a weekly snapshot in `src/data/publication-citations-history.csv`, looked up
+at the start of each run; shown per publication, as a total for the filters, per year, and on facility pages;
+`/api/publication-citations.json`.
 
 `.github/workflows/harvest-publications.yml` runs the harvester nightly (02:30 UTC) and from the Pages CMS button
 *Harvest now*, commits, and starts the deploy. Locally:

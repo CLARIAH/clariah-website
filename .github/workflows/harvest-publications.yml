@@ -54,7 +54,7 @@ jobs:
         run: |
           git config user.name "CLARIAH publications harvester"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/content/publications src/data/publication-sources.json src/data/publication-lists
+          git add src/content/publications src/data/publication-sources.json src/data/publication-lists src/data/publication-citations.json src/data/publication-citations-history.csv
           if git diff --cached --quiet; then
             echo "No changes." >> "$GITHUB_STEP_SUMMARY"
             exit 0

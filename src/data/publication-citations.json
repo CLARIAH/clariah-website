@@ -1,0 +1,754 @@
+{
+ "updated": "2026-12-08",
+ "source": "OpenAlex",
+ "ok": true,
+ "items": {
+  "2012-nederlab-voor-al-uw-diachrone-onderzoeksvragen-ed299": {
+   "openalex": "W1588685028",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2013-looking-for-what-you-are-looking-for-13ac5": {
+   "openalex": "W2152753925",
+   "cited_by": 1,
+   "by_year": {
+    "2015": 1
+   }
+  },
+  "2016-goed-of-fout-wat-gebruikt-men-feitelijk-7a839": {
+   "openalex": "W3041047298",
+   "cited_by": 1,
+   "by_year": {
+    "2017": 1
+   }
+  },
+  "2016-guidelines-for-software-quality-clariah-task-54-44498": {
+   "openalex": "W2579112858",
+   "cited_by": 7,
+   "by_year": {
+    "2018": 1,
+    "2019": 1,
+    "2020": 1,
+    "2022": 2,
+    "2023": 1,
+    "2025": 1
+   }
+  },
+  "2017-clariah-core-een-overzicht-1bf76": {
+   "openalex": "W2794937394",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2017-dive-exploring-linked-integrated-data-36531": {
+   "openalex": "W3170338641",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2018-dutch-social-reformers-in-transnational-space-1840-0184a": {
+   "openalex": "W2915074133",
+   "cited_by": 4,
+   "by_year": {
+    "2022": 4
+   }
+  },
+  "2018-e-data-research-1301-8aae3": {
+   "openalex": "W7210199052",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2018-from-text-mining-to-visual-classification-rethinking-e527a": {
+   "openalex": "W2899074616",
+   "cited_by": 10,
+   "by_year": {
+    "2021": 4,
+    "2024": 4,
+    "2025": 2
+   }
+  },
+  "2018-old-stories-and-new-developments-22a33": {
+   "openalex": "W2804723788",
+   "cited_by": 3,
+   "by_year": {
+    "2021": 1,
+    "2023": 1,
+    "2025": 1
+   }
+  },
+  "2018-researching-wikidata-s-added-value-in-accommodating-d79b5": {
+   "openalex": "W2887127088",
+   "cited_by": 1,
+   "by_year": {
+    "2022": 1
+   }
+  },
+  "2018-tales-of-a-tool-encounter-exploring-video-2da8d": {
+   "openalex": "W4243497308",
+   "cited_by": 3,
+   "by_year": {
+    "2024": 3
+   }
+  },
+  "2018-whatsapp-corpus-verheijen-dcd8e": {
+   "openalex": "W2905760860",
+   "cited_by": 1,
+   "by_year": {
+    "2021": 1
+   }
+  },
+  "2019-clariah-research-pilot-final-report-amsterdam-time-af430": {
+   "openalex": "W3003725249",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2019-digital-archives-and-methods-for-media-historiography-d024a": {
+   "openalex": "W3158138551",
+   "cited_by": 1,
+   "by_year": {
+    "2025": 1
+   }
+  },
+  "2019-facilitating-reusable-third-party-annotations-in-the-ccd6a": {
+   "openalex": "W2945382668",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2019-operationalizing-public-debates-across-digitized-heterogeneous-mass-8490b": {
+   "openalex": "W2964925038",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2020-clariah-enabling-interoperability-between-humanities-disciplines-with-20d25": {
+   "openalex": "W3100156530",
+   "cited_by": 23,
+   "by_year": {
+    "2021": 4,
+    "2022": 4,
+    "2023": 1,
+    "2024": 7,
+    "2025": 3,
+    "2026": 4
+   }
+  },
+  "2020-e-data-research-1501-a0b97": {
+   "openalex": "W3215654108",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2020-facilitating-reusable-third-party-annotations-in-digital-45b19": {
+   "openalex": "W3126375451",
+   "cited_by": 10,
+   "by_year": {
+    "2022": 1,
+    "2023": 4,
+    "2024": 2,
+    "2026": 3
+   }
+  },
+  "2021-applications-01b52": {
+   "openalex": "W4293137959",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2021-crossewt-cross-medial-analysis-of-world-war-1fa70": {
+   "openalex": "W4200592936",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2021-involving-users-in-infrastructure-development-methodological-reflections-fe8db": {
+   "openalex": "W4200468027",
+   "cited_by": 4,
+   "by_year": {
+    "2022": 1,
+    "2023": 1,
+    "2024": 2
+   }
+  },
+  "2021-levens-en-loopbanen-van-zeevarenden-op-de-1bf85": {
+   "openalex": "W7165254115",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2021-mimehist-annotating-eye-s-jean-desmet-collection-2155e": {
+   "openalex": "W4200323309",
+   "cited_by": 2,
+   "by_year": {
+    "2024": 2
+   }
+  },
+  "2021-nardis-narrativizing-disruptive-media-events-with-the-70939": {
+   "openalex": "W4200069601",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2021-towards-semi-automatic-analysis-of-spontaneous-language-af22a": {
+   "openalex": "W3175738001",
+   "cited_by": 2,
+   "by_year": {
+    "2025": 1,
+    "2026": 1
+   }
+  },
+  "2022-a-formalization-of-one-of-the-main-fa888": {
+   "openalex": "W4207023206",
+   "cited_by": 1,
+   "by_year": {
+    "2026": 1
+   }
+  },
+  "2022-a-survey-of-computational-methods-for-iconic-5fb02": {
+   "openalex": "W4210759003",
+   "cited_by": 33,
+   "by_year": {
+    "2022": 3,
+    "2023": 5,
+    "2024": 7,
+    "2025": 6,
+    "2026": 12
+   }
+  },
+  "2022-clarin-the-infrastructure-for-language-resources-ba015": {
+   "openalex": "W4304204647",
+   "cited_by": 29,
+   "by_year": {
+    "2023": 3,
+    "2024": 11,
+    "2025": 5,
+    "2026": 10
+   }
+  },
+  "2022-developing-data-stories-as-enhanced-publications-in-a7bc1": {
+   "openalex": "W4281681494",
+   "cited_by": 1,
+   "by_year": {
+    "2024": 1
+   }
+  },
+  "2022-dutch-speaking-to-dutch-broadcasts-from-the-33d1e": {
+   "openalex": "W4229033852",
+   "cited_by": 8,
+   "by_year": {
+    "2022": 1,
+    "2023": 1,
+    "2024": 2,
+    "2025": 2,
+    "2026": 2
+   }
+  },
+  "2022-pos-tagging-lemmatization-and-dependency-parsing-of-5c504": {
+   "openalex": "W3185877422",
+   "cited_by": 3,
+   "by_year": {
+    "2023": 1,
+    "2025": 1,
+    "2026": 1
+   }
+  },
+  "2022-selected-papers-from-the-clarin-annual-conference-0aaf6": {
+   "openalex": "W2946173663",
+   "cited_by": 9,
+   "by_year": {
+    "2018": 1,
+    "2020": 1,
+    "2022": 1,
+    "2024": 5,
+    "2025": 1
+   }
+  },
+  "2022-sustainability-and-genericity-of-clarin-services-in-81a58": {
+   "openalex": "W4304204674",
+   "cited_by": 4,
+   "by_year": {
+    "2022": 3,
+    "2024": 1
+   }
+  },
+  "2022-the-traces-of-a-media-war-archives-0fffd": {
+   "openalex": "W4298138768",
+   "cited_by": 3,
+   "by_year": {
+    "2023": 1,
+    "2024": 1,
+    "2025": 1
+   }
+  },
+  "2022-unequal-excess-mortality-during-the-spanish-flu-ed396": {
+   "openalex": "W4295346794",
+   "cited_by": 15,
+   "by_year": {
+    "2023": 4,
+    "2024": 2,
+    "2025": 7,
+    "2026": 2
+   }
+  },
+  "2023-audio-on-paper-the-merits-and-pitfalls-88179": {
+   "openalex": "W4390399614",
+   "cited_by": 2,
+   "by_year": {
+    "2025": 2
+   }
+  },
+  "2023-computational-approaches-to-digitised-historical-newspapers-dagstuhl-8e6a3": {
+   "openalex": "W4319289946",
+   "cited_by": 13,
+   "by_year": {
+    "2023": 3,
+    "2024": 2,
+    "2025": 2,
+    "2026": 6
+   }
+  },
+  "2023-content-providers-researchers-technology-and-the-crowd-b694f": {
+   "openalex": "W4383184468",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2023-the-paradox-of-borders-tracing-the-clip-e42f1": {
+   "openalex": "W4390399948",
+   "cited_by": 1,
+   "by_year": {
+    "2026": 1
+   }
+  },
+  "2024-a-conversational-robot-for-children-s-access-9e66e": {
+   "openalex": "W4393074502",
+   "cited_by": 4,
+   "by_year": {
+    "2024": 1,
+    "2025": 2,
+    "2026": 1
+   }
+  },
+  "2024-bottom-up-anytime-discovery-of-generalised-multimodal-86185": {
+   "openalex": "W4403347077",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2024-computational-cross-media-research-tracing-divergences-between-6c97a": {
+   "openalex": "W4400800169",
+   "cited_by": 6,
+   "by_year": {
+    "2025": 3,
+    "2026": 3
+   }
+  },
+  "2024-exploring-new-dimensions-of-archives-finding-audiovisually-c3806": {
+   "openalex": "W4407013089",
+   "cited_by": 1,
+   "by_year": {
+    "2026": 1
+   }
+  },
+  "2024-oral-history-stories-at-the-museum-around-3bf5e": {
+   "openalex": "W4412826759",
+   "cited_by": 1,
+   "by_year": {
+    "2026": 1
+   }
+  },
+  "2024-visuality-peaks-function-lasts-an-empirical-investigation-b43e3": {
+   "openalex": "W4401888461",
+   "cited_by": 15,
+   "by_year": {
+    "2024": 1,
+    "2025": 5,
+    "2026": 9
+   }
+  },
+  "2025-caring-for-others-who-look-just-like-f9fb7": {
+   "openalex": "W4408817173",
+   "cited_by": 7,
+   "by_year": {
+    "2025": 4,
+    "2026": 3
+   }
+  },
+  "2025-dh-benelux-journal-volume-7-breaking-silos-ed214": {
+   "openalex": "W7108515895",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2025-fair-photos-transforming-a-collection-of-two-da738": {
+   "openalex": "W4406176341",
+   "cited_by": 2,
+   "by_year": {
+    "2026": 2
+   }
+  },
+  "2025-fair-vocabularies-and-where-to-find-them-5381e": {
+   "openalex": "W7104038004",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2025-finding-data-for-reuse-showcasing-ssh-data-94a84": {
+   "openalex": "W7108242412",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2025-let-s-talk-fair-vocabularies-in-the-140e7": {
+   "openalex": "W7156961314",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2025-persons-in-context-potential-and-pitfalls-for-1b689": {
+   "openalex": "W7114832732",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2025-speech-to-local-data-exploring-asr-files-c53f0": {
+   "openalex": "W4412191570",
+   "cited_by": 2,
+   "by_year": {
+    "2026": 2
+   }
+  },
+  "2025-the-climate-entanglements-of-television-archives-the-e0502": {
+   "openalex": "W4412438965",
+   "cited_by": 1,
+   "by_year": {
+    "2026": 1
+   }
+  },
+  "2026-clariah-media-suite-workshop-zoeken-en-in-8aa06": {
+   "openalex": "W7130722169",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2026-clariah-nl-teaching-training-strategy-report-5a32f": {
+   "openalex": "W7221652443",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2026-clariah-summer-school-2026-fair-data-metadata-f9b2b": {
+   "openalex": "W7168250447",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2026-discovering-ssh-data-how-can-you-find-e82de": {
+   "openalex": "W7214919093",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2026-guidelines-for-creating-clariah-nl-tutorials-af931": {
+   "openalex": "W7140236517",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2026-issues-around-researcher-and-practitioner-wellbeing-cbe68": {
+   "openalex": "W7167829588",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2026-looking-for-social-sciences-data-discover-the-7c0a3": {
+   "openalex": "W7202277790",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2026-macroscope-3f4b9": {
+   "openalex": "W7125440932",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2026-odissei-portal-development-in-macroscope-ff101": {
+   "openalex": "W7162562852",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2026-randvoorwaarden-voor-een-gezonde-onderzoeksinfrastructuur-voor-de-4f771": {
+   "openalex": "W7239836661",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2026-recapturing-temporal-context-in-the-digital-archive-02966": {
+   "openalex": "W7130830148",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2026-standardizing-access-to-sensitive-data-with-machine-70e8d": {
+   "openalex": "W7140309865",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2026-utility-of-croissant-metadata-in-the-odissei-4ae2f": {
+   "openalex": "W7118551394",
+   "cited_by": 0,
+   "by_year": {}
+  }
+ },
+ "zotero": {
+  "10.1002/asi.23656": {
+   "openalex": "W2289567315",
+   "cited_by": 11,
+   "by_year": {
+    "2017": 1,
+    "2018": 3,
+    "2019": 1,
+    "2020": 2,
+    "2021": 1,
+    "2022": 3
+   }
+  },
+  "10.1007/978-3-030-14401-2_20": {
+   "openalex": "W2915868308",
+   "cited_by": 4,
+   "by_year": {
+    "2020": 2,
+    "2021": 1,
+    "2023": 1
+   }
+  },
+  "10.1007/978-3-030-16065-4_16": {
+   "openalex": "W2968248508",
+   "cited_by": 1,
+   "by_year": {
+    "2019": 1
+   }
+  },
+  "10.1080/17411548.2021.1930974": {
+   "openalex": "W3183140427",
+   "cited_by": 13,
+   "by_year": {
+    "2022": 2,
+    "2023": 6,
+    "2024": 1,
+    "2025": 3,
+    "2026": 1
+   }
+  },
+  "10.1093/llc/fqac003": {
+   "openalex": "W4210759003",
+   "cited_by": 33,
+   "by_year": {
+    "2022": 3,
+    "2023": 5,
+    "2024": 7,
+    "2025": 6,
+    "2026": 12
+   }
+  },
+  "10.1093/llc/fqy048": {
+   "openalex": "W2901924367",
+   "cited_by": 82,
+   "by_year": {
+    "2019": 4,
+    "2020": 7,
+    "2021": 12,
+    "2022": 16,
+    "2023": 18,
+    "2024": 13,
+    "2025": 5,
+    "2026": 7
+   }
+  },
+  "10.1093/llc/fqz045": {
+   "openalex": "W2968568709",
+   "cited_by": 1,
+   "by_year": {
+    "2024": 1
+   }
+  },
+  "10.1145/1298406.1298453": {
+   "openalex": "W2031269655",
+   "cited_by": 20,
+   "by_year": {
+    "2013": 1,
+    "2015": 1,
+    "2016": 1,
+    "2018": 3,
+    "2019": 1
+   }
+  },
+  "10.1145/3295750.3298918": {
+   "openalex": "W2911865879",
+   "cited_by": 20,
+   "by_year": {
+    "2019": 1,
+    "2020": 4,
+    "2021": 3,
+    "2022": 3,
+    "2023": 2,
+    "2024": 2,
+    "2025": 3,
+    "2026": 2
+   }
+  },
+  "10.1145/3343413.3377969": {
+   "openalex": "W3011501377",
+   "cited_by": 35,
+   "by_year": {
+    "2020": 1,
+    "2021": 4,
+    "2022": 1,
+    "2023": 2,
+    "2024": 23,
+    "2025": 2,
+    "2026": 2
+   }
+  },
+  "10.1145/3460210.3493548": {
+   "openalex": "W3214418293",
+   "cited_by": 6,
+   "by_year": {
+    "2022": 2,
+    "2023": 1,
+    "2024": 2,
+    "2025": 1
+   }
+  },
+  "10.1145/3607542.3617354": {
+   "openalex": "W4387925270",
+   "cited_by": 15,
+   "by_year": {
+    "2025": 3,
+    "2026": 12
+   }
+  },
+  "10.1177/147041290200100202": {
+   "openalex": "W2152646984",
+   "cited_by": 1041,
+   "by_year": {
+    "2012": 52,
+    "2013": 42,
+    "2014": 55,
+    "2015": 59,
+    "2016": 50,
+    "2017": 67,
+    "2018": 84,
+    "2019": 66,
+    "2020": 68,
+    "2021": 77,
+    "2022": 51,
+    "2023": 80,
+    "2024": 65,
+    "2025": 44,
+    "2026": 38
+   }
+  },
+  "10.17613/xzn9c-r8v69": {
+   "openalex": "W4412301856",
+   "cited_by": 3,
+   "by_year": {
+    "2023": 2,
+    "2025": 1
+   }
+  },
+  "10.18146/2213-0969.2018.jethc154": {
+   "openalex": "W2961713384",
+   "cited_by": 7,
+   "by_year": {
+    "2021": 2,
+    "2022": 1,
+    "2024": 4
+   }
+  },
+  "10.18146/2213-0969.2018.jethc159": {
+   "openalex": "W2961705540",
+   "cited_by": 8,
+   "by_year": {
+    "2021": 2,
+    "2022": 1,
+    "2023": 1,
+    "2024": 1,
+    "2026": 3
+   }
+  },
+  "10.18146/tmg.435": {
+   "openalex": "W2984025519",
+   "cited_by": 24,
+   "by_year": {
+    "2020": 2,
+    "2022": 2,
+    "2023": 4,
+    "2024": 4,
+    "2025": 3,
+    "2026": 9
+   }
+  },
+  "10.18146/tmg.809": {
+   "openalex": "W4200468027",
+   "cited_by": 4,
+   "by_year": {
+    "2022": 1,
+    "2023": 1,
+    "2024": 2
+   }
+  },
+  "10.18146/tmg.812": {
+   "openalex": "W4200069601",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "10.18146/tmg.813": {
+   "openalex": "W4200256515",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "10.18146/tmg.821": {
+   "openalex": "W4298138768",
+   "cited_by": 3,
+   "by_year": {
+    "2023": 1,
+    "2024": 1,
+    "2025": 1
+   }
+  },
+  "10.18146/view.303": {
+   "openalex": "W4390399948",
+   "cited_by": 1,
+   "by_year": {
+    "2026": 1
+   }
+  },
+  "10.18146/view.306": {
+   "openalex": "W4390399614",
+   "cited_by": 2,
+   "by_year": {
+    "2025": 2
+   }
+  },
+  "10.18146/view.326": {
+   "openalex": "W4390393146",
+   "cited_by": 4,
+   "by_year": {
+    "2025": 1,
+    "2026": 3
+   }
+  },
+  "10.2139/ssrn.3198924": {
+   "openalex": "W3171810790",
+   "cited_by": 1,
+   "by_year": {
+    "2016": 1
+   }
+  },
+  "10.3233/ds-210052": {
+   "openalex": "W4207023206",
+   "cited_by": 1,
+   "by_year": {
+    "2026": 1
+   }
+  },
+  "10.5117/tvgesch2018.4.008.karr": {
+   "openalex": "W2921481618",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "10.5281/zenodo.6532640": {
+   "openalex": "W4320350931",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "10.5281/zenodo.6591170": {
+   "openalex": "W4281681494",
+   "cited_by": 1,
+   "by_year": {
+    "2024": 1
+   }
+  },
+  "10.5281/zenodo.6591236": {
+   "openalex": "W4281745242",
+   "cited_by": 0,
+   "by_year": {}
+  }
+ }
+}

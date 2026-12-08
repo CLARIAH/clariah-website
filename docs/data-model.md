@@ -202,6 +202,11 @@ browser with Zotero groups. Fields: `title`, `authors`, `year`, `doi`, `url`, `v
 `Review` of its relevance to CLARIAH), `note`, `found_by` (search ids, `list:<facility>`), `first_found`,
 `harvest_status` (hidden). A later version can link authors to `people` via ORCID.
 
+Citations are not stored in the publication files (they change every night): `src/data/publication-citations.json`
+(per file: OpenAlex id, `cited_by`, `by_year`; Zotero items by DOI) and a weekly snapshot in
+`src/data/publication-citations-history.csv`, both written by the harvester; published as
+`/api/publication-citations.json`. In JSON-LD, the OpenAlex work is `sameAs`.
+
 ### Lifecycle and provenance (projects, themes, facilities)
 
 These fields follow the content framework of the Media Suite knowledge base:

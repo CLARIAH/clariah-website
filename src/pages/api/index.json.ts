@@ -19,6 +19,7 @@ export const GET: APIRoute = async () => {
     llms: abs('llms.txt'),
     endpoints,
     publication_sources: abs('api/publication-sources.json'),
+    publication_citations: abs('api/publication-citations.json'),
   };
   return new Response(JSON.stringify(body, null, 1), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 };

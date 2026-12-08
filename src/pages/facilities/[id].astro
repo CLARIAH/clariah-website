@@ -5,7 +5,7 @@ import { data, resolve, facilityRelations } from '../../lib/data';
 import { facilityLd } from '../../lib/jsonld';
 import { getProfile, profileHealth, publishedProfile, accessRightLabel } from '../../lib/profiles';
 import { formatDate, url } from '../../lib/base';
-import { publications } from '../../lib/publications';
+import { publications, citationTotal } from '../../lib/publications';
 import { publicationCategories } from '../../lib/jsonld';
 
 export async function getStaticPaths() {
@@ -24,6 +24,7 @@ const pubs = await publications();
 const facPubs = pubs.items.filter((p) => p.facilities?.includes(item.id));
 const facList = pubs.sources.lists.find((l) => l.facility === item.id);
 const facChecked = facPubs.filter((p) => p.status === 'verified').length;
+const facCited = citationTotal(facPubs);
 const facLabs = d.labs.filter((l) => l.data.facilities.some((r) => r.id === item.id));
 
 // The profile is authoritative where it exists; otherwise the website's own entry.
@@ -159,12 +160,13 @@ const wfClass = (s?: string) => (s === 'Fully supported' ? 'ok' : s === 'Partial
       <p>
         {facPubs.length} publications about {f.name} or research that used it; {facChecked} checked
         {facList ? <> by {facList.maintainer ?? f.name}, which keeps its own publication list</> : <> so far</>}.
+        {facCited > 0 && <> Together they have been cited <strong>{facCited}</strong> times (OpenAlex).</>}
       </p>
       <ul class="pubs">
         {facPubs.slice(0, 8).map((p) => (
           <li>
             <a href={p.doi ? `https://doi.org/${p.doi}` : p.url}>{p.title}</a>
-            <span class="muted"> · {p.year}{p.category && <> · {publicationCategories[p.category]}</>}{p.status === 'unchecked' && <> · not yet checked</>}</span>
+            <span class="muted"> · {p.year}{p.category && <> · {publicationCategories[p.category]}</>}{p.status === 'unchecked' && <> · not yet checked</>}{p.citations && p.citations.cited_by > 0 && <> · cited {p.citations.cited_by}×</>}</span>
           </li>
         ))}
       </ul>

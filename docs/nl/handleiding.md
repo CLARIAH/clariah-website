@@ -196,7 +196,11 @@ niet terug moet komen.
 ### Een publicatie toevoegen die ontbreekt
 
 Klik op **Add a publication**, vul ten minste **Title**, **Year**, **DOI** of **Link** in, en kies een status. Of
-vraag de onderzoeker de publicatie toe te voegen aan de CLARIAH-groep in Zotero.
+vraag de onderzoeker de publicatie toe te voegen aan de CLARIAH-groep in Zotero. Vul in Zotero altijd de **DOI**
+in als die er is: zonder DOI telt de website geen citaties.
+
+Citaties (**Cited 12×** bij een publicatie) haalt de website elke nacht zelf op bij OpenAlex. Daar hoef je niets
+voor te doen.
 
 ### Nu zoeken in plaats van vannacht
 

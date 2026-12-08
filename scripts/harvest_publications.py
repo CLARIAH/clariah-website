@@ -23,6 +23,13 @@ rejected (not shown; the file stays, so searches do not bring it back).
 Writes: new and updated files in src/content/publications/, src/data/publication-sources.json (lists and searches
 with their API URLs and counts: the provenance shown under "How this list is made").
 
+Citations: for every publication shown (verified and unchecked), the number of citations and the citations per year
+come from OpenAlex (looked up by OpenAlex id or DOI, 50 at a time, at the start of the run, before the expensive
+searches). The same is done for the items with a DOI in the Zotero groups that the publications page merges in
+(src/data/publication-zotero-groups.json). Current numbers: src/data/publication-citations.json. Once a week a snapshot is added to
+src/data/publication-citations-history.csv (date, publication, OpenAlex id, citations), so the growth can be shown
+later; git history keeps the rest. When the lookup fails, the previous numbers stay.
+
 Optional API keys (environment): OPENALEX_API_KEY, SEMANTIC_SCHOLAR_API_KEY, CORE_API_KEY. Without a key, OpenAlex
 and Semantic Scholar are used within their free daily limits (full-text searches in OpenAlex are expensive) and CORE
 is skipped. A search that fails changes nothing: existing files stay as they are.
@@ -318,6 +325,143 @@ def write_pub(path, fm):
 TODAY = datetime.now(timezone.utc).strftime('%Y-%m-%d')
 
 
+# ─────────────────────────────── Citations (OpenAlex) ───────────────────────────────
+
+CITES = DATA / 'publication-citations.json'
+CITES_HISTORY = DATA / 'publication-citations-history.csv'
+SHOWN = ('verified', 'unchecked')
+
+
+def openalex_id(v):
+    v = (v or '').rstrip('/').rsplit('/', 1)[-1].upper()
+    return v if re.fullmatch(r'W\d+', v) else ''
+
+
+def lookup_citations(files):
+    """Citation counts for the publications shown, keyed by file name (without .md). Returns (items, ok)."""
+    prev = json.loads(CITES.read_text()).get('items', {}) if CITES.exists() else {}
+    want_oa, want_doi = {}, {}
+    for path, fm in files.items():
+        if fm.get('status') not in SHOWN:
+            continue
+        oa, doi = openalex_id(fm.get('openalex')), norm_doi(fm.get('doi'))
+        if oa:
+            want_oa.setdefault(oa, []).append(path.stem)
+        elif doi and not re.search(r'[|,]', doi):
+            want_doi.setdefault(doi, []).append(path.stem)
+    key = os.environ.get('OPENALEX_API_KEY')
+    items, ok = {}, True
+    for flt, wanted in (('ids.openalex', want_oa), ('doi', want_doi)):
+        keys = sorted(wanted)
+        for i in range(0, len(keys), 50):
+            batch = keys[i:i + 50]
+            data = fetch('https://api.openalex.org/works?' + urllib.parse.urlencode({
+                **({'api_key': key} if key else {}), 'filter': f"{flt}:{'|'.join(batch)}", 'per_page': 50,
+                'select': 'id,doi,cited_by_count,counts_by_year'}))
+            if data is None:
+                ok = False
+                for k in batch:  # keep what we had
+                    for stem in wanted[k]:
+                        if stem in prev:
+                            items[stem] = prev[stem]
+                continue
+            for w in data['results']:
+                k = openalex_id(w['id']) if flt == 'ids.openalex' else norm_doi(w.get('doi'))
+                for stem in wanted.get(k, []):
+                    items[stem] = {
+                        'openalex': openalex_id(w['id']), 'cited_by': w.get('cited_by_count') or 0,
+                        'by_year': {str(c['year']): c['cited_by_count'] for c in sorted(w.get('counts_by_year') or [],
+                                                                                    key=lambda c: c['year'])
+                                    if c.get('cited_by_count')},
+                    }
+            time.sleep(0.2)
+    found = sum(len(v) for v in want_oa.values()) + sum(len(v) for v in want_doi.values())
+    log(f'  citations: {len(items)} of {found} publications with an OpenAlex id or DOI' + ('' if ok else ' (lookup partly failed)'))
+    return items, ok
+
+
+def zotero_dois():
+    """DOIs of the items in the Zotero groups shown on the publications page (public Zotero API)."""
+    groups = json.loads((DATA / 'publication-zotero-groups.json').read_text())
+    dois, ok = set(), True
+    for g in groups:
+        start = 0
+        while True:
+            batch = fetch(f"https://api.zotero.org/groups/{g['id']}/items/top?format=json&limit=100&v=3&start={start}")
+            if batch is None:
+                ok = False
+                break
+            for it in batch:
+                d = it.get('data') or {}
+                m = re.search(r'(?im)^\s*DOI:\s*(\S+)', d.get('extra') or '')
+                doi = norm_doi(d.get('DOI') or (m.group(1) if m else ''))
+                if doi.startswith('10.') and not re.search(r'[|,]', doi):
+                    dois.add(doi)
+            if len(batch) < 100:
+                break
+            start += 100
+    return dois, ok
+
+
+def lookup_zotero_citations():
+    """Citation counts for the Zotero items, keyed by DOI. Returns (items, ok)."""
+    prev = json.loads(CITES.read_text()).get('zotero', {}) if CITES.exists() else {}
+    dois, ok = zotero_dois()
+    if not ok:
+        log('  citations (Zotero): could not read the Zotero groups; keeping the previous numbers')
+        return prev, False
+    key = os.environ.get('OPENALEX_API_KEY')
+    items, keys = {}, sorted(dois)
+    for i in range(0, len(keys), 50):
+        batch = keys[i:i + 50]
+        data = fetch('https://api.openalex.org/works?' + urllib.parse.urlencode({
+            **({'api_key': key} if key else {}), 'filter': f"doi:{'|'.join(batch)}", 'per_page': 50,
+            'select': 'id,doi,cited_by_count,counts_by_year'}))
+        if data is None:
+            ok = False
+            items.update({k: prev[k] for k in batch if k in prev})
+            continue
+        for w in data['results']:
+            items[norm_doi(w.get('doi'))] = {
+                'openalex': openalex_id(w['id']), 'cited_by': w.get('cited_by_count') or 0,
+                'by_year': {str(c['year']): c['cited_by_count'] for c in sorted(w.get('counts_by_year') or [],
+                                                                            key=lambda c: c['year'])
+                            if c.get('cited_by_count')},
+            }
+        time.sleep(0.2)
+    log(f'  citations (Zotero): {len(items)} of {len(dois)} items with a DOI')
+    return items, ok
+
+
+def write_citations(items, ok, files, zotero=None, zotero_ok=True):
+    """Current numbers for the publications shown now, plus a weekly snapshot in the history file."""
+    shown = {p.stem for p, fm in files.items() if fm.get('status') in SHOWN}
+    prev = json.loads(CITES.read_text()) if CITES.exists() else {}
+    items = {k: v for k, v in sorted(items.items()) if k in shown}
+    zotero = dict(sorted((zotero or {}).items()))
+    ok = ok and zotero_ok
+    CITES.write_text(json.dumps({
+        'updated': TODAY if ok else prev.get('updated', TODAY), 'source': 'OpenAlex', 'ok': ok,
+        'items': items, 'zotero': zotero,
+    }, ensure_ascii=False, indent=1))
+    if not ok:
+        return
+    last = ''
+    if CITES_HISTORY.exists():
+        lines = CITES_HISTORY.read_text().strip().splitlines()
+        last = lines[-1].split(',', 1)[0] if len(lines) > 1 else ''
+    if last and (datetime.fromisoformat(TODAY) - datetime.fromisoformat(last)).days < 7:
+        return
+    new = not CITES_HISTORY.exists()
+    with CITES_HISTORY.open('a') as f:
+        if new:
+            f.write('date,publication,openalex,cited_by\n')
+        for k, v in items.items():
+            f.write(f"{TODAY},{k},{v['openalex']},{v['cited_by']}\n")
+        for k, v in zotero.items():
+            f.write(f"{TODAY},doi:{k},{v['openalex']},{v['cited_by']}\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--local', action='append', default=[], help='id=path: read a facility publication list from a file')
@@ -335,6 +479,10 @@ def main():
         for k in (norm_doi(fm.get('doi')), (fm.get('openalex') or '').lower(), 't:' + title_key(fm.get('title'))):
             if k and k != 't:':
                 index.setdefault(k, f)
+
+    # 0. Citations of the publications shown so far (cheap; before the searches use up the OpenAlex budget).
+    citations, citations_ok = lookup_citations(files)
+    zotero_cites, zotero_ok = lookup_zotero_citations()
 
     found, by_title = {}, {}
 
@@ -490,6 +638,7 @@ def main():
         'harvested': TODAY, 'complete_through': config.get('complete_through'),
         'lists': lists_meta, 'searches': search_meta,
     }, ensure_ascii=False, indent=1))
+    write_citations(citations, citations_ok, files, zotero_cites, zotero_ok)
     counts = {}
     for fm in files.values():
         counts[fm.get('status')] = counts.get(fm.get('status'), 0) + 1

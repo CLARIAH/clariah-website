@@ -18,7 +18,8 @@ somewhere in the full text, not in the title. That is why facilities keep their 
 | **CLARIAH searches** | CLARIAH coordination | `src/data/publication-searches.yml` (Pages CMS: *Publications → Search settings*) |
 | **The publications** | CLARIAH coordination checks them | `src/content/publications/*.md`, one file each (Pages CMS: *Publications → All publications*) |
 
-Researchers can also add their publications to a CLARIAH Zotero group; those are merged in the browser.
+Researchers can also add their publications to a CLARIAH Zotero group; those are merged in the browser. The groups
+are listed in `src/data/publication-zotero-groups.json` (read by the page and by the harvester).
 
 `scripts/harvest_publications.py` runs every night (`.github/workflows/harvest-publications.yml`, 02:30 UTC) and from
 the **Harvest now** button in Pages CMS. It reads the facility lists and runs the searches, removes duplicates (by
@@ -65,6 +66,32 @@ give a raw `filter`.
 
 Grant searches use both the funding metadata (`awards.funder_award_id` in OpenAlex, `projectID` in OpenAIRE) and the
 grant number in the full text; they find different publications.
+
+### Citations
+
+At the start of every run, before the searches use up the OpenAlex budget, the harvester looks up how often each
+publication shown (`verified`, `unchecked`) is cited: by OpenAlex id, or by DOI when there is no id, 50 per request
+(about $0.0001 each, well within the free budget). It does the same for the items with a DOI in the Zotero groups
+(the `DOI` field, or `DOI: …` in *Extra*).
+
+| Output | Contents |
+|---|---|
+| `src/data/publication-citations.json` | per publication file: OpenAlex id, `cited_by`, `by_year`; per Zotero DOI the same under `zotero` |
+| `src/data/publication-citations-history.csv` | a snapshot once a week: `date, publication, openalex, cited_by` (Zotero items as `doi:<doi>`) |
+| `/api/publication-citations.json` | the current numbers per publication, with the total |
+| `/publications/` | *Cited N×* per publication (links to the citing works in OpenAlex), the total for the current filters, and a chart of citations per year |
+| facility pages | the total for the facility's publications |
+| `/api/publications.json` | `sameAs` = the OpenAlex work (schema.org has no property for a citation count) |
+
+A work counts once in a total, also when it is on the list twice (two DOIs that OpenAlex treats as one work).
+When the lookup fails, the previous numbers stay and no snapshot is added. OpenAlex counts are usually lower than
+Google Scholar's and differ from Scopus and Web of Science; `counts_by_year` covers about the last ten years.
+
+Publications without a DOI or OpenAlex id get no count. In December 2026 that was most of the Zotero group (64 of
+382 items had a DOI), so adding DOIs in Zotero is the quickest way to more complete numbers. ODISSEI's
+[citations tracker](https://github.com/odissei-data/odissei-citations-tracker) suggests missing DOIs from OpenAlex
+(title, first author, year), lets a person confirm them, and only then writes them to Zotero; a similar step can be
+added here.
 
 ## CLARIAH Publication List v0.1
 

@@ -173,7 +173,40 @@ vaste identifier citeren. Mogelijkheden, van snel naar grondig:
 De drie NWO-grants (CLARIAH-PLUS, SSHOC-NL, Macroscope) hebben al een Crossref-grant-DOI (10.61686/…). Die staan bij
 de projecten.
 
-# 6. Wie doet wat
+# 6. Citaties
+
+Hoe vaak een publicatie wordt geciteerd, is na het aantal publicaties het sterkste getal voor impact. De harvester
+haalt het daarom elke nacht op bij **OpenAlex**, voor elke publicatie die op de site staat en voor de items met een
+DOI in de Zotero-groep. Dat kost vrijwel niets: één verzoek per 50 publicaties.
+
+Wat er op de site staat:
+
+- bij elke publicatie **Cited 12×**, met een link naar de citerende publicaties in OpenAlex;
+- boven de grafiek het **totaal** voor wat je geselecteerd hebt (soort, faciliteit, alleen gecontroleerd);
+- een grafiek **citaties per jaar** naast publicaties per jaar;
+- op elke faciliteitspagina het totaal voor die faciliteit;
+- als open data: `/api/publication-citations.json`.
+
+Elke week wordt een momentopname bewaard (`src/data/publication-citations-history.csv`), zodat we later de groei
+kunnen laten zien. Een publicatie die twee keer op de lijst staat, telt één keer mee.
+
+Twee kanttekeningen:
+
+- **OpenAlex telt anders dan Google Scholar**: meestal lager, en anders dan Scopus of Web of Science. Het voordeel is
+  dat OpenAlex open is: iedereen kan de telling controleren.
+- **Zonder DOI geen telling.** In december 2026 had maar 64 van de 382 items in de Zotero-groep een DOI. DOI's
+  aanvullen in Zotero is de snelste weg naar vollediger cijfers.
+
+Eerste meting (8 december 2026): de publicaties op de site zijn samen ruim 1.500 keer geciteerd, gemeten over 91
+publicaties die OpenAlex kent.
+
+**ODISSEI** houdt met een eigen *citations tracker* hetzelfde bij voor de publicaties in hun Zotero-groep, ook via
+OpenAlex. Wij houden onze eigen lijst bij, maar twee dingen zijn het overnemen waard: ODISSEI laat ontbrekende DOI's
+voorstellen door OpenAlex, die een mens eerst bevestigt voordat ze in Zotero worden gezet (met een logboek van elke
+wijziging); en ze publiceren lijsten met items zonder DOI en mogelijke dubbelingen. Bij publicaties die door
+SSHOC-NL zijn gefinancierd, is afstemming verstandig: die tellen beide infrastructuren mee.
+
+# 7. Wie doet wat
 
 | Rol | Taak |
 |---|---|
@@ -182,7 +215,7 @@ de projecten.
 | Onderzoekers | publicaties toevoegen in Zotero; grant en faciliteit noemen in de acknowledgements, met de aanbevolen citatie |
 | Website (automatisch) | samenvoegen, herkomst bijhouden, tonen, open data |
 
-# 7. Volgende stappen
+# 8. Volgende stappen
 
 1. **Ervaring opdoen met beoordelen in Pages CMS.** Blijkt openklikken per publicatie te omslachtig, dan kan er
    later een eigen controlepagina bij, met kleuren en vinkjes per regel.
@@ -192,6 +225,8 @@ de projecten.
 4. **API-sleutels** voor OpenAlex, Semantic Scholar en CORE, als geheimen in GitHub. Zonder sleutel is het gratis
    dagbudget van OpenAlex na een paar volledige zoekrondes op.
 5. **Citeerbaarheid**: afspraak over een aanbevolen citatie per faciliteit, en verkennen van een DataCite-service-DOI.
-6. **Statistieken**: aantallen per jaar, per soort en per faciliteit voor de statistiekpagina en voor rapportages.
+6. **Statistieken**: aantallen en citaties per jaar, per soort en per faciliteit voor de statistiekpagina en voor
+   rapportages; de groei van citaties uit de wekelijkse momentopnamen.
+7. **DOI's aanvullen in Zotero**, eventueel met voorstellen uit OpenAlex die een mens bevestigt (zoals ODISSEI doet).
 
 Technische specificatie: `docs/publications/README.md` in de website-repository.

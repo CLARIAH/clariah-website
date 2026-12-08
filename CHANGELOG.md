@@ -9,6 +9,13 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.8.0 (8 December 2026)
+
+- **Citations**: how often each publication is cited, from OpenAlex, also for the Zotero items with a DOI. Shown per
+  publication (*Cited N×*, linking to the citing works), as a total for the current filters, as a chart of citations
+  per year, and on facility pages; open data at `/api/publication-citations.json`. A weekly snapshot keeps the
+  growth over time.
+
 ## v0.7.0 (7 December 2026)
 
 - **Publish website** button in the registry's Pages CMS: editors make several changes to people, organisations,

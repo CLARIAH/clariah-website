@@ -334,7 +334,7 @@ export function fundingLd(c: CollectionEntry<'funding'>) {
 
 export type Publication = {
   title: string; authors: string; year?: number | null; doi?: string; url?: string; venue?: string; type?: string;
-  status?: string; category?: string; facilities?: string[]; checked?: string; checked_by?: string;
+  status?: string; category?: string; facilities?: string[]; checked?: string; checked_by?: string; openalex?: string;
 };
 
 export const publicationCategories: Record<string, string> = {
@@ -351,6 +351,7 @@ export function publicationLd(p: Publication) {
     author: p.authors ? p.authors.split(', ').map((name) => ({ '@type': 'Person', name })) : undefined,
     datePublished: p.year ? String(p.year) : undefined,
     identifier: p.doi ? `doi:${p.doi}` : undefined,
+    sameAs: p.openalex || undefined,
     isPartOf: p.venue ? { '@type': 'Periodical', name: p.venue } : undefined,
     url: p.url,
     genre: p.category ? publicationCategories[p.category] : undefined,
