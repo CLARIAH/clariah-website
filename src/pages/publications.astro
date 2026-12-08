@@ -79,7 +79,11 @@ const whereLabel: Record<string, string> = {
     </div>
     <span id="pub-cites" class="status"></span>
   </div>
-  <div id="pub-chart" class="pub-chart" aria-hidden="true"></div>
+  <div id="pub-chart" class="pub-chart"></div>
+  <p id="chart-note" class="chart-note" hidden>
+    Citations <em>received</em> in each year, counted by the year of the citing work, not the year of publication:
+    a 2022 article cited in 2026 counts in 2026. Click a year to see which publications were cited.
+  </p>
   <div id="pub-list" class="pub-list"></div>
   <noscript>
     <ul>{items.map((p) => <li><a href={p.doi ? `https://doi.org/${p.doi}` : p.url}>{p.title}</a> ({p.year})</li>)}</ul>
@@ -202,6 +206,9 @@ const whereLabel: Record<string, string> = {
     function isPub(type) { return !type || !!(OUT[type] && OUT[type].publication); }
     var citesEl = document.getElementById('pub-cites');
     var mode = 'pubs';
+    var citeYear = (new URLSearchParams(location.search).get('cited') || '').replace(/[^0-9]/g, '');
+    if (citeYear) mode = 'cites';
+    var noteEl = document.getElementById('chart-note');
     var all = [];
     var openYears = new Set();
     var params = new URLSearchParams(location.search);
@@ -287,6 +294,7 @@ const whereLabel: Record<string, string> = {
       if (facEl && facEl.value) p.set('facility', facEl.value);
       if (chkEl.checked) p.set('checked', '1');
       if (out === 'other') p.set('output', 'other');
+      if (citeYear) p.set('cited', citeYear);
       history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash);
     }
     function render() {
@@ -318,13 +326,23 @@ const whereLabel: Record<string, string> = {
       });
       citesEl.textContent = totalCites ? 'Cited ' + totalCites + ' times in total (OpenAlex)' : '';
       modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); });
+      noteEl.hidden = mode !== 'cites';
       if (mode === 'cites') {
         var cy = Object.keys(perYear).sort();
         var cmax = Math.max.apply(null, cy.map(function (y) { return perYear[y]; }).concat([1]));
         chartEl.innerHTML = cy.length ? cy.map(function (y) {
-          return '<span class="col" title="' + y + ': cited ' + perYear[y] + ' times"><span class="n">' + perYear[y] +
-            '</span><span class="bar cites" style="height:' + Math.max(2, Math.round((perYear[y] / cmax) * 56)) + 'px"></span><span class="y">' + y + '</span></span>';
+          return '<button type="button" class="col cy" data-cy="' + y + '" aria-pressed="' + (citeYear === y) + '" title="Cited ' + perYear[y] +
+            ' times in ' + y + ': click to see which publications"><span class="n">' + perYear[y] +
+            '</span><span class="bar cites" style="height:' + Math.max(2, Math.round((perYear[y] / cmax) * 56)) + 'px"></span><span class="y">' + y + '</span></button>';
         }).join('') : '<p class="status">No citation data for this selection.</p>';
+        chartEl.querySelectorAll('.cy').forEach(function (c) {
+          c.addEventListener('click', function () {
+            citeYear = citeYear === c.dataset.cy ? '' : c.dataset.cy;
+            setUrl();
+            render();
+            if (citeYear) listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
       }
       // Chart (oldest → newest), stacked by kind
       var max = Math.max.apply(null, years.map(function (y) { return byYear[y].length; }).concat([1]));
@@ -335,6 +353,32 @@ const whereLabel: Record<string, string> = {
         return '<button type="button" class="col" data-y="' + y + '" title="' + y + ': ' + n + ' (' + a + ' about the infrastructure, ' + (n - a) + ' research enabled)"><span class="n">' + n +
           '</span><span class="bar enabled" style="height:' + Math.max(n - a ? 2 : 0, h(n - a)) + 'px"></span><span class="bar about" style="height:' + Math.max(a ? 2 : 0, h(a)) + 'px"></span><span class="y">' + y + '</span></button>';
       }).join('');
+      function entry(p) {
+        var href = p.doi ? 'https://doi.org/' + p.doi : p.url;
+        var inYear = citeYear && p.cites && p.cites.by_year[citeYear] ? ' (' + p.cites.by_year[citeYear] + '× in ' + citeYear + ')' : '';
+        var cited = p.cites && p.cites.cited_by ? '<a class="cites" href="https://openalex.org/works?filter=cites:' + esc(p.cites.openalex) +
+          '" target="_blank" rel="noopener noreferrer" title="Works citing this publication, in OpenAlex">Cited ' + p.cites.cited_by + '×' + inYear + '</a>' : '';
+        var facs = p.facilities.map(function (f) { return '<a class="fac" href="' + esc(FACURL[f] || '#') + '">' + esc(FAC[f] || f) + '</a>'; }).join('');
+        return '<li><a class="t" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + '</a>' +
+          '<div class="m">' + esc(p.authors) + (p.year ? ' · ' + esc(p.year) : '') + (p.venue ? ' · <em>' + esc(p.venue) + '</em>' : '') + '</div>' +
+          '<div class="tags">' + badge(p) + (p.type && p.type !== 'article' && OUT[p.type] ? '<span class="otype">' + esc(OUT[p.type].label) + '</span>' : '') + cited + '<span class="cat ' + esc(p.category) + '">' + esc(CATS[p.category] || '') + '</span>' + facs + viaText(p.found) + '</div></li>';
+      }
+      if (mode === 'cites' && citeYear) {
+        // Which publications were cited in the chosen year, most cited first (each OpenAlex work once)
+        var seenW = {};
+        var citedIn = items.filter(function (p) {
+          if (!p.cites || !p.cites.by_year[citeYear] || seenW[p.cites.openalex]) return false;
+          seenW[p.cites.openalex] = 1;
+          return true;
+        }).sort(function (a, b) { return b.cites.by_year[citeYear] - a.cites.by_year[citeYear]; });
+        var nIn = citedIn.reduce(function (t, p) { return t + p.cites.by_year[citeYear]; }, 0);
+        listEl.innerHTML = '<div class="cy-head"><span><strong>Cited in ' + esc(citeYear) + '</strong>: ' + nIn + ' citations of ' + citedIn.length +
+          (citedIn.length === 1 ? ' publication' : ' publications') + ', most cited first.</span> <button type="button" class="cy-clear">Show all by year of publication</button></div>' +
+          '<ul class="entries">' + citedIn.map(entry).join('') + '</ul>';
+        listEl.querySelector('.cy-clear').addEventListener('click', function () { citeYear = ''; setUrl(); render(); });
+        statusEl.textContent = citedIn.length + ' cited in ' + citeYear;
+        return;
+      }
       listEl.innerHTML = years.length ? '' : '<p>No publications found.</p>';
       years.forEach(function (y, i) {
         var open = q || openYears.has(y) || (openYears.size === 0 && i < 2);
@@ -343,15 +387,7 @@ const whereLabel: Record<string, string> = {
         sec.id = 'y-' + y;
         sec.innerHTML = '<button type="button" class="year-toggle" aria-expanded="' + !!open + '"><span class="yl">' + y +
           '</span> <span class="yc">(' + byYear[y].length + ')</span><span class="chev" aria-hidden="true">▾</span></button>' +
-          '<ul class="entries"' + (open ? '' : ' hidden') + '>' + byYear[y].map(function (p) {
-            var href = p.doi ? 'https://doi.org/' + p.doi : p.url;
-            var cited = p.cites && p.cites.cited_by ? '<a class="cites" href="https://openalex.org/works?filter=cites:' + esc(p.cites.openalex) +
-              '" target="_blank" rel="noopener noreferrer" title="Works citing this publication, in OpenAlex">Cited ' + p.cites.cited_by + '×</a>' : '';
-            var facs = p.facilities.map(function (f) { return '<a class="fac" href="' + esc(FACURL[f] || '#') + '">' + esc(FAC[f] || f) + '</a>'; }).join('');
-            return '<li><a class="t" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + '</a>' +
-              '<div class="m">' + esc(p.authors) + (p.venue ? ' · <em>' + esc(p.venue) + '</em>' : '') + '</div>' +
-              '<div class="tags">' + badge(p) + (p.type && p.type !== 'article' && OUT[p.type] ? '<span class="otype">' + esc(OUT[p.type].label) + '</span>' : '') + cited + '<span class="cat ' + esc(p.category) + '">' + esc(CATS[p.category] || '') + '</span>' + facs + viaText(p.found) + '</div></li>';
-          }).join('') + '</ul>';
+          '<ul class="entries"' + (open ? '' : ' hidden') + '>' + byYear[y].map(entry).join('') + '</ul>';
         var btn = sec.querySelector('.year-toggle');
         var ul = sec.querySelector('.entries');
         btn.addEventListener('click', function () {
@@ -362,7 +398,7 @@ const whereLabel: Record<string, string> = {
         });
         listEl.appendChild(sec);
       });
-      chartEl.querySelectorAll('.col').forEach(function (c) {
+      chartEl.querySelectorAll('.col[data-y]').forEach(function (c) {
         c.addEventListener('click', function () {
           var sec = document.getElementById('y-' + c.dataset.y);
           if (!sec) return;
@@ -383,8 +419,8 @@ const whereLabel: Record<string, string> = {
     if (facEl) facEl.addEventListener('change', function () { setUrl(); render(); });
     chkEl.addEventListener('change', function () { setUrl(); render(); });
     kindBtns.forEach(function (b) { b.addEventListener('click', function () { kind = b.dataset.kind; setUrl(); render(); }); });
-    modeBtns.forEach(function (b) { b.addEventListener('click', function () { mode = b.dataset.mode; render(); }); });
-    outBtns.forEach(function (b) { b.addEventListener('click', function () { out = b.dataset.out; openYears.clear(); setUrl(); render(); }); });
+    modeBtns.forEach(function (b) { b.addEventListener('click', function () { mode = b.dataset.mode; citeYear = ''; setUrl(); render(); }); });
+    outBtns.forEach(function (b) { b.addEventListener('click', function () { out = b.dataset.out; citeYear = ''; openYears.clear(); setUrl(); render(); }); });
     loadZotero().then(function (z) {
       all = merge(h, z);
       render();
@@ -434,7 +470,14 @@ const whereLabel: Record<string, string> = {
   .pub-chart :global(.bar.enabled) { background: var(--blue); border-radius: 3px 3px 0 0; }
   .pub-chart :global(.bar.about) { background: var(--navy); }
   .pub-chart :global(.bar.cites) { background: #1a6b38; border-radius: 3px 3px 0 0; }
-  .pub-chart :global(span.col) { cursor: default; }
+  .pub-chart :global(.col.cy[aria-pressed='true'] .bar) { background: var(--navy); }
+  .pub-chart :global(.col.cy[aria-pressed='true'] .y) { color: var(--navy); font-weight: 700; }
+  .chart-note { font-size: 0.85rem; color: var(--muted); margin: -0.5rem 0 1rem; }
+  .pub-list :global(.cy-head) {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; justify-content: space-between;
+    border-bottom: 3px solid #1a6b38; padding-bottom: 0.4rem; margin-top: 1rem;
+  }
+  .pub-list :global(.cy-clear) { font: inherit; font-size: 0.85rem; background: none; border: 0; color: var(--blue); cursor: pointer; text-decoration: underline; padding: 0; }
   .pub-chart :global(.col:hover .bar) { opacity: 0.8; }
   .pub-chart :global(.n), .pub-chart :global(.y) { font-size: 0.62rem; color: var(--muted); line-height: 1.3; }
   .pub-list :global(.year) { margin-top: 1.25rem; scroll-margin-top: 90px; }

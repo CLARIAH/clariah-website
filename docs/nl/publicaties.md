@@ -231,7 +231,10 @@ Wat er op de site staat:
 
 - bij elke publicatie **Cited 12×**, met een link naar de citerende publicaties in OpenAlex;
 - boven de grafiek het **totaal** voor wat je geselecteerd hebt (soort, faciliteit, alleen gecontroleerd);
-- een grafiek **citaties per jaar** naast publicaties per jaar;
+- een grafiek **citaties per jaar** naast publicaties per jaar. Die telt de citaties die in een jaar zijn
+  *ontvangen* (het jaar van de citerende publicatie), niet het jaar van verschijnen: een artikel uit 2022 dat in 2026
+  wordt geciteerd, telt mee in 2026. Klik op een jaar om te zien welke publicaties toen zijn geciteerd, het meest
+  geciteerd bovenaan (link: `/publications/?cited=2026`);
 - op elke faciliteitspagina het totaal voor die faciliteit;
 - als open data: `/api/publication-citations.json`.
 

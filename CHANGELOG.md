@@ -9,6 +9,11 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.9.1 (8 December 2026)
+
+- Citations per year: the chart explains that it counts citations received in a year, and a click on a year lists
+  which publications were cited then, most cited first (`/publications/?cited=2026`).
+
 ## v0.9.0 (8 December 2026)
 
 - **Publications and other outputs**: presentations, posters, teaching material, software and other outputs are

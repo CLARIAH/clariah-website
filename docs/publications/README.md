@@ -129,7 +129,7 @@ publication shown (`verified`, `unchecked`) is cited: by OpenAlex id, or by DOI 
 | `src/data/publication-citations.json` | per publication file: OpenAlex id, `cited_by`, `by_year`; per Zotero DOI the same under `zotero` |
 | `src/data/publication-citations-history.csv` | a snapshot once a week: `date, publication, openalex, cited_by` (Zotero items as `doi:<doi>`) |
 | `/api/publication-citations.json` | the current numbers per publication, with the total |
-| `/publications/` | *Cited N×* per publication (links to the citing works in OpenAlex), the total for the current filters, and a chart of citations per year |
+| `/publications/` | *Cited N×* per publication (links to the citing works in OpenAlex), the total for the current filters, and a chart of citations per year: citations *received* in that year (year of the citing work, not of publication); clicking a year lists the publications cited that year, most cited first (`?cited=<year>`) |
 | facility pages | the total for the facility's publications |
 | `/api/publications.json` | `sameAs` = the OpenAlex work (schema.org has no property for a citation count) |
 
