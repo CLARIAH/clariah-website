@@ -196,8 +196,18 @@ niet terug moet komen.
 ### Een publicatie toevoegen die ontbreekt
 
 Klik op **Add a publication**, vul ten minste **Title**, **Year**, **DOI** of **Link** in, en kies een status. Of
-vraag de onderzoeker de publicatie toe te voegen aan de CLARIAH-groep in Zotero. Vul in Zotero altijd de **DOI**
-in als die er is: zonder DOI telt de website geen citaties.
+vraag de onderzoeker hoe de publicatie CLARIAH vermeldt: met het grantnummer in de financieringsgegevens en de
+faciliteit in de acknowledgements vinden de zoekopdrachten haar vanzelf.
+
+Een **presentatie, poster, rapport of lesmateriaal** zonder uitgever hoort op Zenodo, in de CLARIAH-community
+(<https://zenodo.org/communities/clariah>). Daar krijgt het een DOI. Een curator van CLARIAH accepteert het, en de
+website neemt het de volgende nacht over, als gecontroleerd.
+
+### Publicaties en ander werk
+
+De pagina Publications heeft twee tabs: **Publications** en **Presentations, teaching & other outputs**. Welke tab,
+bepaalt het veld **Type of output**. Staat iets onder de verkeerde tab, bijvoorbeeld een artikel als "Other", pas
+dan het type aan. Een regel zonder type telt als publicatie.
 
 Citaties (**Cited 12×** bij een publicatie) haalt de website elke nacht zelf op bij OpenAlex. Daar hoef je niets
 voor te doen.
@@ -346,5 +356,6 @@ handleiding bij de versie van de website hoort: de nieuwste staat altijd online 
 | Foto's bij een event | clariah-website → Events → Photos afterwards |
 | Publications: beoordelen, toevoegen, Harvest now | clariah-website → Publications → All publications |
 | Publications: zoekopdrachten | clariah-website → Publications → Search settings (in overleg) |
+| Presentaties, posters, rapporten, lesmateriaal | Zenodo, community CLARIAH (verschijnt vanzelf onder *Presentations, teaching & other outputs*) |
 | Publications van een faciliteit | de lijst van die faciliteit (nu: Media Suite) |
 | Homepage, About, Strategy, Learn, menu | via de beheerder |

@@ -1,3 +1,10 @@
 [
- { "id": "2288915", "name": "Media Studies CLARIAH WP5", "category": "enabled" }
+ {
+  "id": "2288915",
+  "name": "Media Studies CLARIAH WP5",
+  "category": "enabled",
+  "exclude": [
+   { "doi": "10.1177/147041290200100202", "reason": "Literature collected by the group (Mitchell 2002), not a CLARIAH output" }
+  ]
+ }
 ]

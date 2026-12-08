@@ -25,16 +25,55 @@ methodesectie genoemd, niet in de titel. Daarom leggen we de verantwoordelijkhei
 Dit is hetzelfde model als bij de faciliteitsbeschrijvingen (Facility Profiles). Net als die beschrijving kan het
 bijhouden van de publicatielijst onderdeel worden van de afspraken met de faciliteiten.
 
-# 1. Bronnen, en één lijst om te controleren
+Naast publicaties maakt CLARIAH veel ander werk: presentaties, posters, lesmateriaal, rapporten, software. Die staan
+op de website apart, onder *Presentations, teaching & other outputs*, zodat ze het aantal publicaties niet
+opblazen.
+
+# 1. Waar publicaties al staan
+
+Er is geen apart CLARIAH-register nodig waarin onderzoekers hun publicaties nog een keer invoeren. Publicaties
+worden al vastgelegd: door universiteiten in hun onderzoeksinformatiesysteem (zoals Pure), door uitgevers bij
+Crossref, en van daaruit in open databanken als OpenAIRE en OpenAlex. Dubbel invoeren werkt bovendien niet lang. De
+Zotero-groep van CLARIAH-PLUS laat dat zien: die werd bijgehouden zolang een werkpakket ervoor zorgde, en staat stil
+sinds het project afliep.
+
+Wat CLARIAH moet weten is niet *dat* een publicatie bestaat, maar *dat CLARIAH haar mogelijk maakte*. Die koppeling
+moet in de publicatie zelf zitten, zodat ze automatisch te vinden is. Per soort werk is er een plek die al bestaat:
+
+| Soort werk | Waar het al staat | Hoe CLARIAH het vindt |
+|---|---|---|
+| Wetenschappelijke publicaties | Pure en andere universitaire systemen; via Crossref en OpenAIRE in OpenAlex | zoekopdrachten op het grantnummer in de financieringsgegevens, en op CLARIAH of de faciliteit in de tekst |
+| Onderzoek dat een faciliteit gebruikte | de faciliteit kent haar gebruikers | de publicatielijst van de faciliteit |
+| Werk zonder uitgever: rapporten, presentaties, posters, lesmateriaal, software | **Zenodo**, in de CLARIAH-community | de community wordt rechtstreeks uitgelezen; alles daarin hoort per definitie bij CLARIAH |
+
+Van partners en onderzoekers vragen we daarom drie dingen, en geen nieuw register:
+
+1. **Goed vermelden.** Noem het grantnummer in de financieringsgegevens bij het indienen van een artikel, zodat het
+   in Crossref en OpenAIRE terechtkomt, en gebruik de aanbevolen citatie van de faciliteit. Dan vinden de
+   zoekopdrachten het vanzelf. Wordt een publicatie in Pure gekoppeld aan het CLARIAH-project met het
+   NWO-grantnummer, dan kan die koppeling ook OpenAIRE bereiken; dat is per universiteit na te gaan.
+2. **Werk zonder uitgever op Zenodo zetten**, in de CLARIAH-community. Het krijgt daar een DOI, en is daardoor
+   vindbaar en citeerbaar.
+3. **Faciliteiten houden hun eigen lijst bij**, zoals de Media Suite nu doet.
+
+Zotero blijft welkom voor groepen die er graag mee werken: de website leest bestaande groepen mee. Maar het is geen
+plek die we van partners vragen bij te houden.
+
+# 2. Bronnen, en één lijst om te controleren
 
 | Wat | Wie | Waar |
 |---|---|---|
 | Lijsten van faciliteiten | elke kernfaciliteit, voor zichzelf | een *CLARIAH Publication List* op een vaste URL |
+| De CLARIAH-community op Zenodo | wie werk zonder uitgever deelt; een curator van CLARIAH accepteert het | <https://zenodo.org/communities/clariah> |
 | Zoekopdrachten van CLARIAH | CLARIAH-coördinatie | in Pages CMS: *Publications → Search settings* |
 | De publicaties zelf, één per regel | CLARIAH-coördinatie beoordeelt ze | in Pages CMS: *Publications → All publications* |
 
-Daarnaast kunnen onderzoekers hun publicaties zelf toevoegen aan een CLARIAH-groep in Zotero. Die worden er in de
-browser bij gehaald.
+Daarnaast leest de website bestaande CLARIAH-groepen in Zotero mee. Staat daar iets in dat geen CLARIAH-werk is,
+bijvoorbeeld literatuur die de groep verzamelde, dan kan het worden uitgesloten (`exclude` in
+`src/data/publication-zotero-groups.json`, met de reden).
+
+Wat uit de Zenodo-community komt, telt als **gecontroleerd**: een curator van CLARIAH heeft het geaccepteerd. Het
+soort werk neemt de website over van Zenodo (presentatie, lesmateriaal, rapport, …).
 
 **Elke nacht** draait er een zoekronde. Die haalt de lijsten van de faciliteiten op en voert de zoekopdrachten uit,
 en haalt dubbelingen weg (op DOI, anders op titel). Elke nieuwe vondst wordt een regel in Pages CMS, met de
@@ -46,7 +85,16 @@ leest die regels rechtstreeks. Een beoordeling staat daardoor na een paar minute
 gezocht hoeft te worden. Dezelfde regels voeden het blok *Publications* op elke faciliteitpagina, de open API en de
 CLARIAH-connector voor AI-assistenten.
 
-# 2. Gecontroleerd of nog niet: de status
+## Publicaties en ander werk
+
+Elke regel heeft een **Type of output**. Artikelen, conferentiebijdragen, boeken en hoofdstukken, proefschriften,
+preprints, rapporten en reviews zijn **publicaties**. Presentaties, posters, lesmateriaal, software, datasets,
+video's, blogposts, webpagina's, media-optredens en voorstellen zijn **ander werk**. Op de website staan ze onder
+twee tabs, elk met eigen aantallen, grafiek en citaties. Het type komt uit de bron (OpenAlex, OpenAIRE, Zenodo,
+Zotero) en is in Pages CMS aan te passen. Een regel zonder type, zoals vaak in de lijst van een faciliteit, telt als
+publicatie.
+
+# 3. Gecontroleerd of nog niet: de status
 
 | Status | Betekenis | Op de site |
 |---|---|---|
@@ -75,7 +123,7 @@ later opduikt, gaat eerst langs een mens.
 Tijdens de inhaalslag blijven ongecontroleerde publicaties van alle jaren zichtbaar, met hun label. Wie alleen
 gecontroleerde publicaties wil zien, vinkt *Checked only* aan.
 
-# 3. Zoekopdrachten als data
+# 4. Zoekopdrachten als data
 
 Een zoekopdracht is geen verborgen code in een script, maar een gegeven dat iedereen kan lezen en de redactie in
 het CMS kan aanpassen. Per zoekopdracht staat vast:
@@ -120,7 +168,7 @@ controle*.
 Na de eerste run staan er 90 publicaties op de site, waarvan 29 gecontroleerd (de lijst van de Media Suite). Met
 Zotero erbij zijn het er ruim 450.
 
-# 4. Pilot: de Media Suite
+# 5. Pilot: de Media Suite
 
 De Media Suite had al een eigen pijplijn (`mediasuite-publication-search`). Die zoekt in dezelfde vier databases;
 een medewerker beoordeelt elke vondst, en alle besluiten worden bewaard. Tot nu toe: 74 beoordeeld, 29 relevant.
@@ -142,7 +190,7 @@ Nog te doen, en mee te nemen in de overgang naar productie bij Beeld & Geluid:
 - **Vaste ritme.** Bijvoorbeeld maandelijks zoeken en beoordelen.
 - **Afbakening `complete_through`.** Vastleggen tot welk jaar alles beoordeeld is.
 
-# 5. Faciliteiten citeerbaar maken
+# 6. Faciliteiten citeerbaar maken
 
 Zoeken op de naam van een tool in volledige teksten blijft een benadering. Exact tellen kan pas als onderzoekers een
 vaste identifier citeren. Mogelijkheden, van snel naar grondig:
@@ -173,7 +221,7 @@ vaste identifier citeren. Mogelijkheden, van snel naar grondig:
 De drie NWO-grants (CLARIAH-PLUS, SSHOC-NL, Macroscope) hebben al een Crossref-grant-DOI (10.61686/…). Die staan bij
 de projecten.
 
-# 6. Citaties
+# 7. Citaties
 
 Hoe vaak een publicatie wordt geciteerd, is na het aantal publicaties het sterkste getal voor impact. De harvester
 haalt het daarom elke nacht op bij **OpenAlex**, voor elke publicatie die op de site staat en voor de items met een
@@ -194,11 +242,15 @@ Twee kanttekeningen:
 
 - **OpenAlex telt anders dan Google Scholar**: meestal lager, en anders dan Scopus of Web of Science. Het voordeel is
   dat OpenAlex open is: iedereen kan de telling controleren.
-- **Zonder DOI geen telling.** In december 2026 had maar 64 van de 382 items in de Zotero-groep een DOI. DOI's
-  aanvullen in Zotero is de snelste weg naar vollediger cijfers.
+- **Zonder DOI geen telling.** In december 2026 had maar 64 van de 411 items in de Zotero-groep een DOI. Dat ligt
+  vooral aan wat erin staat: 221 presentaties, 36 blogposts en tientallen webpagina's, video's en software, die
+  zelden een DOI hebben. Van de 37 tijdschriftartikelen had 22 een DOI.
+- **Let op wat er in een bron staat.** In de Zotero-groep stond ook literatuur die de groep verzamelde. Eén boek uit
+  2002, ruim 1.000 keer geciteerd, verdubbelde bijna het totaal. Het is uitgesloten; zo'n controle hoort bij elke
+  nieuwe bron.
 
-Eerste meting (8 december 2026): de publicaties op de site zijn samen ruim 1.500 keer geciteerd, gemeten over 91
-publicaties die OpenAlex kent.
+Eerste meting (8 december 2026): de publicaties en het andere werk op de site zijn samen bijna 500 keer geciteerd,
+gemeten over 90 titels die OpenAlex kent.
 
 **ODISSEI** houdt met een eigen *citations tracker* hetzelfde bij voor de publicaties in hun Zotero-groep, ook via
 OpenAlex. Wij houden onze eigen lijst bij, maar twee dingen zijn het overnemen waard: ODISSEI laat ontbrekende DOI's
@@ -206,16 +258,17 @@ voorstellen door OpenAlex, die een mens eerst bevestigt voordat ze in Zotero wor
 wijziging); en ze publiceren lijsten met items zonder DOI en mogelijke dubbelingen. Bij publicaties die door
 SSHOC-NL zijn gefinancierd, is afstemming verstandig: die tellen beide infrastructuren mee.
 
-# 7. Wie doet wat
+# 8. Wie doet wat
 
 | Rol | Taak |
 |---|---|
 | Kernfaciliteit | eigen lijst bijhouden en publiceren; vondsten beoordelen; `complete_through` bijwerken; aanbevolen citatie publiceren |
 | CLARIAH-coördinatie | zoekopdrachten beheren; kandidaten beoordelen die niet bij één faciliteit horen; besluiten vastleggen; inhaalslag per jaar |
-| Onderzoekers | publicaties toevoegen in Zotero; grant en faciliteit noemen in de acknowledgements, met de aanbevolen citatie |
+| Onderzoekers | grantnummer in de financieringsgegevens en de faciliteit in de acknowledgements, met de aanbevolen citatie; werk zonder uitgever op Zenodo in de CLARIAH-community |
+| Zenodo-curator (CLARIAH) | aanvragen voor de community beoordelen |
 | Website (automatisch) | samenvoegen, herkomst bijhouden, tonen, open data |
 
-# 8. Volgende stappen
+# 9. Volgende stappen
 
 1. **Ervaring opdoen met beoordelen in Pages CMS.** Blijkt openklikken per publicatie te omslachtig, dan kan er
    later een eigen controlepagina bij, met kleuren en vinkjes per regel.
@@ -227,6 +280,9 @@ SSHOC-NL zijn gefinancierd, is afstemming verstandig: die tellen beide infrastru
 5. **Citeerbaarheid**: afspraak over een aanbevolen citatie per faciliteit, en verkennen van een DataCite-service-DOI.
 6. **Statistieken**: aantallen en citaties per jaar, per soort en per faciliteit voor de statistiekpagina en voor
    rapportages; de groei van citaties uit de wekelijkse momentopnamen.
-7. **DOI's aanvullen in Zotero**, eventueel met voorstellen uit OpenAlex die een mens bevestigt (zoals ODISSEI doet).
+7. **DOI's aanvullen in Zotero** voor de artikelen die er nog geen hebben, eventueel met voorstellen uit OpenAlex
+   die een mens bevestigt (zoals ODISSEI doet).
+8. **Partners informeren** over de drie vragen uit hoofdstuk 1, en nagaan bij één universiteit of een koppeling in
+   Pure aan het CLARIAH-project OpenAIRE bereikt.
 
 Technische specificatie: `docs/publications/README.md` in de website-repository.

@@ -9,6 +9,16 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.9.0 (8 December 2026)
+
+- **Publications and other outputs**: presentations, posters, teaching material, software and other outputs are
+  listed under their own tab, so they no longer count as publications. The type can be corrected in Pages CMS
+  (*Type of output*) and sets the schema.org type in the open data.
+- **Zenodo**: the CLARIAH community on Zenodo is read directly; its records count as checked.
+- Zotero items that are not CLARIAH outputs can be excluded (one book from 2002 had nearly doubled the citation
+  total).
+- Documentation: where publications already live, and what CLARIAH asks of partners.
+
 ## v0.8.0 (8 December 2026)
 
 - **Citations**: how often each publication is cited, from OpenAlex, also for the Zotero items with a DOI. Shown per

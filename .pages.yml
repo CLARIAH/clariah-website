@@ -246,7 +246,11 @@ content:
           - { name: found_by, label: Found via, type: string, list: true, readonly: true }
           - { name: first_found, label: First found, type: string, readonly: true }
           - { name: openalex, label: OpenAlex id, type: string, readonly: true }
-          - { name: type, label: Type, type: string, hidden: true }
+          - name: type
+            label: Type of output
+            type: select
+            description: 'Publications (article … publication) are listed under Publications; the others under Presentations, teaching & other outputs. Empty counts as a publication.'
+            options: { values: [{ value: article, label: Article }, { value: conference-paper, label: 'Conference paper' }, { value: book, label: Book }, { value: book-chapter, label: 'Book chapter' }, { value: dissertation, label: Dissertation }, { value: preprint, label: Preprint }, { value: report, label: Report }, { value: review, label: Review }, { value: publication, label: 'Publication (other)' }, { value: presentation, label: Presentation }, { value: poster, label: Poster }, { value: lesson, label: 'Teaching material' }, { value: software, label: Software }, { value: dataset, label: Dataset }, { value: video, label: Video }, { value: audio, label: 'Podcast or audio' }, { value: image, label: Image }, { value: blog, label: 'Blog post' }, { value: webpage, label: 'Web page' }, { value: media, label: 'In the media' }, { value: event, label: Event }, { value: proposal, label: Proposal }, { value: other, label: 'Other output' }] }
           - { name: harvest_status, label: Status set by the harvester, type: string, hidden: true }
 
       - name: publication-searches

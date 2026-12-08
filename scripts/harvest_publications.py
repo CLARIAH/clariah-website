@@ -3,6 +3,7 @@
 Usage (from the repo root; also run nightly and by the "Harvest now" button in Pages CMS,
 .github/workflows/harvest-publications.yml):
     python3 scripts/harvest_publications.py
+    python3 scripts/harvest_publications.py --no-searches     # lists, Zenodo, citations only (testing)
     python3 scripts/harvest_publications.py --local media-suite=../../mediasuite-publication-search/clariah-publications.json
 
 How the list is organised (docs/publications/README.md):
@@ -10,6 +11,9 @@ How the list is organised (docs/publications/README.md):
                      facility's `publications` field in the registry, or `clariah:publications` in its Facility
                      Profile. --local id=path reads a list from a file (pilots). The last good copy is kept in
                      src/data/publication-lists/<id>.json and used when the source cannot be reached.
+  - Zenodo           The CLARIAH community on Zenodo (src/data/publication-zenodo-communities.json): reports,
+                     presentations, posters, teaching material. A community curator accepts every record, so these
+                     count as checked (by CLARIAH). Zenodo's resource type is taken over (presentation, lesson, …).
   - Searches         src/data/publication-searches.yml (Pages CMS): searches in OpenAlex, OpenAIRE, Semantic
                      Scholar and CORE. `show: auto` → new finds are shown, labelled "not yet checked";
                      `show: review` → new finds wait for checking.
@@ -258,6 +262,53 @@ def run_core(s):
 SOURCES = {'openalex': run_openalex, 'openaire': run_openaire, 'semanticscholar': run_semanticscholar, 'core': run_core}
 
 
+# ─────────────────────────────── Zenodo communities ───────────────────────────────
+
+# Zenodo resource types → the types used on the site (docs/publications/README.md, "Types of output").
+ZENODO_TYPES = {
+    'article': 'article', 'conferencepaper': 'conference-paper', 'book': 'book', 'section': 'book-chapter',
+    'thesis': 'dissertation', 'preprint': 'preprint', 'report': 'report', 'deliverable': 'report',
+    'workingpaper': 'report', 'technicalnote': 'report', 'datamanagementplan': 'report', 'proposal': 'proposal',
+    'presentation': 'presentation', 'poster': 'poster', 'lesson': 'lesson', 'software': 'software',
+    'dataset': 'dataset', 'video': 'video', 'image': 'image', 'event': 'event',
+}
+
+
+def zenodo_type(rt):
+    rt = rt or {}
+    return ZENODO_TYPES.get(rt.get('subtype') or '') or ZENODO_TYPES.get(rt.get('type') or '') or (
+        'publication' if rt.get('type') == 'publication' else 'other')
+
+
+def zenodo_name(n):
+    last, _, first = (n or '').partition(', ')
+    return f'{first} {last}'.strip() if first else (n or '')
+
+
+def run_zenodo(community):
+    """All records of a Zenodo community (public API, 25 per page). Returns (records, api, total) or (None, …)."""
+    api = f'https://zenodo.org/api/communities/{community}/records'
+    out, page, total = [], 1, None
+    while True:
+        data = fetch(f'{api}?size=25&page={page}&sort=newest')
+        if data is None:
+            return None, api, total
+        hits = data['hits']['hits']
+        total = data['hits']['total']
+        for x in hits:
+            m = x.get('metadata') or {}
+            r = record(m.get('title'), [zenodo_name(c.get('name')) for c in m.get('creators') or []],
+                       m.get('publication_date'), x.get('doi'),
+                       (x.get('links') or {}).get('self_html') or (x.get('links') or {}).get('html'), 'Zenodo',
+                       zenodo_type(m.get('resource_type')), '', 'Zenodo')
+            r['_created'] = (x.get('created') or '')[:10]
+            out.append(r)
+        if not hits or len(out) >= total or page >= 40:
+            return out, api, total
+        page += 1
+        time.sleep(0.5)
+
+
 # ─────────────────────────────── Facility lists ───────────────────────────────
 
 def front_matter(path):
@@ -385,6 +436,7 @@ def zotero_dois():
     groups = json.loads((DATA / 'publication-zotero-groups.json').read_text())
     dois, ok = set(), True
     for g in groups:
+        skip = {norm_doi(x['doi']) for x in g.get('exclude', [])}
         start = 0
         while True:
             batch = fetch(f"https://api.zotero.org/groups/{g['id']}/items/top?format=json&limit=100&v=3&start={start}")
@@ -395,7 +447,7 @@ def zotero_dois():
                 d = it.get('data') or {}
                 m = re.search(r'(?im)^\s*DOI:\s*(\S+)', d.get('extra') or '')
                 doi = norm_doi(d.get('DOI') or (m.group(1) if m else ''))
-                if doi.startswith('10.') and not re.search(r'[|,]', doi):
+                if doi.startswith('10.') and not re.search(r'[|,]', doi) and doi not in skip:
                     dois.add(doi)
             if len(batch) < 100:
                 break
@@ -465,6 +517,8 @@ def write_citations(items, ok, files, zotero=None, zotero_ok=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--local', action='append', default=[], help='id=path: read a facility publication list from a file')
+    ap.add_argument('--no-searches', action='store_true',
+                    help='skip the database searches (testing; keeps their last results and numbers)')
     args = ap.parse_args()
     local = dict(x.split('=', 1) for x in args.local)
     config = yaml.safe_load((DATA / 'publication-searches.yml').read_text())
@@ -503,6 +557,8 @@ def main():
                     p[f] = r[f]
             if r['source'] == 'OpenAlex' and p['source'] != 'OpenAlex':
                 p.update({f: r[f] for f in ('title', 'url', 'venue', 'source') if r.get(f)})
+        if r['source'] == 'Zenodo':  # Zenodo publishes the record: its resource type is the precise one
+            p['type'] = p['zenodo_type'] = r['type']
         return p
 
     # 1. Facility lists (configured URL, --local file, or the last good copy)
@@ -537,12 +593,38 @@ def main():
         })
         log(f'  list {fid}: {counts}')
 
+    # 1b. Zenodo communities: everything in them was accepted by a CLARIAH curator, so it counts as checked.
+    zenodo_meta = []
+    for c in json.loads((DATA / 'publication-zenodo-communities.json').read_text()):
+        recs, api, total = run_zenodo(c['id'])
+        fid = f"zenodo:{c['id']}"
+        maintainers[fid] = c.get('name') or f"Zenodo community {c['id']}"
+        for r in recs or []:
+            p = add(r)
+            if not p:
+                continue
+            if fid not in p['found_by']:
+                p['found_by'].append(fid)
+            p['categories'].append(c.get('category', 'about'))
+            p['checks'].append((r['_created'] or TODAY, fid, 'verified'))
+        last = next((z for z in json.loads((DATA / 'publication-sources.json').read_text()).get('zenodo', [])
+                     if z['id'] == c['id']), {}) if (DATA / 'publication-sources.json').exists() else {}
+        ok = recs is not None
+        zenodo_meta.append({'id': c['id'], 'name': c.get('name'), 'url': f"https://zenodo.org/communities/{c['id']}",
+                            'api': api, 'ok': ok, 'records': total if ok else last.get('records'),
+                            'last_success': TODAY if ok else last.get('last_success')})
+        log(f"  zenodo {c['id']}: {total if ok else 'failed'}")
+
     # 2. Searches (when one fails, the last known numbers are kept, with the date of the last success)
     prev_file = DATA / 'publication-sources.json'
     prev = {m['id']: m for m in json.loads(prev_file.read_text()).get('searches', [])} if prev_file.exists() else {}
     search_meta = []
     for s in searches:
         if s.get('active') is False:
+            continue
+        if args.no_searches:
+            if s['id'] in prev:
+                search_meta.append(prev[s['id']])
             continue
         log(f"  search {s['id']} ({s['source']})")
         results, api, total = SOURCES[s['source']](s)
@@ -617,6 +699,8 @@ def main():
         for f in META:
             if not fm.get(f) and p.get(f):
                 fm[f] = p[f]
+        if p.get('zenodo_type') and fm.get('type') in (None, '', 'other', 'article', 'publication'):
+            fm['type'] = p['zenodo_type']
         fm['found_by'] = list(dict.fromkeys((fm.get('found_by') or []) + p['found_by']))
         fm['facilities'] = sorted(set(fm.get('facilities') or []) | set(facs))
         if fm.get('status') == fm.get('harvest_status'):  # not touched by a person: the harvester may update it
@@ -636,7 +720,7 @@ def main():
 
     (DATA / 'publication-sources.json').write_text(json.dumps({
         'harvested': TODAY, 'complete_through': config.get('complete_through'),
-        'lists': lists_meta, 'searches': search_meta,
+        'lists': lists_meta, 'zenodo': zenodo_meta, 'searches': search_meta,
     }, ensure_ascii=False, indent=1))
     write_citations(citations, citations_ok, files, zotero_cites, zotero_ok)
     counts = {}

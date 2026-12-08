@@ -10,16 +10,66 @@ The Publications page shows two kinds of publications:
 For impact, the second kind matters most. It is also the hardest to find, because a facility is mentioned
 somewhere in the full text, not in the title. That is why facilities keep their own lists.
 
+Presentations, posters, teaching material, software and other outputs are listed separately (see *Types of
+output*), so they do not inflate the number of publications.
+
+## Where publications already live
+
+A separate CLARIAH register, in which researchers enter their publications once more, is not needed. Publications
+are already recorded: by universities in their research information systems (such as Pure), by publishers at
+Crossref, and from there in open databases such as OpenAIRE and OpenAlex. Double entry also does not last: the
+CLARIAH-PLUS Zotero group was kept up while a work package looked after it, and stopped when the project ended.
+
+What CLARIAH needs to know is not *that* a publication exists but *that CLARIAH made it possible*. That link has to
+be in the publication itself, so it can be found automatically. Each kind of output already has a home:
+
+| Kind of output | Where it already lives | How CLARIAH finds it |
+|---|---|---|
+| Scholarly publications | Pure and other university systems; via Crossref and OpenAIRE in OpenAlex | searches on the grant number in the funding data, and on CLARIAH or the facility in the text |
+| Research that used a facility | the facility knows its users | the facility's publication list |
+| Outputs without a publisher: reports, presentations, posters, teaching material, software | **Zenodo**, in the CLARIAH community | the community is read directly; everything in it belongs to CLARIAH by definition |
+
+So partners and researchers are asked for three things, not for a new register:
+
+1. **Acknowledge properly**: the grant number in the funding information when submitting (so it reaches Crossref
+   and OpenAIRE), and the facility's recommended citation. The searches then find it. A publication linked in Pure
+   to the CLARIAH project with its NWO grant number may also carry that link to OpenAIRE; this differs per
+   university.
+2. **Put outputs without a publisher on Zenodo**, in the CLARIAH community, where they get a DOI and become
+   findable and citable.
+3. **Facilities keep their own list**, as the Media Suite does.
+
+Existing Zotero groups are still read, and remain welcome for groups that like them, but they are not something
+partners are asked to maintain.
+
 ## Facility lists, searches, and one file per publication
 
 | What | Who | Where |
 |---|---|---|
 | **Facility lists** | each core facility, for its own facility | a *CLARIAH Publication List* at a stable URL (this spec) |
 | **CLARIAH searches** | CLARIAH coordination | `src/data/publication-searches.yml` (Pages CMS: *Publications → Search settings*) |
+| **Zenodo community** | anyone sharing an output without a publisher; a CLARIAH curator accepts it | <https://zenodo.org/communities/clariah>, listed in `src/data/publication-zenodo-communities.json` |
 | **The publications** | CLARIAH coordination checks them | `src/content/publications/*.md`, one file each (Pages CMS: *Publications → All publications*) |
 
 Researchers can also add their publications to a CLARIAH Zotero group; those are merged in the browser. The groups
-are listed in `src/data/publication-zotero-groups.json` (read by the page and by the harvester).
+are listed in `src/data/publication-zotero-groups.json` (read by the page and by the harvester). Items that are not
+CLARIAH outputs, such as literature a group collected, are left out with `exclude: [{doi, reason}]`.
+
+Records from the Zenodo community count as **verified** (`checked_by`: the community name; `found_by:
+zenodo:<community>`): a curator accepted them. Zenodo's resource type is taken over when the existing type is empty
+or generic (`other`, `article`, `publication`), since Zenodo publishes the record.
+
+### Types of output
+
+`type` (Pages CMS: *Type of output*) decides the tab a record is listed under. **Publications**: `article`,
+`conference-paper`, `book`, `book-chapter`, `dissertation`, `preprint`, `report`, `review`, `publication`, and an
+empty type (facility lists often give none). **Other outputs**: `presentation`, `poster`, `lesson` (teaching
+material), `software`, `dataset`, `video`, `audio`, `image`, `blog`, `webpage`, `media`, `event`, `proposal`,
+`other`. Types come from OpenAlex, OpenAIRE and Zenodo (mapped in `ZENODO_TYPES` in the harvester), and Zotero item
+types are mapped on the page. The list with labels and schema.org types is `outputTypes` in `src/lib/jsonld.ts`; in
+`/api/publications.json` the type sets `@type` (`ScholarlyArticle`, `Report`, `PresentationDigitalDocument`,
+`LearningResource`, …). The page has two tabs (`?output=other` for the second); counts, chart and citations follow
+the tab. Facility pages give both numbers.
 
 `scripts/harvest_publications.py` runs every night (`.github/workflows/harvest-publications.yml`, 02:30 UTC) and from
 the **Harvest now** button in Pages CMS. It reads the facility lists and runs the searches, removes duplicates (by
@@ -88,7 +138,10 @@ When the lookup fails, the previous numbers stay and no snapshot is added. OpenA
 Google Scholar's and differ from Scopus and Web of Science; `counts_by_year` covers about the last ten years.
 
 Publications without a DOI or OpenAlex id get no count. In December 2026 that was most of the Zotero group (64 of
-382 items had a DOI), so adding DOIs in Zotero is the quickest way to more complete numbers. ODISSEI's
+411 items had a DOI), mainly because more than half of it are presentations, blog posts and other outputs that
+rarely have one; 22 of its 37 journal articles had a DOI. Check what a new source contains: the Zotero group also
+held literature the group had collected, and one 2002 book with over 1,000 citations nearly doubled the total until
+it was excluded. ODISSEI's
 [citations tracker](https://github.com/odissei-data/odissei-citations-tracker) suggests missing DOIs from OpenAlex
 (title, first author, year), lets a person confirm them, and only then writes them to Zotero; a similar step can be
 added here.

@@ -6,7 +6,7 @@ import { facilityLd } from '../../lib/jsonld';
 import { getProfile, profileHealth, publishedProfile, accessRightLabel } from '../../lib/profiles';
 import { formatDate, url } from '../../lib/base';
 import { publications, citationTotal } from '../../lib/publications';
-import { publicationCategories } from '../../lib/jsonld';
+import { publicationCategories, isPublication } from '../../lib/jsonld';
 
 export async function getStaticPaths() {
   const d = await data();
@@ -25,6 +25,7 @@ const facPubs = pubs.items.filter((p) => p.facilities?.includes(item.id));
 const facList = pubs.sources.lists.find((l) => l.facility === item.id);
 const facChecked = facPubs.filter((p) => p.status === 'verified').length;
 const facCited = citationTotal(facPubs);
+const facPubOnly = facPubs.filter((p) => isPublication(p.type)).length;
 const facLabs = d.labs.filter((l) => l.data.facilities.some((r) => r.id === item.id));
 
 // The profile is authoritative where it exists; otherwise the website's own entry.
@@ -158,7 +159,8 @@ const wfClass = (s?: string) => (s === 'Fully supported' ? 'ok' : s === 'Partial
     <section>
       <h2>Publications</h2>
       <p>
-        {facPubs.length} publications about {f.name} or research that used it; {facChecked} checked
+        {facPubOnly} publications{facPubs.length > facPubOnly && <> and {facPubs.length - facPubOnly} presentations, teaching materials or other outputs</>}
+        about {f.name} or research that used it; {facChecked} checked
         {facList ? <> by {facList.maintainer ?? f.name}, which keeps its own publication list</> : <> so far</>}.
         {facCited > 0 && <> Together they have been cited <strong>{facCited}</strong> times (OpenAlex).</>}
       </p>

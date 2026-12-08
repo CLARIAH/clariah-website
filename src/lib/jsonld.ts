@@ -337,6 +337,37 @@ export type Publication = {
   status?: string; category?: string; facilities?: string[]; checked?: string; checked_by?: string; openalex?: string;
 };
 
+/** Types of output (field `type`): label, whether it counts as a publication, and the schema.org type.
+ *  Harvested types come from OpenAlex, OpenAIRE and Zenodo; Zotero item types are mapped on the publications page.
+ *  Anything not listed counts as an "other output". docs/publications/README.md, "Types of output". */
+export const outputTypes: Record<string, { label: string; publication: boolean; schema: string }> = {
+  article: { label: 'Article', publication: true, schema: 'ScholarlyArticle' },
+  'conference-paper': { label: 'Conference paper', publication: true, schema: 'ScholarlyArticle' },
+  book: { label: 'Book', publication: true, schema: 'Book' },
+  'book-chapter': { label: 'Book chapter', publication: true, schema: 'Chapter' },
+  dissertation: { label: 'Dissertation', publication: true, schema: 'Thesis' },
+  preprint: { label: 'Preprint', publication: true, schema: 'ScholarlyArticle' },
+  report: { label: 'Report', publication: true, schema: 'Report' },
+  review: { label: 'Review', publication: true, schema: 'ScholarlyArticle' },
+  publication: { label: 'Publication', publication: true, schema: 'ScholarlyArticle' },
+  presentation: { label: 'Presentation', publication: false, schema: 'PresentationDigitalDocument' },
+  poster: { label: 'Poster', publication: false, schema: 'CreativeWork' },
+  lesson: { label: 'Teaching material', publication: false, schema: 'LearningResource' },
+  software: { label: 'Software', publication: false, schema: 'SoftwareSourceCode' },
+  dataset: { label: 'Dataset', publication: false, schema: 'Dataset' },
+  video: { label: 'Video', publication: false, schema: 'VideoObject' },
+  audio: { label: 'Podcast or audio', publication: false, schema: 'AudioObject' },
+  image: { label: 'Image', publication: false, schema: 'ImageObject' },
+  blog: { label: 'Blog post', publication: false, schema: 'BlogPosting' },
+  webpage: { label: 'Web page', publication: false, schema: 'WebPage' },
+  media: { label: 'In the media', publication: false, schema: 'NewsArticle' },
+  event: { label: 'Event', publication: false, schema: 'CreativeWork' },
+  proposal: { label: 'Proposal', publication: false, schema: 'CreativeWork' },
+  other: { label: 'Other', publication: false, schema: 'CreativeWork' },
+};
+/** Facility lists often give no type: those count as publications. */
+export const isPublication = (type?: string) => !type || (outputTypes[type]?.publication ?? false);
+
 export const publicationCategories: Record<string, string> = {
   about: 'About the infrastructure',
   enabled: 'Research enabled by CLARIAH',
@@ -345,7 +376,7 @@ export const publicationCategories: Record<string, string> = {
 /** "Checked" is expressed as a schema.org Review of the publication's relevance to CLARIAH. */
 export function publicationLd(p: Publication) {
   return clean({
-    '@type': 'ScholarlyArticle',
+    '@type': outputTypes[p.type ?? '']?.schema ?? 'ScholarlyArticle',
     '@id': p.doi ? `https://doi.org/${p.doi}` : p.url,
     name: p.title,
     author: p.authors ? p.authors.split(', ').map((name) => ({ '@type': 'Person', name })) : undefined,

@@ -126,6 +126,10 @@ set (it compares `status` with the hidden `harvest_status`). Sources: facility l
 in the registry facility field `publications` or the profile's `clariah:publications`; last copy in
 `src/data/publication-lists/`) and searches (`src/data/publication-searches.yml`, Pages CMS *Search settings*, also
 `complete_through`). Provenance per file: `found_by`; per search: `src/data/publication-sources.json`.
+Zenodo community (`src/data/publication-zenodo-communities.json`): read directly, records count as verified, Zenodo's
+resource type is taken over. `type` (`outputTypes` in `src/lib/jsonld.ts`) splits the page into *Publications* and
+*Presentations, teaching & other outputs*. Zotero items that are not CLARIAH outputs: `exclude` in the groups file.
+`--no-searches` runs lists, Zenodo and citations only (testing).
 Citations (OpenAlex, also for the Zotero items with a DOI; Zotero groups in `src/data/publication-zotero-groups.json`):
 `src/data/publication-citations.json` and a weekly snapshot in `src/data/publication-citations-history.csv`, looked up
 at the start of each run; shown per publication, as a total for the filters, per year, and on facility pages;

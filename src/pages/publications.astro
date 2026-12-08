@@ -4,7 +4,7 @@ import { publications, zoteroCitations } from '../lib/publications';
 import zoteroGroups from '../data/publication-zotero-groups.json';
 import { site } from '../data/site';
 import { data } from '../lib/data';
-import { publicationCategories } from '../lib/jsonld';
+import { publicationCategories, outputTypes, isPublication } from '../lib/jsonld';
 import { url } from '../lib/base';
 
 // How this list is organised: docs/publications/README.md. The data comes from scripts/harvest_publications.py.
@@ -22,6 +22,7 @@ const lists = pubs.lists;
 const sourceName: Record<string, string> = { openalex: 'OpenAlex', openaire: 'OpenAIRE', semanticscholar: 'Semantic Scholar', core: 'CORE' };
 const via: Record<string, { short: string; long: string }> = {};
 for (const s of pubs.searches) via[s.id] = { short: sourceName[s.source] ?? s.source, long: `${sourceName[s.source] ?? s.source}: ${s.label}` };
+for (const z of pubs.zenodo ?? []) via[`zenodo:${z.id}`] = { short: 'Zenodo', long: `Zenodo community: ${z.name}` };
 for (const l of lists) {
   const name = facilityName[l.facility] ?? l.facility;
   via[`list:${l.facility}`] = { short: `${name} list`, long: `Publication list kept by ${l.maintainer ?? name}` };
@@ -29,18 +30,25 @@ for (const l of lists) {
 const usedFacilities = [...new Set(items.flatMap((p) => p.facilities))]
   .map((id) => ({ id, name: facilityName[id] ?? id }))
   .sort((a, b) => a.name.localeCompare(b.name));
+const nPublications = items.filter((p) => isPublication(p.type)).length;
+const nOther = items.length - nPublications;
 const facilityUrls = Object.fromEntries(usedFacilities.map((f) => [f.id, url(`facilities/${f.id}/`)]));
 const whereLabel: Record<string, string> = {
   title_abstract: 'title or abstract', fulltext: 'full text', award: 'funding data', any: 'anywhere',
 };
 ---
-<BaseLayout title="Publications" description="Publications about the CLARIAH-NL infrastructure and research made possible by it, with where each entry comes from." sidebar={false}>
+<BaseLayout title="Publications" description="Publications about the CLARIAH-NL infrastructure and research made possible by it, and presentations, teaching material and other outputs, with where each entry comes from." sidebar={false}>
   <h1>Publications</h1>
   <p class="lead">
     Publications <strong>about the CLARIAH infrastructure</strong>, and <strong>research that the infrastructure
     made possible</strong>: studies that used a CLARIAH facility such as the Media Suite, or acknowledge a CLARIAH
     grant. Core facilities keep their own lists; CLARIAH combines them with its own searches.
   </p>
+
+  <div class="outputs" role="group" aria-label="Type of output">
+    <button type="button" class="out" data-out="pub" aria-pressed="true">Publications <span class="oc" data-count="pub">{nPublications}</span></button>
+    <button type="button" class="out" data-out="other" aria-pressed="false">Presentations, teaching &amp; other outputs <span class="oc" data-count="other">{nOther}</span></button>
+  </div>
 
   <div class="kinds" role="group" aria-label="Kind of publication">
     <button type="button" class="kind" data-kind="" aria-pressed="true">All</button>
@@ -66,7 +74,7 @@ const whereLabel: Record<string, string> = {
 
   <div class="chart-head">
     <div class="chart-mode" role="group" aria-label="Chart">
-      <button type="button" data-mode="pubs" aria-pressed="true">Publications per year</button>
+      <button type="button" data-mode="pubs" aria-pressed="true"><span class="mode-what">Publications</span> per year</button>
       <button type="button" data-mode="cites" aria-pressed="false">Citations per year</button>
     </div>
     <span id="pub-cites" class="status"></span>
@@ -83,8 +91,8 @@ const whereLabel: Record<string, string> = {
       Every publication records where it was found and whether someone has checked that it belongs here.
       <span class="badge checked">Checked</span> means a facility or CLARIAH has confirmed it.
       <span class="badge unchecked">Not yet checked</span> means it was found automatically and is shown straight
-      away; it may still turn out not to belong here. Of the {items.length} publications shown,
-      {summary.verified} have been checked; {summary.candidate} more finds are waiting to be checked, and
+      away; it may still turn out not to belong here. Of the {items.length} entries shown ({nPublications}
+      publications and {nOther} presentations, teaching materials and other outputs), {summary.verified} have been checked; {summary.candidate} more finds are waiting to be checked, and
       {summary.rejected} turned out not to belong here.
       {pubs.complete_through
         ? <> All publications up to and including {pubs.complete_through} have been checked.</>
@@ -112,13 +120,23 @@ const whereLabel: Record<string, string> = {
       <a href={`${repo}/docs/publications/README.md`}>CLARIAH Publication List</a> format; CLARIAH takes it over as is.
     </p>
 
-    <h3>2. Added by researchers in Zotero</h3>
+    <h3>2. The CLARIAH community on Zenodo</h3>
+    {(pubs.zenodo ?? []).map((z) => (
+      <p>
+        Reports, presentations, posters and teaching material in the <a href={z.url}>{z.name}</a> community
+        ({z.records ?? '–'} records{z.ok === false && <span class="muted">; last run failed, previous copy used</span>}).
+        A curator accepts every record, so these count as checked. This is the place for CLARIAH outputs that have no
+        publisher: they get a DOI there, which makes them findable and citable.
+      </p>
+    ))}
+
+    <h3>3. Added by researchers in Zotero</h3>
     <p>
       Publications added to {zoteroGroups.map((g, i) => <>{i > 0 && ', '}<a href={`https://www.zotero.org/groups/${g.id}`}>{g.name}</a></>)}.
       This is the preferred route for researchers: join a group and add your publication there.
     </p>
 
-    <h3>3. CLARIAH searches</h3>
+    <h3>4. CLARIAH searches</h3>
     <table class="searches">
       <thead><tr><th>What we search for</th><th>Database</th><th>On this page</th><th>Matches</th></tr></thead>
       <tbody>
@@ -161,7 +179,7 @@ const whereLabel: Record<string, string> = {
     </p>
   </section>
 </BaseLayout>
-<script is:inline define:vars={{ HARVESTED: items, ZCITES: zoteroCitations, GROUPS: zoteroGroups, VIA: via, FAC: facilityName, FACURL: facilityUrls, CATS: publicationCategories }}>
+<script is:inline define:vars={{ OUT: outputTypes, HARVESTED: items, ZCITES: zoteroCitations, GROUPS: zoteroGroups, VIA: via, FAC: facilityName, FACURL: facilityUrls, CATS: publicationCategories }}>
   (function () {
     var CACHE_KEY = 'clariah_zotero_v1';
     var TTL = 60 * 60 * 1000;
@@ -173,6 +191,15 @@ const whereLabel: Record<string, string> = {
     var chkEl = document.getElementById('pub-checked');
     var kindBtns = document.querySelectorAll('.kind');
     var modeBtns = document.querySelectorAll('.chart-mode button');
+    var outBtns = document.querySelectorAll('.out');
+    var out = new URLSearchParams(location.search).get('output') === 'other' ? 'other' : 'pub';
+    // Zotero item types → the site's types (see outputTypes in src/lib/jsonld.ts)
+    var ZTYPE = { journalArticle: 'article', conferencePaper: 'conference-paper', book: 'book', bookSection: 'book-chapter',
+      thesis: 'dissertation', report: 'report', preprint: 'preprint', manuscript: 'preprint', presentation: 'presentation',
+      blogPost: 'blog', webpage: 'webpage', computerProgram: 'software', videoRecording: 'video', film: 'video',
+      podcast: 'audio', audioRecording: 'audio', radioBroadcast: 'audio', tvBroadcast: 'video', newspaperArticle: 'media',
+      magazineArticle: 'media', interview: 'media', dataset: 'dataset' };
+    function isPub(type) { return !type || !!(OUT[type] && OUT[type].publication); }
     var citesEl = document.getElementById('pub-cites');
     var mode = 'pubs';
     var all = [];
@@ -190,9 +217,11 @@ const whereLabel: Record<string, string> = {
         title: p.title, authors: p.authors, year: String(p.year || ''), doi: normDoi(p.doi), url: p.url,
         venue: (p.venue || '').replace(/\s*\(.*\)\s*$/, ''), status: p.status, category: p.category,
         facilities: p.facilities || [], found: p.found_by || [], checked: p.checked, checkedBy: p.checked_by,
-        cites: p.citations || null,
+        cites: p.citations || null, type: p.type || '', pub: isPub(p.type),
       };
     }
+    var ZSKIP = {};
+    GROUPS.forEach(function (g) { (g.exclude || []).forEach(function (x) { ZSKIP[normDoi(x.doi)] = 1; }); });
     function fromZotero(it, g) {
       var d = it.data || {};
       var doi = normDoi(d.DOI || ((d.extra || '').match(/^\s*DOI:\s*(\S+)/im) || [])[1]);
@@ -203,6 +232,7 @@ const whereLabel: Record<string, string> = {
         year: year(d.date), doi: doi, url: d.url || ((it.links || {}).alternate || {}).href || '',
         venue: d.publicationTitle || d.bookTitle || d.proceedingsTitle || d.publisher || '',
         status: 'zotero', category: g.category || 'enabled', facilities: [], found: ['zotero:' + g.name], cites: ZCITES[doi] || null,
+        type: ZTYPE[it.data.itemType] || 'other', pub: isPub(ZTYPE[it.data.itemType] || 'other'),
       };
     }
     function fetchGroup(id, start, acc) {
@@ -213,13 +243,15 @@ const whereLabel: Record<string, string> = {
     function loadZotero() {
       try {
         var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-        if (c && Date.now() - c.ts < TTL && c.v === 3) return Promise.resolve(c.items);
+        if (c && Date.now() - c.ts < TTL && c.v === 4) return Promise.resolve(c.items);
       } catch (e) {}
       return Promise.all(GROUPS.map(function (g) {
-        return fetchGroup(g.id, 0, []).then(function (items) { return items.map(function (it) { return fromZotero(it, g); }); });
+        return fetchGroup(g.id, 0, []).then(function (items) {
+          return items.map(function (it) { return fromZotero(it, g); }).filter(function (p) { return !ZSKIP[p.doi]; });
+        });
       })).then(function (lists) {
         var items = [].concat.apply([], lists);
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), v: 3, items: items })); } catch (e) {}
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), v: 4, items: items })); } catch (e) {}
         return items;
       });
     }
@@ -254,12 +286,19 @@ const whereLabel: Record<string, string> = {
       if (kind) p.set('kind', kind);
       if (facEl && facEl.value) p.set('facility', facEl.value);
       if (chkEl.checked) p.set('checked', '1');
+      if (out === 'other') p.set('output', 'other');
       history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash);
     }
     function render() {
       var q = (qEl.value || '').toLowerCase().trim();
       var fac = facEl ? facEl.value : '';
+      outBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.out === out)); });
+      document.querySelector('.mode-what').textContent = out === 'pub' ? 'Publications' : 'Outputs';
+      document.querySelectorAll('.oc').forEach(function (c) {
+        c.textContent = all.filter(function (p) { return (c.dataset.count === 'pub') === p.pub; }).length;
+      });
       var items = all.filter(function (p) {
+        if ((out === 'pub') !== p.pub) return false;
         if (kind && p.category !== kind) return false;
         if (fac && p.facilities.indexOf(fac) < 0) return false;
         if (chkEl.checked && p.status !== 'verified') return false;
@@ -311,7 +350,7 @@ const whereLabel: Record<string, string> = {
             var facs = p.facilities.map(function (f) { return '<a class="fac" href="' + esc(FACURL[f] || '#') + '">' + esc(FAC[f] || f) + '</a>'; }).join('');
             return '<li><a class="t" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + '</a>' +
               '<div class="m">' + esc(p.authors) + (p.venue ? ' · <em>' + esc(p.venue) + '</em>' : '') + '</div>' +
-              '<div class="tags">' + badge(p) + cited + '<span class="cat ' + esc(p.category) + '">' + esc(CATS[p.category] || '') + '</span>' + facs + viaText(p.found) + '</div></li>';
+              '<div class="tags">' + badge(p) + (p.type && p.type !== 'article' && OUT[p.type] ? '<span class="otype">' + esc(OUT[p.type].label) + '</span>' : '') + cited + '<span class="cat ' + esc(p.category) + '">' + esc(CATS[p.category] || '') + '</span>' + facs + viaText(p.found) + '</div></li>';
           }).join('') + '</ul>';
         var btn = sec.querySelector('.year-toggle');
         var ul = sec.querySelector('.entries');
@@ -334,7 +373,7 @@ const whereLabel: Record<string, string> = {
       });
       var checked = items.filter(function (p) { return p.status === 'verified'; }).length;
       var zot = items.filter(function (p) { return p.status === 'zotero'; }).length;
-      statusEl.textContent = items.length + ' publications: ' + checked + ' checked, ' + zot + ' from Zotero, ' +
+      statusEl.textContent = items.length + (out === 'pub' ? ' publications: ' : ' outputs: ') + checked + ' checked, ' + zot + ' from Zotero, ' +
         (items.length - checked - zot) + ' not yet checked' + (q ? ' (matching "' + qEl.value + '")' : '');
     }
     var h = HARVESTED.map(fromHarvest);
@@ -345,6 +384,7 @@ const whereLabel: Record<string, string> = {
     chkEl.addEventListener('change', function () { setUrl(); render(); });
     kindBtns.forEach(function (b) { b.addEventListener('click', function () { kind = b.dataset.kind; setUrl(); render(); }); });
     modeBtns.forEach(function (b) { b.addEventListener('click', function () { mode = b.dataset.mode; render(); }); });
+    outBtns.forEach(function (b) { b.addEventListener('click', function () { out = b.dataset.out; openYears.clear(); setUrl(); render(); }); });
     loadZotero().then(function (z) {
       all = merge(h, z);
       render();
@@ -354,7 +394,14 @@ const whereLabel: Record<string, string> = {
   })();
 </script>
 <style>
-  .kinds { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0; }
+  .outputs { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 1.5rem 0 0; border-bottom: 1px solid var(--border); }
+  .out {
+    font: inherit; font-weight: 700; font-size: 1rem; padding: 0.5rem 0; background: none; border: 0; cursor: pointer;
+    color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px;
+  }
+  .out[aria-pressed='true'] { color: var(--navy); border-bottom-color: var(--blue); }
+  .out .oc { font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+  .kinds { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0; }
   .kind {
     font: inherit; font-size: 0.92rem; font-weight: 600; padding: 0.4rem 0.9rem; border-radius: 999px; cursor: pointer;
     border: 2px solid var(--navy); background: #fff; color: var(--navy);
@@ -406,6 +453,7 @@ const whereLabel: Record<string, string> = {
   .pub-list :global(.m) { font-size: 0.86rem; color: var(--muted); margin: 0.15rem 0 0.3rem; }
   .pub-list :global(.tags) { display: flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; align-items: center; font-size: 0.78rem; }
   .pub-list :global(.cat) { font-weight: 600; }
+  .pub-list :global(.otype) { color: var(--navy); background: var(--surface); padding: 0.05em 0.5em; border-radius: 4px; }
   .pub-list :global(.cat.about) { color: var(--navy); }
   .pub-list :global(.cat.enabled) { color: var(--blue); }
   .pub-list :global(.fac) { background: var(--blue-soft); color: var(--navy); padding: 0.05em 0.5em; border-radius: 4px; text-decoration: none; }

@@ -202,6 +202,11 @@ browser with Zotero groups. Fields: `title`, `authors`, `year`, `doi`, `url`, `v
 `Review` of its relevance to CLARIAH), `note`, `found_by` (search ids, `list:<facility>`), `first_found`,
 `harvest_status` (hidden). A later version can link authors to `people` via ORCID.
 
+`type` (Pages CMS *Type of output*) decides whether a record is a publication or an other output (presentation,
+teaching material, software, …) and sets its schema.org `@type`; the list is `outputTypes` in `src/lib/jsonld.ts`.
+Sources besides facility lists, searches and Zotero: the CLARIAH community on Zenodo
+(`src/data/publication-zenodo-communities.json`; records count as verified).
+
 Citations are not stored in the publication files (they change every night): `src/data/publication-citations.json`
 (per file: OpenAlex id, `cited_by`, `by_year`; Zotero items by DOI) and a weekly snapshot in
 `src/data/publication-citations-history.csv`, both written by the harvester; published as
