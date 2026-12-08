@@ -9,8 +9,6 @@ type: book-chapter
 openalex: https://openalex.org/W3100156530
 status: unchecked
 category: about
-facilities:
-- nederlab
 found_by:
 - clariah-title-abstract
 - clariah-semanticscholar

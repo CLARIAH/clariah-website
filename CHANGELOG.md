@@ -9,6 +9,11 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.9.2 (8 December 2026)
+
+- Publications: a search that only proposes candidates (such as a facility named somewhere in the full text) no
+  longer attaches its facility label; four wrong Nederlab labels removed.
+
 ## v0.9.1 (8 December 2026)
 
 - Citations per year: the chart explains that it counts citations received in a year, and a click on a year lists

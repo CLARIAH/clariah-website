@@ -639,7 +639,10 @@ def main():
             if s['id'] not in p['found_by']:
                 p['found_by'].append(s['id'])
             p['categories'].append(s.get('category', 'enabled'))
-            if s.get('facility'):
+            # Only a search whose finds are shown at once links its facility. A "review" search (e.g. the facility
+            # mentioned somewhere in the full text) proposes candidates: a mention is not evidence of use, also
+            # when the publication is shown for another reason.
+            if s.get('facility') and s.get('show', 'auto') == 'auto':
                 p['linked'].add(s['facility'])
             if s.get('show', 'auto') == 'auto':
                 p['auto'] = True

@@ -9,8 +9,6 @@ type: book-chapter
 openalex: https://openalex.org/W4304204674
 status: unchecked
 category: about
-facilities:
-- nederlab
 found_by:
 - clariah-title-abstract
 - clariah-fulltext

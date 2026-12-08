@@ -135,6 +135,11 @@ het CMS kan aanpassen. Per zoekopdracht staat vast:
 - de standaardcategorie (about of enabled) en eventueel de faciliteit;
 - of treffers **direct** op de site komen (als *Not yet checked*) of **pas na controle**.
 
+Alleen een zoekopdracht met *direct* koppelt haar faciliteit aan wat ze vindt. Een zoekopdracht *na controle*, zoals
+"Nederlab in de volledige tekst", levert alleen kandidaten op: dat een faciliteit ergens genoemd wordt, betekent niet
+dat het onderzoek haar gebruikte. Ook als zo'n publicatie om een andere reden op de site komt, krijgt ze dus geen
+faciliteitslabel. Dat zet een teamlid zo nodig zelf in Pages CMS.
+
 Onder *How this list is made* staat voor elke zoekopdracht hoeveel treffers ze heeft, met een link die dezelfde
 zoekopdracht opnieuw uitvoert in de open API van de database. De lijst is daardoor reproduceerbaar: practice what
 you preach. Dezelfde informatie staat als data in `/api/publication-sources.json`, en de geschiedenis van elke

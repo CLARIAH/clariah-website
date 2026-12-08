@@ -110,7 +110,10 @@ catch-up period, unchecked publications of every year stay visible with their la
 
 Each search names its source (`openalex`, `openaire`, `semanticscholar`, `core`), where to look (`title_abstract`,
 `fulltext`, `award` = grant number in the funding data, `any`), the terms, the default category, an optional
-facility, and `show: auto | review`. The harvester turns this into the database's own query and keeps the API URL,
+facility, and `show: auto | review`. Only an `auto` search links its facility to what it finds: a `review` search
+(such as the facility named somewhere in the full text) proposes candidates, and a mention is not evidence of use,
+also when the publication ends up on the site for another reason. A facility label from such a find is set by a
+person in Pages CMS. The harvester turns this into the database's own query and keeps the API URL,
 so anyone can repeat the search (the *Run* links under *How this list is made*). An OpenAlex search can instead
 give a raw `filter`.
 

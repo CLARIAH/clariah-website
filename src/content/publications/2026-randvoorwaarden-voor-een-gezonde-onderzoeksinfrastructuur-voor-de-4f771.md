@@ -9,8 +9,6 @@ type: report
 openalex: https://openalex.org/W7239836661
 status: verified
 category: about
-facilities:
-- nederlab
 checked: '2026-11-25'
 checked_by: CLARIAH on Zenodo
 found_by:
