@@ -290,12 +290,12 @@
   },
   "2023-computational-approaches-to-digitised-historical-newspapers-dagstuhl-8e6a3": {
    "openalex": "W4319289946",
-   "cited_by": 13,
+   "cited_by": 14,
    "by_year": {
     "2023": 3,
     "2024": 2,
     "2025": 2,
-    "2026": 6
+    "2026": 7
    }
   },
   "2023-content-providers-researchers-technology-and-the-crowd-b694f": {
@@ -365,8 +365,10 @@
   },
   "2025-dh-benelux-journal-volume-7-breaking-silos-ed214": {
    "openalex": "W7108515895",
-   "cited_by": 0,
-   "by_year": {}
+   "cited_by": 1,
+   "by_year": {
+    "2026": 1
+   }
   },
   "2025-fair-photos-transforming-a-collection-of-two-da738": {
    "openalex": "W4406176341",
@@ -574,13 +576,13 @@
   },
   "10.1145/3343413.3377969": {
    "openalex": "W3011501377",
-   "cited_by": 35,
+   "cited_by": 33,
    "by_year": {
     "2020": 1,
     "2021": 4,
     "2022": 1,
     "2023": 2,
-    "2024": 23,
+    "2024": 21,
     "2025": 2,
     "2026": 2
    }
