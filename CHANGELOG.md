@@ -9,6 +9,11 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.9.5 (9 December 2026)
+
+- New CLARIAH-NL logo in the header (`public/images/brand/clariah-nl-logo.png`, transparent); the separate "NL"
+  next to the old logo is gone.
+
 ## v0.9.4 (9 December 2026)
 
 - Every publication in `/api/publications.json` has an `@id`: the DOI, else the URL, else an id on the publications

@@ -15,8 +15,7 @@ const groupActive = (g: (typeof nav)[number]) =>
 <header class="site-header">
   <div class="container header-inner">
     <a href={url('')} class="logo" aria-label="CLARIAH-NL home">
-      <img src={url('images/brand/clariah-logo.png')} alt="CLARIAH" width="148" height="40" />
-      <span class="logo-nl">NL</span>
+      <img src={url('images/brand/clariah-nl-logo.png')} alt="CLARIAH-NL" width="222" height="36" />
     </a>
 
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
@@ -93,10 +92,6 @@ const groupActive = (g: (typeof nav)[number]) =>
   .header-inner { display: flex; align-items: center; gap: 1.5rem; min-height: 72px; }
   .logo { display: flex; align-items: center; gap: 0.35rem; text-decoration: none; flex-shrink: 0; }
   .logo img { height: 36px; width: auto; display: block; }
-  .logo-nl {
-    font-weight: 800; color: var(--navy); font-size: 1.05rem; letter-spacing: 0.02em;
-    border-left: 2px solid var(--border); padding-left: 0.45rem; margin-left: 0.2rem;
-  }
 
   .site-nav { flex: 1; }
   .nav-list { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.25rem; justify-content: center; }
