@@ -10,7 +10,7 @@ Deze handleiding staat ook online, altijd in de laatste versie: op de website on
 Word-versie.
 
 > **Let op:** de website draait nog als *preview* op
-> <https://roelandordelman.github.io/clariah-website/>. Zoekmachines vinden die versie niet, en bovenaan staat een
+> <https://clariah.github.io/clariah-website/>. Zoekmachines vinden die versie niet, en bovenaan staat een
 > balk "Preview". Alles wat je nu aanpast, gaat straks mee naar clariah.nl. Screenshots van het
 > bewerkingsprogramma volgen zodra het is ingericht.
 

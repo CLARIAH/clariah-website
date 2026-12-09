@@ -4,4 +4,4 @@ main = "src/worker.js"
 compatibility_date = "2026-11-01"
 
 [vars]
-CLARIAH_SITE = "https://roelandordelman.github.io/clariah-website"
+CLARIAH_SITE = "https://clariah.github.io/clariah-website"

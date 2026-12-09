@@ -9,6 +9,12 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.9.3 (9 December 2026)
+
+- The website and the registry moved to the CLARIAH GitHub organisation (`CLARIAH/clariah-website`,
+  `CLARIAH/clariah-registry`); the preview is now at https://clariah.github.io/clariah-website/. Links to the source
+  code, the workflows and the MCP server point to the new location.
+
 ## v0.9.2 (8 December 2026)
 
 - Publications: a search that only proposes candidates (such as a facility named somewhere in the full text) no

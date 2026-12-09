@@ -1,9 +1,9 @@
 # CLARIAH-NL website — project context
 
-New website for CLARIAH-NL (replacing the WordPress site at clariah.nl), built with **Astro 5** and hosted on **GitHub Pages** at https://roelandordelman.github.io/clariah-website/.
+New website for CLARIAH-NL (replacing the WordPress site at clariah.nl), built with **Astro 5** and hosted on **GitHub Pages** at https://clariah.github.io/clariah-website/.
 Language: **English** (a Dutch version may follow later).
 
-GitHub repo: `roelandordelman/clariah-website`
+GitHub repo: `CLARIAH/clariah-website`
 
 ## Preview
 
@@ -19,7 +19,7 @@ export PATH=/opt/homebrew/bin:$PATH
 npm run dev        # http://localhost:4321/
 npm run build      # output in dist/
 # Build exactly as on GitHub Pages (with base path) to test links:
-BASE_PATH=/clariah-website SITE_URL=https://roelandordelman.github.io npx astro build
+BASE_PATH=/clariah-website SITE_URL=https://clariah.github.io npx astro build
 ```
 
 No tests; a clean build is the check.
@@ -44,7 +44,7 @@ CMS are stored as file paths (`data/organisations/kb.md`); `ref()` in `src/conte
 ## Content
 
 **Two repositories.** Master data about CLARIAH (organisations, people, projects, work areas, core facilities) lives
-in the CLARIAH registry, `../clariah-registry` (GitHub `roelandordelman/clariah-registry`), symlinked here as
+in the CLARIAH registry, `../clariah-registry` (GitHub `CLARIAH/clariah-registry`), symlinked here as
 `./registry` (gitignored) and checked out to `./registry` in CI. Website content (news, events, fellows, funding,
 publications) stays in this repo. After changing a registry field in `src/content.config.ts`, run
 `npm run registry:schemas` to regenerate `registry/schemas/*.schema.json`, and `python3 scripts/validate.py` in the

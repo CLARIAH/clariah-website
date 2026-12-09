@@ -15,7 +15,7 @@ export const GET: APIRoute = async () => {
     version,
     generated: new Date().toISOString(),
     license: 'CC BY 4.0',
-    documentation: 'https://github.com/roelandordelman/clariah-website/blob/main/docs/data-model.md',
+    documentation: 'https://github.com/CLARIAH/clariah-website/blob/main/docs/data-model.md',
     llms: abs('llms.txt'),
     endpoints,
     publication_sources: abs('api/publication-sources.json'),

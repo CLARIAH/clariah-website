@@ -10,7 +10,7 @@
 export const SERVER_NAME = 'clariah-nl';
 export const SERVER_VERSION = '0.1.0';
 const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
-const DEFAULT_SITE = 'https://roelandordelman.github.io/clariah-website';
+const DEFAULT_SITE = 'https://clariah.github.io/clariah-website';
 const CACHE_MS = 15 * 60 * 1000;
 
 const COLLECTIONS = ['organisations', 'people', 'projects', 'themes', 'facilities', 'events', 'news', 'funding', 'publications'];

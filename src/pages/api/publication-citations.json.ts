@@ -4,7 +4,7 @@ import { site } from '../../data/site';
 
 // Citations of the publications in /api/publications.json, from OpenAlex. Written by the harvester
 // (src/data/publication-citations.json); weekly snapshots in src/data/publication-citations-history.csv.
-const repo = 'https://github.com/roelandordelman/clariah-website/blob/main';
+const repo = 'https://github.com/CLARIAH/clariah-website/blob/main';
 
 export const GET: APIRoute = async () => {
   const { items, summary, citations } = await publications();

@@ -11,7 +11,7 @@ Built with [Astro](https://astro.build) and published on GitHub Pages.
 - Label news and events with `projects: [project-id]` to show them on the project page.
 
 **People, projects, organisations, work areas and core facilities** are not in this repository: they live in the
-[CLARIAH registry](https://github.com/roelandordelman/clariah-registry) (`data/<collection>/`, with templates and a
+[CLARIAH registry](https://github.com/CLARIAH/clariah-registry) (`data/<collection>/`, with templates and a
 validation check). The website reads the registry at build time, so a change there appears on the site after the
 next nightly build (or run the workflow by hand).
 
@@ -20,7 +20,7 @@ Commit and push to `main`; the site is rebuilt automatically within a few minute
 ## Running locally
 
 ```bash
-git clone https://github.com/roelandordelman/clariah-registry ../clariah-registry
+git clone https://github.com/CLARIAH/clariah-registry ../clariah-registry
 ln -s ../clariah-registry registry   # the website expects the registry at ./registry
 npm install
 npm run dev

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/roelandordelman/clariah-website/blob/main/docs/publications/publication-list.schema.json",
+  "$id": "https://github.com/CLARIAH/clariah-website/blob/main/docs/publications/publication-list.schema.json",
   "title": "CLARIAH Publication List v0.1",
   "description": "A core facility's own, checked list of publications about it or enabled by it. See README.md.",
   "type": "object",

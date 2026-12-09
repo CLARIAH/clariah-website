@@ -4,7 +4,7 @@ import { site } from '../../data/site';
 
 // Provenance of /api/publications.json: the facility lists and searches it was made from, as data.
 // Spec: docs/publications/README.md.
-const repo = 'https://github.com/roelandordelman/clariah-website/blob/main';
+const repo = 'https://github.com/CLARIAH/clariah-website/blob/main';
 
 export const GET: APIRoute = async () => {
   const { summary, sources: pubs } = await publications();
@@ -15,7 +15,7 @@ export const GET: APIRoute = async () => {
       'OpenAlex, OpenAIRE, Semantic Scholar and CORE, and CLARIAH decisions (verified / rejected).',
     documentation: `${repo}/docs/publications/README.md`,
     searches_config: `${repo}/src/data/publication-searches.yml`,
-    publications_folder: 'https://github.com/roelandordelman/clariah-website/tree/main/src/content/publications',
+    publications_folder: 'https://github.com/CLARIAH/clariah-website/tree/main/src/content/publications',
     harvested: pubs.harvested,
     complete_through: pubs.complete_through,
     summary,

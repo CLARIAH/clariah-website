@@ -33,7 +33,7 @@ jobs:
       - name: Checkout CLARIAH registry
         uses: actions/checkout@v4
         with:
-          repository: ${{ vars.REGISTRY_REPO || 'roelandordelman/clariah-registry' }}
+          repository: ${{ vars.REGISTRY_REPO || 'CLARIAH/clariah-registry' }}
           path: registry
 
       - name: Install Python packages

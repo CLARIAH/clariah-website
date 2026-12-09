@@ -6,7 +6,7 @@ import pkg from '../../package.json';
 export const version = pkg.version;
 export const commit = (process.env.GITHUB_SHA ?? '').slice(0, 7) || undefined;
 export const buildDate = new Date();
-export const repo = 'https://github.com/roelandordelman/clariah-website';
+export const repo = 'https://github.com/CLARIAH/clariah-website';
 export const changelogUrl = `${repo}/blob/main/CHANGELOG.md`;
 export const commitUrl = commit ? `${repo}/commit/${process.env.GITHUB_SHA}` : undefined;
 
