@@ -9,6 +9,11 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.9.4 (9 December 2026)
+
+- Every publication in `/api/publications.json` has an `@id`: the DOI, else the URL, else an id on the publications
+  page. One output had neither, which made the MCP tool `get_details` fail.
+
 ## v0.9.3 (9 December 2026)
 
 - The website and the registry moved to the CLARIAH GitHub organisation (`CLARIAH/clariah-website`,

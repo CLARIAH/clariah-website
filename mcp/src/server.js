@@ -61,7 +61,7 @@ function normalise(collection, raw) {
   const text = raw.articleBody ?? raw.subjectOf?.text ?? '';
   const r = {
     collection,
-    id: raw['@id'],
+    id: raw['@id'] ?? raw.url ?? `${collection}:${raw.name ?? raw.headline ?? ''}`, // every record needs an id
     type: raw['@type'],
     title: raw.name ?? raw.headline ?? '',
     alt: raw.alternateName ?? '',
@@ -199,8 +199,9 @@ export const TOOLS = [
       const { records, byId } = await ds.load();
       const key = id.trim().replace(/\/$/, '');
       const slug = key.split(/[/#]/).pop();
-      const r = byId.get(id) ?? records.find((x) => x.id.replace(/\/$/, '') === key || String(x.url).replace(/\/$/, '') === key)
-        ?? records.find((x) => x.id.replace(/\/$/, '').endsWith(`/${slug}`) || x.id.endsWith(`#${slug}`));
+      const rid = (x) => String(x.id ?? '').replace(/\/$/, '');
+      const r = byId.get(id) ?? records.find((x) => rid(x) === key || String(x.url).replace(/\/$/, '') === key)
+        ?? records.find((x) => rid(x).endsWith(`/${slug}`) || rid(x).endsWith(`#${slug}`));
       if (!r) return { ...result(`No item found for "${id}". Use search to find the right id.`, { found: false }), isError: true };
       return result(`${r.title} (${r.collection})\n${r.url}\n\n${JSON.stringify(r.raw, null, 1)}`, { found: true, item: r.raw });
     },

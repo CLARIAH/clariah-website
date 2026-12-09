@@ -333,6 +333,7 @@ export function fundingLd(c: CollectionEntry<'funding'>) {
 }
 
 export type Publication = {
+  id?: string; // file name in src/content/publications
   title: string; authors: string; year?: number | null; doi?: string; url?: string; venue?: string; type?: string;
   status?: string; category?: string; facilities?: string[]; checked?: string; checked_by?: string; openalex?: string;
 };
@@ -377,7 +378,8 @@ export const publicationCategories: Record<string, string> = {
 export function publicationLd(p: Publication) {
   return clean({
     '@type': outputTypes[p.type ?? '']?.schema ?? 'ScholarlyArticle',
-    '@id': p.doi ? `https://doi.org/${p.doi}` : p.url,
+    // DOI, else the URL, else a stable id on the publications page (some outputs have neither).
+    '@id': p.doi ? `https://doi.org/${p.doi}` : p.url ?? (p.id ? `${ID_BASE}publications/#${p.id}` : undefined),
     name: p.title,
     author: p.authors ? p.authors.split(', ').map((name) => ({ '@type': 'Person', name })) : undefined,
     datePublished: p.year ? String(p.year) : undefined,
