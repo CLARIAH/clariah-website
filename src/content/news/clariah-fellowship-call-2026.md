@@ -10,7 +10,7 @@ With this call for fellowships, CLARIAH-NL invites scholars to apply for opportu
 
 ![](/images/news/CLARIAH-NL-Fellowship-Call-2026.png)
 
-The CLARIAH-NL entity warrants the continuity of knowledge, infrastructure, workflows, organization, working relationships, and network consolidated in CLARIAH projects. CLARIAH-NL consists of a wide variety of tools, services, and datasets. For an overview of CLARIAH-NL resources, please visit CLARIAH.nl or the Ineo platform. Ineo lets you search, browse, find, and select digital resources for humanities and social science research.
+The CLARIAH-NL entity warrants the continuity of knowledge, infrastructure, workflows, organization, working relationships, and network consolidated in CLARIAH projects. CLARIAH-NL consists of a wide variety of tools, services, and datasets. For an overview of CLARIAH-NL resources, see the [core facilities](/facilities/) and the [catalogues for finding data and tools](/facilities/#discovery).
 
 In order to further improve the CLARIAH infrastructure and enable its use, CLARIAH-NL opens this Fellowship Call 2026, in order to encourage cross-, inter-, and intradisciplinary research. Two kinds of fellowships are distinguished: Research Fellowships and Teaching Fellowships.
 
@@ -46,7 +46,7 @@ The total budget for this call is €100K. Each Fellowship can be awarded up to 
 
 **What and where are the CLARIAH tools, services and datasets?**
 
-The proposals should be executed with tools, services, and datasets available in the CLARIAH infrastructure. A list of the CLARIAH tools, services and datasets, and a short description and a contact person for each of these is available via the [CLARIAH Fellowship Call Data and Tools Overview](https://ineo.tools/). It is strongly advised to consult with these contact persons to assess the current state of the data/software and its suitability for the research question or the teaching purposes at hand. Please note that most datasets, especially the cultural heritage collections, are in Dutch. Many of the tools and services are also suited for Dutch only. The language of the datasets is indicated in the list. Applications working with other languages than Dutch are, of course, highly welcome.
+The proposals should be executed with tools, services, and datasets available in the CLARIAH infrastructure. An overview of the CLARIAH core facilities and what you can do with them is on the [core facilities page](/facilities/); more tools and datasets can be found through the [catalogues for finding data and tools](/facilities/#discovery). It is strongly advised to consult the providers of the data or software you want to use, to assess its current state and its suitability for the research question or the teaching purposes at hand. Please note that most datasets, especially the cultural heritage collections, are in Dutch. Many of the tools and services are also suited for Dutch only. Applications working with other languages than Dutch are, of course, highly welcome.
 
 ## What can be applied for?
 

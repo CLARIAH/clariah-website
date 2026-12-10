@@ -25,7 +25,7 @@ This project is expected to contribute to increasing the user-friendliness of th
 
 **CLARIAH components**
 
-We use [GrETEL](https://www.ineo.tools/resources/gretel) 4, (CLARIAH-CORE), based on earlier versions of GrETEL (CLARIN-NL). In an ongoing project, GrETEL 4 has been applied to the grammatical analysis of child language and integrated into a clinical tool, SASTA. If this project is successful, it is obviously also of great importance for the SASTA application, a derivative of GrETEL 4 developed in the SASTA project, partially funded by the 2019 CLARIAH-PLUS Societal Impact Call.
+We use [GrETEL](https://tools.clariah.nl/gretel) 4, (CLARIAH-CORE), based on earlier versions of GrETEL (CLARIN-NL). In an ongoing project, GrETEL 4 has been applied to the grammatical analysis of child language and integrated into a clinical tool, SASTA. If this project is successful, it is obviously also of great importance for the SASTA application, a derivative of GrETEL 4 developed in the SASTA project, partially funded by the 2019 CLARIAH-PLUS Societal Impact Call.
 
 **Current developments**
 

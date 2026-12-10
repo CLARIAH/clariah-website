@@ -95,7 +95,7 @@ The sidebar (upcoming CLARIAH events, partner events, latest news, newsletter/Li
   (`public/scripts/goatcounter.v5.js`); `BaseLayout.astro` also counts clicks to other sites (`click: host/path`) and
   downloads (`download: /path`) as events. Keep `/privacy/` in step when this changes.
 
-INEO is intentionally left out for now.
+INEO is not part of the new site: its two sources (CLARIAH Tool Store, NDE Dataset Register) are under "Finding data and tools" (`/facilities/#discovery`), and `/ineo/` (the old clariah.nl/ineo/ address) forwards there. Do not link to ineo.tools.
 
 ## Version
 

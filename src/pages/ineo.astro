@@ -1,0 +1,16 @@
+---
+// The old site had a search page for INEO at clariah.nl/ineo/ (ineo.tools redirected to it). INEO has been retired:
+// tools and datasets are found through the registers it showed (CLARIAH Tool Store, NDE Dataset Register), listed
+// under "Finding data and tools". This page forwards old links there.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/base';
+const target = url('facilities/#discovery');
+---
+<BaseLayout title="Ineo" description="Ineo has been retired; find data and tools through the catalogues listed on the core facilities page." sidebar={false} noindex>
+  <meta slot="head" http-equiv="refresh" content={`0; url=${target}`} />
+  <h1>Ineo has moved</h1>
+  <p class="lead">
+    Ineo is no longer available. You can find CLARIAH tools and datasets through the catalogues under
+    <a href={target}>Finding data and tools</a>, such as the CLARIAH Tool Store and the NDE Dataset Register.
+  </p>
+</BaseLayout>

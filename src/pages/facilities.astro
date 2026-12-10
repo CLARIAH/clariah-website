@@ -52,7 +52,7 @@ const facilities = await Promise.all(
   </div>
 
   {cats.map(([k, c]) => (
-    <section class="cat" data-cat={k}>
+    <section class="cat" id={k} data-cat={k}>
       <h2>{c.label}</h2>
       <p class="cat-text">{c.text}</p>
       <ul class="tiles">

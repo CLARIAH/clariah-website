@@ -9,6 +9,11 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.10.1 (10 December 2026)
+
+- Links to ineo.tools in news and events now point to the CLARIAH Tool Store or to *Finding data and tools*
+  (`/facilities/#discovery`, a new anchor). The old address `/ineo/` forwards there.
+
 ## v0.10.0 (10 December 2026)
 
 - **Visitor statistics** with GoatCounter, without cookies or personal data, only on clariah.nl (the preview is not
