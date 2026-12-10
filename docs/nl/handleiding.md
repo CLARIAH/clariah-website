@@ -277,8 +277,8 @@ bijvoorbeeld "2019–2024".
 - **CLARIAH-NL partner**: aanvinken als de organisatie op de pagina Partners moet staan.
 - **CLARIN centres**: alleen invullen als de organisatie een CLARIN-centrum heeft, zoals vermeld in het
   [CLARIN Centre Registry](https://centres.clarin.eu): het type (B, C of K), de naam als die anders is dan die van de
-  organisatie, en de pagina van het centrum in dat register. De centra staan op de pagina Organisation, onder
-  European Coordination.
+  organisatie, en de pagina van het centrum in dat register. De centra staan op de pagina Core facilities, onder
+  Finding data and tools.
 
 ### Een lab of centrum toevoegen (Labs)
 

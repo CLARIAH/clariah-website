@@ -9,6 +9,12 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.11.1 (10 December 2026)
+
+- The CLARIN centres block moved from the Organisation page to *Finding data and tools* on the Core facilities page
+  (`/facilities/#clarin-centres`), next to the CLARIN Virtual Language Observatory; European Coordination now links
+  there.
+
 ## v0.11.0 (10 December 2026)
 
 - **CLARIN centres in the Netherlands** on the Organisation page (under European Coordination): three B-centres, three

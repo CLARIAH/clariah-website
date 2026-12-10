@@ -66,7 +66,7 @@ generated from `src/content.config.ts` (`npm run registry:schemas`), so each fie
 | `kind` | enum | `@type` | `university`, `research-institute`, `heritage`, `infrastructure`, `funder`, `network`, `company` |
 | `partner` | boolean | `memberOf` CLARIAH-NL | shown on the Partners page |
 | `country` | string | `address.addressCountry` | default `NL` |
-| `clarin_centres` | `{type: B\|C\|K, name?, registry}[]` | `memberOf` `OrganizationRole` (`roleName` "CLARIN B-centre…", `memberOf` CLARIN ERIC, `url` = Centre Registry page) | CLARIN centres at the organisation, as in the [CLARIN Centre Registry](https://centres.clarin.eu); `name` only when it differs from the organisation. Shown on `/about/organisation/#clarin-centres` |
+| `clarin_centres` | `{type: B\|C\|K, name?, registry}[]` | `memberOf` `OrganizationRole` (`roleName` "CLARIN B-centre…", `memberOf` CLARIN ERIC, `url` = Centre Registry page) | CLARIN centres at the organisation, as in the [CLARIN Centre Registry](https://centres.clarin.eu); `name` only when it differs from the organisation. Shown on `/facilities/#clarin-centres` (Finding data and tools) |
 
 ### people (`people/*.md`) → `Person`
 
