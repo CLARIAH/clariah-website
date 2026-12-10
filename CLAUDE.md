@@ -89,7 +89,11 @@ The sidebar (upcoming CLARIAH events, partner events, latest news, newsletter/Li
 - `/facilities/` (core facilities), `/labs/` (labs near you, map from `src/data/nl-map.ts`), `/publications/`, `/stories/`
 - About (right): `/about/`, `/about/organisation/`, `/about/strategy/` (values, principles, Roadmap themes), `/about/partners/`
 - `/privacy/` (site has no cookies/tracking; font is self-hosted via @fontsource; third-party requests only for the
-  Zotero API on /publications/ and for a story video after the reader clicks play)
+  Zotero API on /publications/, for a story video after the reader clicks play, and the visitor count)
+- Visitor statistics: GoatCounter (`site.goatcounter` in `src/data/site.ts`; dashboard https://clariah.goatcounter.com),
+  no cookies or personal data, **only on clariah.nl** (not on the preview). The script is self-hosted
+  (`public/scripts/goatcounter.v5.js`); `BaseLayout.astro` also counts clicks to other sites (`click: host/path`) and
+  downloads (`download: /path`) as events. Keep `/privacy/` in step when this changes.
 
 INEO is intentionally left out for now.
 

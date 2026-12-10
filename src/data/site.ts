@@ -14,6 +14,10 @@ export const site = {
   // Public, read-only CLARIAH MCP server (mcp/ in this repo). Test host: Cloudflare Workers; production
   // will move to SURF (then only this address changes). Undefined hides the connector instructions on /ai/.
   mcpUrl: 'https://clariah-mcp.clariah-mcp.workers.dev/mcp' as string | undefined,
+  // Visitor statistics (GoatCounter: no cookies, no personal data), only on clariah.nl, not on the preview.
+  // The script is served from this site (public/scripts/goatcounter.v5.js, ISC licence); only the count goes to
+  // GoatCounter. Undefined switches it off. Dashboard: https://clariah.goatcounter.com
+  goatcounter: 'https://clariah.goatcounter.com/count' as string | undefined,
 };
 
 export type NavItem = { label: string; href: string; description?: string };

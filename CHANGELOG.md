@@ -9,6 +9,12 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.10.0 (10 December 2026)
+
+- **Visitor statistics** with GoatCounter, without cookies or personal data, only on clariah.nl (the preview is not
+  counted). Besides page views it counts clicks to other websites, such as the facilities, and downloads of
+  documents. The script is served from the site itself. The privacy page explains what is counted.
+
 ## v0.9.5 (9 December 2026)
 
 - New CLARIAH-NL logo in the header (`public/images/brand/clariah-nl-logo.png`, transparent); the separate "NL"

@@ -320,6 +320,10 @@ belangrijk:
 - **Interne informatie** hoort niet op de website: geen budgetten, KPI's of details uit aanvragen en taakplannen.
   Interne bijeenkomsten mogen wel in de agenda, met het label **Internal**.
 - **Verwijder geen oude events of nieuwsberichten**: ze vormen samen het archief.
+- **Bezoekstatistieken** staan in GoatCounter (<https://clariah.goatcounter.com>, toegang via de beheerder): welke
+  pagina's bezocht worden, waar bezoekers vandaan komen, en hoe vaak er wordt doorgeklikt naar faciliteiten en
+  documenten worden gedownload. Er wordt alleen geteld op clariah.nl, niet op de preview; zonder cookies en zonder
+  persoonsgegevens.
 
 ## 10. Als er iets misgaat
 

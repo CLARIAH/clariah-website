@@ -26,6 +26,8 @@ const ogImage = new URL(url(image ?? 'images/brand/clariah-social.jpg'), Astro.s
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 // Anywhere other than clariah.nl this is a preview: keep it out of search engines and say so.
 const preview = !Astro.site?.hostname.endsWith('clariah.nl');
+// Visitor statistics only on the real site, so visits to the preview do not end up in the numbers.
+const stats = !preview && site.goatcounter;
 ---
 <!doctype html>
 <html lang="en">
@@ -48,6 +50,7 @@ const preview = !Astro.site?.hostname.endsWith('clariah.nl');
     <link rel="alternate" type="application/json" title="CLARIAH-NL data (schema.org JSON-LD)" href={url('api/index.json')} />
     <JsonLd data={clariahLd()} />
     <slot name="head" />
+    {stats && <script is:inline data-goatcounter={site.goatcounter} async src={url('scripts/goatcounter.v5.js')}></script>}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -72,5 +75,23 @@ const preview = !Astro.site?.hostname.endsWith('clariah.nl');
         }
       });
     </script>
+    {stats && (
+      <script is:inline>
+        // Also count clicks to other websites (e.g. a facility) and downloads (PDF, Word, data), as GoatCounter
+        // events: "click: mediasuite.clariah.nl/" and "download: /docs/handleiding.pdf".
+        (function () {
+          var files = /\.(pdf|docx?|xlsx?|pptx?|csv|zip|json|ttl)$/i;
+          function count(e) {
+            var a = e.target.closest && e.target.closest('a[href]');
+            if (!a || !window.goatcounter || !window.goatcounter.count || !/^https?:$/.test(a.protocol)) return;
+            var external = a.host !== location.host;
+            var path = external ? 'click: ' + a.host + a.pathname : files.test(a.pathname) ? 'download: ' + a.pathname : null;
+            if (path) window.goatcounter.count({ path: path, title: (a.textContent || '').trim().slice(0, 100), event: true });
+          }
+          document.addEventListener('click', count);
+          document.addEventListener('auxclick', function (e) { if (e.button === 1) count(e); });
+        })();
+      </script>
+    )}
   </body>
 </html>
