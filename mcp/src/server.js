@@ -54,7 +54,7 @@ export function createDataSource(site = DEFAULT_SITE, fetchImpl = globalThis.fet
 }
 
 const fold = (s = '') => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const names = (x) => (Array.isArray(x) ? x : x ? [x] : []).map((k) => (typeof k === 'string' ? k : k.name)).filter(Boolean);
+const names = (x) => (Array.isArray(x) ? x : x ? [x] : []).map((k) => (typeof k === 'string' ? k : k.name ?? k.roleName)).filter(Boolean);
 const refs = (x) => (Array.isArray(x) ? x : x ? [x] : []).map((k) => (typeof k === 'string' ? k : k['@id'])).filter(Boolean);
 
 function normalise(collection, raw) {

@@ -46,6 +46,13 @@ const organisations = defineCollection({
     kind: z.enum(['university', 'research-institute', 'heritage', 'infrastructure', 'funder', 'network', 'company']),
     partner: z.boolean().default(false), // CLARIAH-NL partner
     country: z.string().default('NL'),
+    // CLARIN centres at this organisation, as in the CLARIN Centre Registry (https://centres.clarin.eu):
+    // B = service centre, C = metadata centre, K = knowledge centre. `name` only when it differs from the organisation.
+    clarin_centres: z.array(z.object({
+      type: z.enum(['B', 'C', 'K']),
+      name: z.string().optional(),
+      registry: z.string().url(), // the centre's page in the CLARIN Centre Registry
+    })).default([]),
     order: z.number().default(99),
   }),
 });

@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { url } from '../../lib/base';
 import JsonLd from '../../components/JsonLd.astro';
-import { personLd } from '../../lib/jsonld';
+import { personLd, clarinCentreTypes } from '../../lib/jsonld';
 import { personName, plainName } from '../../lib/data';
 
 const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
@@ -33,6 +33,15 @@ const groups = [
 const initials = (name: string) =>
   name.replace(/^(Prof\.|Dr\.|dr\.|\s)+/g, '').split(/\s+/).filter((w) => /^[A-ZÀ-Ý]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
 const ld = await Promise.all(people.map(personLd));
+// CLARIN centres in the Netherlands (registry field clarin_centres on organisations), grouped by type.
+const orgs = await getCollection('organisations');
+const centres = (['B', 'C', 'K'] as const).map((type) => ({
+  type,
+  ...clarinCentreTypes[type],
+  items: orgs
+    .flatMap((o) => o.data.clarin_centres.filter((c) => c.type === type).map((c) => ({ ...c, org: o.data.name })))
+    .sort((a, b) => (a.name ?? a.org).localeCompare(b.name ?? b.org)),
+})).filter((g) => g.items.length);
 const former = rendered.filter(({ p }) => p.data.group === 'former');
 ---
 <BaseLayout title="Organisation" description="How CLARIAH-NL is organised: Supervisory Board, Management Board, European Coordination and Coordination Team.">
@@ -78,6 +87,26 @@ const former = rendered.filter(({ p }) => p.data.group === 'former');
           </li>
         ))}
       </ul>
+      {g.id === 'european-coordination' && centres.length > 0 && (
+        <div class="centres" id="clarin-centres">
+          <h3>CLARIN centres in the Netherlands</h3>
+          <p>
+            CLARIN centres offer language data, tools and expertise to researchers across Europe. They are assessed and
+            listed by CLARIN ERIC in the <a href="https://centres.clarin.eu/">CLARIN Centre Registry</a>.
+          </p>
+          {centres.map((c) => (
+            <div class="centre-group">
+              <h4>{c.label}s</h4>
+              <p class="centre-text">{c.text[0].toUpperCase() + c.text.slice(1)}.</p>
+              <ul>
+                {c.items.map((i) => (
+                  <li><a href={i.registry}>{i.name ?? i.org}</a>{i.name && <span class="centre-org"> ({i.org})</span>}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   ))}
 
@@ -127,5 +156,13 @@ const former = rendered.filter(({ p }) => p.data.group === 'former');
   .aff { margin: 0 0 0.5rem; font-size: 0.88rem; color: var(--muted); line-height: 1.4; }
   .bio :global(p) { margin: 0 0 0.5rem; font-size: 0.93rem; line-height: 1.5; }
   .orcid { font-size: 0.88rem; margin-left: 0.75rem; }
+  .centres { margin-top: 2rem; padding: 1.25rem 1.5rem; border: 1px solid var(--border); border-radius: 12px; scroll-margin-top: 90px; }
+  .centres h3 { margin: 0 0 0.4rem; }
+  .centres > p { margin: 0 0 1rem; font-size: 0.95rem; }
+  .centre-group h4 { margin: 0.9rem 0 0.15rem; font-size: 1rem; }
+  .centre-text { margin: 0 0 0.35rem; font-size: 0.9rem; color: var(--muted); }
+  .centre-group ul { margin: 0; padding-left: 1.2rem; }
+  .centre-group li { font-size: 0.95rem; line-height: 1.6; }
+  .centre-org { color: var(--muted); }
   .former { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 </style>

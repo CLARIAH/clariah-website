@@ -76,10 +76,26 @@ export function orgLd(o: CollectionEntry<'organisations'>) {
     logo: d.logo ? abs(d.logo) : undefined,
     identifier: d.ror,
     sameAs: d.ror ? [d.ror] : undefined,
-    memberOf: d.partner ? { '@id': CLARIAH_ID } : undefined,
+    memberOf: [
+      ...(d.partner ? [{ '@id': CLARIAH_ID }] : []),
+      // CLARIN centres: a role in CLARIN ERIC (schema.org Role pattern), linking to the CLARIN Centre Registry.
+      ...d.clarin_centres.map((c) => ({
+        '@type': 'OrganizationRole',
+        memberOf: { '@id': orgId('clarin') },
+        roleName: clarinCentreTypes[c.type].label + (c.name ? `: ${c.name}` : ''),
+        url: c.registry,
+      })),
+    ],
     address: { '@type': 'PostalAddress', addressCountry: d.country },
   });
 }
+
+/** CLARIN centre types (CLARIN Centre Registry). */
+export const clarinCentreTypes = {
+  B: { label: 'CLARIN B-centre', text: 'service centres with a certified repository, offering data and services to researchers' },
+  C: { label: 'CLARIN C-centre', text: 'centres that make the metadata of their resources available to CLARIN' },
+  K: { label: 'CLARIN K-centre', text: 'knowledge centres that share expertise on a language, a type of data or a method' },
+} as const;
 
 const groupName: Record<string, string> = {
   'supervisory-board': 'Supervisory Board',

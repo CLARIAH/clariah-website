@@ -9,6 +9,12 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.11.0 (10 December 2026)
+
+- **CLARIN centres in the Netherlands** on the Organisation page (under European Coordination): three B-centres, three
+  C-centres and two knowledge centres, linking to the CLARIN Centre Registry. New registry field `clarin_centres` on
+  organisations (Pages CMS: *CLARIN centres*), published in JSON-LD as a role in CLARIN ERIC.
+
 ## v0.10.1 (10 December 2026)
 
 - Links to ineo.tools in news and events now point to the CLARIAH Tool Store or to *Finding data and tools*
