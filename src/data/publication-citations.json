@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "source": "OpenAlex",
  "ok": true,
  "items": {
@@ -58,10 +58,10 @@
   },
   "2018-from-text-mining-to-visual-classification-rethinking-e527a": {
    "openalex": "W2899074616",
-   "cited_by": 10,
+   "cited_by": 11,
    "by_year": {
     "2021": 4,
-    "2024": 4,
+    "2024": 5,
     "2025": 2
    }
   },
@@ -136,12 +136,12 @@
   },
   "2020-facilitating-reusable-third-party-annotations-in-digital-45b19": {
    "openalex": "W3126375451",
-   "cited_by": 10,
+   "cited_by": 11,
    "by_year": {
     "2022": 1,
     "2023": 4,
     "2024": 2,
-    "2026": 3
+    "2026": 4
    }
   },
   "2021-applications-01b52": {
@@ -197,13 +197,13 @@
   },
   "2022-a-survey-of-computational-methods-for-iconic-5fb02": {
    "openalex": "W4210759003",
-   "cited_by": 33,
+   "cited_by": 34,
    "by_year": {
     "2022": 3,
     "2023": 5,
     "2024": 7,
     "2025": 6,
-    "2026": 12
+    "2026": 13
    }
   },
   "2022-clarin-the-infrastructure-for-language-resources-ba015": {
@@ -520,13 +520,13 @@
   },
   "10.1093/llc/fqac003": {
    "openalex": "W4210759003",
-   "cited_by": 33,
+   "cited_by": 34,
    "by_year": {
     "2022": 3,
     "2023": 5,
     "2024": 7,
     "2025": 6,
-    "2026": 12
+    "2026": 13
    }
   },
   "10.1093/llc/fqy048": {
@@ -552,7 +552,7 @@
   },
   "10.1145/1298406.1298453": {
    "openalex": "W2031269655",
-   "cited_by": 20,
+   "cited_by": 21,
    "by_year": {
     "2013": 1,
     "2015": 1,
@@ -577,7 +577,7 @@
   },
   "10.1145/3343413.3377969": {
    "openalex": "W3011501377",
-   "cited_by": 33,
+   "cited_by": 34,
    "by_year": {
     "2020": 1,
     "2021": 4,
@@ -585,7 +585,7 @@
     "2023": 2,
     "2024": 21,
     "2025": 2,
-    "2026": 2
+    "2026": 3
    }
   },
   "10.1145/3460210.3493548": {
