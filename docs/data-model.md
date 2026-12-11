@@ -196,7 +196,7 @@ Existing fields, plus `funder_org: ref → organisations` (where the funder is i
 
 ### documents (`documents/*.md`) → `DigitalDocument`
 
-Key documents (roadmaps, requirements) on `/documents/`. The files stay where they are maintained (GitHub, Zenodo);
+Key documents (roadmaps, requirements) on `/about/documents/`. The files stay where they are maintained (GitHub, Zenodo);
 an entry describes and links them.
 
 | Field | Type | schema.org | Notes |

@@ -348,7 +348,7 @@ export function fundingLd(c: CollectionEntry<'funding'>) {
   });
 }
 
-/** Labels for reference documents (collection `documents`, page /documents/). */
+/** Labels for reference documents (collection `documents`, page /about/documents/). */
 export const documentKinds = {
   strategy: { label: 'Strategy', text: 'Where CLARIAH is heading and what it builds together.' },
   requirements: { label: 'Requirements', text: 'What CLARIAH expects from software, services and the infrastructure that runs them.' },
@@ -363,7 +363,7 @@ export function documentLd(doc: CollectionEntry<'documents'>) {
   const d = doc.data;
   return clean({
     '@type': 'DigitalDocument',
-    '@id': pid(`documents/#${doc.id}`),
+    '@id': pid(`about/documents/#${doc.id}`),
     name: d.title,
     description: d.summary,
     genre: documentKinds[d.kind].label,
@@ -372,7 +372,7 @@ export function documentLd(doc: CollectionEntry<'documents'>) {
     datePublished: ymd(d.date),
     creativeWorkStatus: documentStatus[d.status].schema,
     abstract: d.note,
-    url: d.url ? abs(d.url) : abs(`documents/#${doc.id}`),
+    url: d.url ? abs(d.url) : abs(`about/documents/#${doc.id}`),
     sameAs: d.doi ? `https://doi.org/${d.doi}` : undefined,
     encoding: d.pdf ? { '@type': 'MediaObject', contentUrl: abs(d.pdf), encodingFormat: 'application/pdf' } : undefined,
     publisher: { '@id': CLARIAH_ID },

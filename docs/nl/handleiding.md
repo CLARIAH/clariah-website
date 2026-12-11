@@ -161,7 +161,7 @@ Omgeving: **clariah-website** → **Funding calls** → **Add an entry**.
 ### Key documents
 
 Omgeving: **clariah-website** → **Key documents**. Hier staan de documenten die vastleggen waar CLARIAH heen gaat en
-wat het verwacht van software, diensten en infrastructuur: de roadmaps en de requirements (pagina */documents/*).
+wat het verwacht van software, diensten en infrastructuur: de roadmaps en de requirements (pagina */about/documents/*, onder About).
 Rapporten en deliverables horen hier niet; die gaan naar de CLARIAH-community op Zenodo.
 
 - Het document zelf blijft waar het wordt bijgehouden (GitHub, Zenodo); de website beschrijft het en linkt ernaar.

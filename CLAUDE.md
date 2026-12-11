@@ -71,7 +71,7 @@ project labels via `projects: [...]` and then appear automatically on the projec
 | People (Organisation page) | `registry/data/people/*.md` | `group`: `supervisory-board`, `management-board`, `european-coordination`, `coordination-team`, `former`; `honorific_prefix`/`given_name`/`family_name` (display via `personName()` in `src/lib/data.ts`); optional `orcid`; **no personal e-mail addresses anywhere on the site, only info@clariah.nl**; body = 1–3 plain-language sentences, no acronyms |
 | Fellows | `src/content/fellows/*.md` | see `_template.md` |
 | Newsletter archive | `src/data/newsletters.ts` | PDFs in `public/images/files/` |
-| Key documents | `src/content/documents/*.md` | roadmaps and requirements on `/documents/` (`kind` strategy/requirements, `status` coming/current/superseded); the files stay on GitHub/Zenodo, entries link them. Reports go to Zenodo, not here |
+| Key documents | `src/content/documents/*.md` | roadmaps and requirements on `/about/documents/` (`kind` strategy/requirements, `status` coming/current/superseded); the files stay on GitHub/Zenodo, entries link them. Reports go to Zenodo, not here |
 | Funding calls | `src/content/funding/*.md` | `deadline`, `funder`, `kind`, `relevance`; calls disappear automatically after the deadline (nightly build) |
 | Publications | `src/content/publications/*.md` (one file each, checked in Pages CMS), searches in `src/data/publication-searches.yml` | written by `scripts/harvest_publications.py` (nightly + Pages CMS button), see *Publications* below; Zotero groups configured in `src/pages/publications.astro` |
 | Menu, LinkedIn, Zenodo, contact | `src/data/site.ts` | |
@@ -86,10 +86,9 @@ The sidebar (upcoming CLARIAH events, partner events, latest news, newsletter/Li
 - Data, Tools & Learn: `/resources/` (incl. Documents → Key documents and Zenodo), `/learn/`, `/learn/summer-school/`
 - News & Events: `/news/`, `/events/`, `/newsletter/` (subscribe form posts to clariah.email-provider.eu)
 - `/projects/` (programmes, PDI-SSH projects, work areas) and `/projects/<id>/`
-- `/documents/` (Key documents: roadmaps, requirements, link to Zenodo; menu item under Data, Tools & Learn)
 - `/fellows/`, `/funding/` (calls + how CLARIAH can help, support request via pre-filled e-mail)
 - `/facilities/` (core facilities), `/labs/` (labs near you, map from `src/data/nl-map.ts`), `/publications/`, `/stories/`
-- About (right): `/about/`, `/about/organisation/`, `/about/strategy/` (values, principles, Roadmap themes), `/about/partners/`
+- About (right): `/about/`, `/about/organisation/`, `/about/strategy/` (values, principles, Roadmap themes), `/about/documents/` (Key documents: roadmaps, requirements, link to Zenodo), `/about/partners/`
 - `/privacy/` (site has no cookies/tracking; font is self-hosted via @fontsource; third-party requests only for the
   Zotero API on /publications/, for a story video after the reader clicks play, and the visitor count)
 - Visitor statistics: GoatCounter (`site.goatcounter` in `src/data/site.ts`; dashboard https://clariah.goatcounter.com),

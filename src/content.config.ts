@@ -261,7 +261,7 @@ const funding = defineCollection({
   }),
 });
 
-// Reference documents (roadmaps, requirements): page /documents/. The files themselves stay where they are
+// Reference documents (roadmaps, requirements): page /about/documents/. The files themselves stay where they are
 // maintained (Zenodo, GitHub); an entry only describes and links them.
 const documents = defineCollection({
   loader: md('documents'),

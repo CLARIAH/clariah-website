@@ -1,12 +1,12 @@
 ---
 // Key documents: roadmaps and requirements (collection `documents`). The files stay where they are maintained
 // (GitHub, Zenodo); this page describes and links them. Reports and deliverables are on Zenodo.
-import BaseLayout from '../layouts/BaseLayout.astro';
-import JsonLd from '../components/JsonLd.astro';
-import { data } from '../lib/data';
-import { documentLd, documentKinds, documentStatus } from '../lib/jsonld';
-import { site } from '../data/site';
-import { url } from '../lib/base';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { data } from '../../lib/data';
+import { documentLd, documentKinds, documentStatus } from '../../lib/jsonld';
+import { site } from '../../data/site';
+import { url } from '../../lib/base';
 
 const d = await data();
 const kinds = Object.entries(documentKinds) as [keyof typeof documentKinds, (typeof documentKinds)[keyof typeof documentKinds]][];
@@ -15,7 +15,7 @@ const href = (u: string) => (/^https?:/.test(u) ? u : url(u));
 ---
 <BaseLayout title="Key documents" description="Reference documents of CLARIAH-NL: roadmaps and the requirements for software, services and infrastructure.">
   <JsonLd data={d.documents.map(documentLd)} slot="head" />
-  <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('resources/')}>Data, Tools &amp; Learn</a></nav>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('about/')}>About</a></nav>
   <h1>Key documents</h1>
   <p class="lead">
     The documents that set out where CLARIAH is heading and what it expects from the software, services and

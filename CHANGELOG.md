@@ -9,6 +9,12 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.12.1 (11 December 2026)
+
+- Key documents moved under About: `/about/documents/` (menu About → Key documents, after Strategic agenda). The
+  *Documents* item under Data, Tools & Learn again points to the Documents section of the overview, which links to
+  both Key documents and Zenodo.
+
 ## v0.12.0 (11 December 2026)
 
 - **Key documents** (`/documents/`): the roadmaps and the requirements for CLARIAH software, services and
