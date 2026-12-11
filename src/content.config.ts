@@ -52,6 +52,7 @@ const organisations = defineCollection({
       type: z.enum(['B', 'C', 'K']),
       name: z.string().optional(),
       registry: z.string().url(), // the centre's page in the CLARIN Centre Registry
+      distributed: z.boolean().default(false), // shared centre run with partners abroad; this organisation takes part
     })).default([]),
     order: z.number().default(99),
   }),

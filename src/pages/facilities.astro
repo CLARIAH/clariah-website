@@ -41,7 +41,7 @@ const centres = (['B', 'C', 'K'] as const).map((type) => ({
   ...clarinCentreTypes[type],
   items: orgs
     .flatMap((o) => o.data.clarin_centres.filter((c) => c.type === type).map((c) => ({ ...c, org: o.data.name })))
-    .sort((a, b) => (a.name ?? a.org).localeCompare(b.name ?? b.org)),
+    .sort((a, b) => Number(a.distributed) - Number(b.distributed) || (a.name ?? a.org).localeCompare(b.name ?? b.org)),
 })).filter((g) => g.items.length);
 ---
 <BaseLayout title="Core facilities" description="The core facilities of the CLARIAH infrastructure and what researchers can do with them." sidebar={false}>
@@ -108,7 +108,7 @@ const centres = (['B', 'C', 'K'] as const).map((type) => ({
                 <p class="centre-text">{c.text[0].toUpperCase() + c.text.slice(1)}.</p>
                 <ul>
                   {c.items.map((i) => (
-                    <li><a href={i.registry}>{i.name ?? i.org}</a>{i.name && <span class="centre-org"> ({i.org})</span>}</li>
+                    <li><a href={i.registry}>{i.name ?? i.org}</a>{i.name && <span class="centre-org"> ({i.distributed ? `shared centre; ${i.org} is a partner` : i.org})</span>}</li>
                   ))}
                 </ul>
               </div>

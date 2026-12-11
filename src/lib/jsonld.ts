@@ -82,7 +82,7 @@ export function orgLd(o: CollectionEntry<'organisations'>) {
       ...d.clarin_centres.map((c) => ({
         '@type': 'OrganizationRole',
         memberOf: { '@id': orgId('clarin') },
-        roleName: clarinCentreTypes[c.type].label + (c.name ? `: ${c.name}` : ''),
+        roleName: clarinCentreTypes[c.type].label + (c.distributed ? ' (partner in a shared centre)' : '') + (c.name ? `: ${c.name}` : ''),
         url: c.registry,
       })),
     ],

@@ -9,6 +9,13 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.11.3 (11 December 2026)
+
+- Menzo Windhouwer added under European Coordination as CLARIN Deputy National Coordinator.
+- CLARIN centres: the two shared K-centres in which the Dutch Language Institute is a partner (CLARIN-ELEXIS for
+  lexicography, LLMs4SSH for large language models). New option *Shared centre* (`distributed`) on CLARIN centres in
+  Pages CMS.
+
 ## v0.11.2 (11 December 2026)
 
 - *With thanks* on the Organisation page shows the period of former members (registry field `period`), e.g.
