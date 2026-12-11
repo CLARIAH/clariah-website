@@ -104,7 +104,7 @@ const former = rendered.filter(({ p }) => p.data.group === 'former');
       <p>
         CLARIAH-NL owes many thanks to previous members of the organisation, including
         {former.map(({ p }, i) => (
-          <>{i > 0 && (i === former.length - 1 ? ' and ' : ', ')}<strong>{plainName(p.data)}</strong> ({p.data.role.replace(/^Former /, '')})</>
+          <>{i > 0 && (i === former.length - 1 ? ' and ' : ', ')}<strong>{plainName(p.data)}</strong> ({p.data.role.replace(/^Former /, '')}{p.data.period && `, ${p.data.period.replace(/\s*-\s*/g, '–')}`})</>
         ))}.
       </p>
     </section>

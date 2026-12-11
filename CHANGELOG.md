@@ -9,6 +9,11 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.11.2 (11 December 2026)
+
+- *With thanks* on the Organisation page shows the period of former members (registry field `period`), e.g.
+  "Jan Odijk (Board Member, 2009–2024)".
+
 ## v0.11.1 (10 December 2026)
 
 - The CLARIN centres block moved from the Organisation page to *Finding data and tools* on the Core facilities page
