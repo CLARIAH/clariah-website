@@ -51,7 +51,7 @@ not filled in.
 `labs` —
 is kept in the separate **CLARIAH registry** repository (`data/<collection>/`, with JSON Schemas and a validation
 check), so it outlives any particular website and can be read by other consumers (MCP server, assistant). Website
-content — `news`, `events`, `stories`, `fellows`, `funding`, `publications` — stays in `src/content/` of the website. The registry schemas are
+content — `news`, `events`, `stories`, `fellows`, `funding`, `documents`, `publications` — stays in `src/content/` of the website. The registry schemas are
 generated from `src/content.config.ts` (`npm run registry:schemas`), so each field has one definition.
 
 ### organisations (`organisations/*.md`, front matter only) → schema.org `Organization` / `ResearchOrganization` / `FundingAgency`
@@ -193,6 +193,26 @@ people who agreed to publication.
 ### funding (`funding/*.md`) → `Grant`
 
 Existing fields, plus `funder_org: ref → organisations` (where the funder is in the organisations collection).
+
+### documents (`documents/*.md`) → `DigitalDocument`
+
+Key documents (roadmaps, requirements) on `/documents/`. The files stay where they are maintained (GitHub, Zenodo);
+an entry describes and links them.
+
+| Field | Type | schema.org | Notes |
+|---|---|---|---|
+| `title` | string | `name` | |
+| `kind` | `strategy` · `requirements` | `genre` | section on the page |
+| `audience` | string? | `audience.audienceType` | e.g. "Software developers" |
+| `summary` | string | `description` | |
+| `version` | string? | `version` | e.g. "1.0.1 (concept)" |
+| `date` | date? | `datePublished` | shown as month and year |
+| `status` | `coming` · `current` · `superseded` | `creativeWorkStatus` (`Incomplete` · `Published` · `Obsolete`) | |
+| `note` | string? | `abstract` | e.g. which document succeeds it |
+| `url` | string? | `url` | where to read it online; root-relative for a page on this site |
+| `pdf` | string? | `encoding` `MediaObject` (`application/pdf`) | |
+| `doi` | string? | `sameAs` (`https://doi.org/…`) | for a fixed version, preferably on Zenodo |
+| `order` | number | — | |
 
 ### publications (`src/content/publications/*.md`, one file each) → `ScholarlyArticle`
 

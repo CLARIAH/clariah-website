@@ -1,0 +1,105 @@
+---
+// Key documents: roadmaps and requirements (collection `documents`). The files stay where they are maintained
+// (GitHub, Zenodo); this page describes and links them. Reports and deliverables are on Zenodo.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { data } from '../lib/data';
+import { documentLd, documentKinds, documentStatus } from '../lib/jsonld';
+import { site } from '../data/site';
+import { url } from '../lib/base';
+
+const d = await data();
+const kinds = Object.entries(documentKinds) as [keyof typeof documentKinds, (typeof documentKinds)[keyof typeof documentKinds]][];
+const monthYear = (x: Date) => x.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const href = (u: string) => (/^https?:/.test(u) ? u : url(u));
+---
+<BaseLayout title="Key documents" description="Reference documents of CLARIAH-NL: roadmaps and the requirements for software, services and infrastructure.">
+  <JsonLd data={d.documents.map(documentLd)} slot="head" />
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('resources/')}>Data, Tools &amp; Learn</a></nav>
+  <h1>Key documents</h1>
+  <p class="lead">
+    The documents that set out where CLARIAH is heading and what it expects from the software, services and
+    infrastructure it builds together. Reports and other outputs are collected on Zenodo.
+  </p>
+
+  <nav class="toc" aria-label="On this page">
+    {kinds.map(([k, c]) => <a href={`#${k}`}>{c.label}</a>)}
+    <a href="#reports">Reports and deliverables</a>
+  </nav>
+
+  {kinds.map(([k, c]) => (
+    <section id={k} class="kind">
+      <h2>{c.label}</h2>
+      <p class="kind-text">{c.text}</p>
+      <ul class="docs">
+        {d.documents.filter((x) => x.data.kind === k).map((x) => (
+          <li class:list={['doc', x.data.status]} id={x.id}>
+            <div class="doc-head">
+              <h3>{x.data.title}</h3>
+              <span class:list={['status', x.data.status]}>{documentStatus[x.data.status].label}</span>
+            </div>
+            <p class="meta">
+              {[
+                x.data.audience && `For ${x.data.audience.toLowerCase()}`,
+                x.data.version && `Version ${x.data.version}`,
+                x.data.date && monthYear(x.data.date),
+              ].filter(Boolean).join(' · ')}
+            </p>
+            <p class="summary">{x.data.summary}</p>
+            {x.data.note && <p class="note">{x.data.note}</p>}
+            {(x.data.url || x.data.pdf || x.data.doi) && (
+              <div class="links">
+                {x.data.url && <a class="btn btn-outline" href={href(x.data.url)}>{/^https?:/.test(x.data.url) ? 'Read online' : 'Read the summary'}</a>}
+                {x.data.pdf && <a class="btn btn-outline" href={href(x.data.pdf)}>PDF</a>}
+                {x.data.doi && <a class="doi" href={`https://doi.org/${x.data.doi}`}>doi:{x.data.doi}</a>}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section id="reports" class="callout">
+    <h2>Reports and deliverables</h2>
+    <p>
+      Reports, tutorials, teaching materials, presentations and other publications of CLARIAH-NL are collected in
+      the CLARIAH community on Zenodo, an open repository where every document gets a permanent link (DOI).
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href={site.zenodo}>CLARIAH-NL on Zenodo</a>
+      <a class="btn btn-outline" href={url('publications/')}>Research publications</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .toc { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0.5rem; }
+  .toc a {
+    font-size: 0.9rem; font-weight: 600; text-decoration: none; padding: 0.35em 0.9em;
+    border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--navy);
+  }
+  .toc a:hover { border-color: var(--blue); color: var(--blue); }
+  .kind { margin-top: 2rem; scroll-margin-top: 90px; }
+  .kind-text { color: var(--muted); margin-top: -0.25rem; }
+  .docs { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .doc {
+    display: flex; flex-direction: column; gap: 0.4rem; padding: 1.3rem; background: #fff; border: 1px solid var(--border);
+    border-top: 4px solid var(--blue); border-radius: var(--radius); box-shadow: var(--shadow); scroll-margin-top: 90px;
+  }
+  .doc.superseded { border-top-color: var(--border); }
+  .doc.coming { border-top-color: var(--accent); }
+  .doc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+  .doc h3 { margin: 0; font-size: 1.12rem; }
+  .status { flex: none; font-size: 0.72rem; font-weight: 700; padding: 0.2em 0.6em; border-radius: 4px; background: #e3f4ea; color: #1a6b38; }
+  .status.coming { background: #fff4d6; color: #7a5600; }
+  .status.superseded { background: #eef0f3; color: #4a5260; }
+  .meta { margin: 0; font-size: 0.85rem; color: var(--muted); }
+  .meta:empty { display: none; }
+  .summary { margin: 0.2rem 0 0; font-size: 0.96rem; flex: 1; }
+  .note { margin: 0; font-size: 0.88rem; color: var(--muted); font-style: italic; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+  .links .btn { padding: 0.35em 0.9em; font-size: 0.9rem; }
+  .doi { font-size: 0.85rem; }
+  .callout { margin-top: 2.5rem; }
+</style>

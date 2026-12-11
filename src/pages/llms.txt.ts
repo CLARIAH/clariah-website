@@ -26,6 +26,7 @@ export const GET: APIRoute = async () => {
     ['News', 'news/', 'news items'],
     ['Fellowships', 'fellows/', 'CLARIAH Fellowships for research and teaching'],
     ['Funding', 'funding/', 'open calls and support for proposals'],
+    ['Key documents', 'documents/', 'roadmaps and the requirements for CLARIAH software, services and infrastructure'],
     ['Education', 'learn/', 'teaching materials and the Summer School'],
   ].forEach(([t, p, desc]) => L.push(`- [${t}](${abs(p)}): ${desc}`));
   L.push('', '## Projects', '');

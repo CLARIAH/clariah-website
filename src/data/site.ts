@@ -32,7 +32,7 @@ export const nav: NavGroup[] = [
       { label: 'Labs near you', href: 'labs/', description: 'Digital humanities labs and centres for local support' },
       { label: 'Education', href: 'learn/', description: 'Teaching with CLARIAH' },
       { label: 'Summer School', href: 'learn/summer-school/' },
-      { label: 'Documents', href: 'resources/#documents', description: 'CLARIAH-NL reports on Zenodo' },
+      { label: 'Key documents', href: 'documents/', description: 'Roadmaps, requirements and reports' },
       { label: 'In your AI assistant', href: 'ai/', description: 'Ask Claude, ChatGPT, Lumo… about CLARIAH' },
     ],
   },

@@ -9,6 +9,16 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.12.0 (11 December 2026)
+
+- **Key documents** (`/documents/`): the roadmaps and the requirements for CLARIAH software, services and
+  infrastructure, with who they are for, version, status and links. First entries: Roadmap 2027–2032 (coming),
+  Shared Development Roadmap 2022–2023, Software and Service Requirements, Infrastructure Requirements and Software
+  Metadata Requirements. The documents themselves stay on GitHub or Zenodo.
+- New collection `documents` (Pages CMS: *Key documents*), in JSON-LD as `DigitalDocument`, in `/api/documents.json`,
+  `llms.txt`, `llms-full.txt` and the MCP server's search.
+- Menu item *Documents* is now *Key documents*; links from Strategic agenda, Core facilities and Data, Tools & Learn.
+
 ## v0.11.3 (11 December 2026)
 
 - Menzo Windhouwer added under European Coordination as CLARIN Deputy National Coordinator.

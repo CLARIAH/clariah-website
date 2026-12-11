@@ -16,7 +16,7 @@ const byOrder = <T extends { data: { order?: number } }>(a: T, b: T) => (a.data.
 let cache: Awaited<ReturnType<typeof load>> | undefined;
 
 async function load() {
-  let [organisations, people, projects, themes, facilities, labs, news, events, stories, funding] = await Promise.all([
+  let [organisations, people, projects, themes, facilities, labs, news, events, stories, funding, documents] = await Promise.all([
     getCollection('organisations'),
     getCollection('people'),
     getCollection('projects'),
@@ -27,6 +27,7 @@ async function load() {
     getCollection('events'),
     getCollection('stories'),
     getCollection('funding'),
+    getCollection('documents'),
   ]);
   // Lifecycle: drafts and retired entries are not published.
   const live = <T extends { data: { status?: string } }>(xs: T[]) => xs.filter((x) => !['draft', 'retired'].includes(x.data.status ?? 'active'));
@@ -40,6 +41,7 @@ async function load() {
   themes.sort(byOrder);
   facilities.sort(byOrder);
   labs.sort(byOrder);
+  documents.sort(byOrder);
   stories.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
   news.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
   events.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -53,7 +55,7 @@ async function load() {
     facilities: index(facilities),
     labs: index(labs),
   };
-  return { organisations, people, projects, themes, facilities, labs, news, events, stories, funding, maps };
+  return { organisations, people, projects, themes, facilities, labs, news, events, stories, funding, documents, maps };
 }
 
 export async function data() {

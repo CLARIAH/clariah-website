@@ -30,7 +30,7 @@ Push to `main` → `.github/workflows/deploy.yml` builds and deploys. The workfl
 
 ## Editing without Git: Pages CMS
 
-`.pages.yml` (here: news, stories, events with photos, funding, publications with the *Harvest now* button and search
+`.pages.yml` (here: news, stories, events with photos, funding, key documents, publications with the *Harvest now* button and search
 settings, fellows) and `registry/.pages.yml` (people, organisations, projects, work areas, facilities, labs, and the
 sidebar button *Publish website*) configure https://pagescms.org: form-based editing, each save is a commit. References made in the
 CMS are stored as file paths (`data/organisations/kb.md`); `ref()` in `src/content.config.ts` and the registry's
@@ -71,6 +71,7 @@ project labels via `projects: [...]` and then appear automatically on the projec
 | People (Organisation page) | `registry/data/people/*.md` | `group`: `supervisory-board`, `management-board`, `european-coordination`, `coordination-team`, `former`; `honorific_prefix`/`given_name`/`family_name` (display via `personName()` in `src/lib/data.ts`); optional `orcid`; **no personal e-mail addresses anywhere on the site, only info@clariah.nl**; body = 1–3 plain-language sentences, no acronyms |
 | Fellows | `src/content/fellows/*.md` | see `_template.md` |
 | Newsletter archive | `src/data/newsletters.ts` | PDFs in `public/images/files/` |
+| Key documents | `src/content/documents/*.md` | roadmaps and requirements on `/documents/` (`kind` strategy/requirements, `status` coming/current/superseded); the files stay on GitHub/Zenodo, entries link them. Reports go to Zenodo, not here |
 | Funding calls | `src/content/funding/*.md` | `deadline`, `funder`, `kind`, `relevance`; calls disappear automatically after the deadline (nightly build) |
 | Publications | `src/content/publications/*.md` (one file each, checked in Pages CMS), searches in `src/data/publication-searches.yml` | written by `scripts/harvest_publications.py` (nightly + Pages CMS button), see *Publications* below; Zotero groups configured in `src/pages/publications.astro` |
 | Menu, LinkedIn, Zenodo, contact | `src/data/site.ts` | |
@@ -82,9 +83,10 @@ The sidebar (upcoming CLARIAH events, partner events, latest news, newsletter/Li
 ## Site structure
 
 - `/` home — hero text from the 2026 brief, what CLARIAH offers, who it is for, latest news
-- Data, Tools & Learn: `/resources/` (incl. Documents → Zenodo), `/learn/`, `/learn/summer-school/`
+- Data, Tools & Learn: `/resources/` (incl. Documents → Key documents and Zenodo), `/learn/`, `/learn/summer-school/`
 - News & Events: `/news/`, `/events/`, `/newsletter/` (subscribe form posts to clariah.email-provider.eu)
 - `/projects/` (programmes, PDI-SSH projects, work areas) and `/projects/<id>/`
+- `/documents/` (Key documents: roadmaps, requirements, link to Zenodo; menu item under Data, Tools & Learn)
 - `/fellows/`, `/funding/` (calls + how CLARIAH can help, support request via pre-filled e-mail)
 - `/facilities/` (core facilities), `/labs/` (labs near you, map from `src/data/nl-map.ts`), `/publications/`, `/stories/`
 - About (right): `/about/`, `/about/organisation/`, `/about/strategy/` (values, principles, Roadmap themes), `/about/partners/`
@@ -175,7 +177,8 @@ assistant and MCP servers, and mirror the profile at `/facilities/<id>/profile.j
 
 Read-only MCP server (no dependencies) that answers questions about CLARIAH from the published website API
 (`/api/*.json`, `/llms.txt`); 10 tools (`about_clariah`, `search`, `get_details`, `find_facilities`, `list_events`,
-`list_news`, `list_projects`, `list_funding_calls`, `list_people`, `list_publications`). Transports: stdio
+`list_news`, `list_projects`, `list_funding_calls`, `list_people`, `list_publications`); `search` also covers
+`documents`. Transports: stdio
 (`src/stdio.js`), Streamable HTTP (`src/http.js`, via `src/node-server.js` or Cloudflare `src/worker.js`).
 `cd mcp && npm test` runs the smoke test (needs Homebrew Node). Test host: Cloudflare Workers
 (`cd mcp && npx wrangler deploy`, https://clariah-mcp.clariah-mcp.workers.dev/mcp); production is planned on SURF

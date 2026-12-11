@@ -152,6 +152,42 @@ content:
           - { name: caption, label: Caption, type: string }
       - { name: body, label: Description and programme, type: rich-text, options: { media: events } }
 
+  # ───────────────────────────── Key documents ─────────────────────────────
+  - name: documents
+    label: Key documents
+    icon: File02
+    type: collection
+    path: src/content/documents
+    format: yaml-frontmatter
+    exclude: [_template.md]
+    filename: '{title}.md'
+    view:
+      fields: [title, kind, status]
+      primary: title
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: kind
+        label: Section
+        type: select
+        required: true
+        options: { values: [{ value: strategy, label: Strategy }, { value: requirements, label: Requirements }] }
+      - { name: audience, label: For whom, type: string, description: 'e.g. Software developers' }
+      - { name: summary, label: Summary, type: text, required: true, description: One or two sentences }
+      - { name: version, label: Version, type: string, description: 'e.g. 1.0.1 (concept)' }
+      - { name: date, label: Date, type: date, default: '', options: { format: yyyy-MM-dd }, description: Shown as month and year }
+      - name: status
+        label: Status
+        type: select
+        default: current
+        options: { values: [{ value: coming, label: Coming }, { value: current, label: Current }, { value: superseded, label: Earlier document (superseded) }] }
+      - { name: note, label: Note, type: string, description: 'Optional, e.g. which document succeeds it' }
+      - { name: url, label: Read online (link), type: string, description: 'Where the document is maintained, e.g. GitHub; or a page on this site such as /about/strategy/' }
+      - { name: pdf, label: PDF (link), type: string, description: Link to the PDF; preferably a fixed version on Zenodo }
+      - { name: doi, label: DOI, type: string, description: 'e.g. 10.5281/zenodo.1234567' }
+      - { name: order, label: Order, type: number, default: 99 }
+
   # ───────────────────────────── Funding calls ─────────────────────────────
   - name: funding
     label: Funding calls

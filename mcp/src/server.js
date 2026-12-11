@@ -13,13 +13,14 @@ const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05
 const DEFAULT_SITE = 'https://clariah.github.io/clariah-website';
 const CACHE_MS = 15 * 60 * 1000;
 
-const COLLECTIONS = ['organisations', 'people', 'projects', 'themes', 'facilities', 'events', 'news', 'funding', 'publications'];
+const COLLECTIONS = ['organisations', 'people', 'projects', 'themes', 'facilities', 'events', 'news', 'funding', 'documents', 'publications'];
 const TADIRAH = ['capturing', 'creating', 'enriching', 'analyzing', 'interpreting', 'storing', 'disseminating'];
 const ACCESS_LABEL = { open: 'Open to everyone', login: 'Free, after logging in', restricted: 'Access on request' };
 
 const INSTRUCTIONS = `This server answers questions about CLARIAH-NL, the Dutch national digital research infrastructure for the
 arts and humanities: what it offers (core facilities such as the Media Suite), its projects (SSHOC-NL, the Macroscope,
-PDI-SSH projects), events, news, funding calls, publications, partners and organisation.
+PDI-SSH projects), events, news, funding calls, key documents (roadmaps, requirements), publications, partners and
+organisation.
 Start with about_clariah for an overview, use search for anything specific, and get_details for the full record.
 The content is in English; translate search keywords to English and answer in the user's language.
 Always give the user the url of the page you used. All data is public and comes from the CLARIAH website.
@@ -72,8 +73,8 @@ function normalise(collection, raw) {
   };
   r.haystack = {
     title: fold([r.title, r.alt].join(' ')),
-    tags: fold([...names(raw.keywords), raw.jobTitle, raw.audience?.audienceType, raw.category, ...names(raw.memberOf)].join(' ')),
-    body: fold([r.description, text, ...(raw.featureList ?? []), raw.conditionsOfAccess, ...names(raw.author), ...names(raw.affiliation)].join(' ')),
+    tags: fold([...names(raw.keywords), raw.jobTitle, raw.audience?.audienceType, raw.category, raw.genre, ...names(raw.memberOf)].join(' ')),
+    body: fold([r.description, text, ...(raw.featureList ?? []), raw.conditionsOfAccess, raw.abstract, ...names(raw.author), ...names(raw.affiliation)].join(' ')),
   };
   r.text = text;
   return r;
@@ -88,7 +89,7 @@ const STOP = new Set([
 const stem = (t) => (t.length > 5 ? t.replace(/(ations?|ings?|ies|es|s|al)$/, '') : t);
 const tokens = (q) => [...new Set(fold(q).split(/[^a-z0-9]+/).filter((t) => t.length > 1 && !STOP.has(t)).map(stem))];
 // What CLARIAH offers ranks above announcements about it.
-const WEIGHT = { facilities: 1.6, projects: 1.4, themes: 1.3, funding: 1.1, events: 1, news: 1, organisations: 1, people: 1, publications: 0.8 };
+const WEIGHT = { facilities: 1.6, projects: 1.4, themes: 1.3, funding: 1.1, documents: 1.2, events: 1, news: 1, organisations: 1, people: 1, publications: 0.8 };
 
 function score(rec, toks) {
   let s = 0, matched = 0;
@@ -157,7 +158,7 @@ export const TOOLS = [
   {
     name: 'search',
     title: 'Search CLARIAH',
-    description: 'Keyword search across everything CLARIAH-NL publishes: core facilities, projects, work areas, events, news, funding calls, publications, partner organisations and people. Returns the best matches with a link. Use get_details for the full record of a match. The content is in English: translate keywords to English.',
+    description: 'Keyword search across everything CLARIAH-NL publishes: core facilities, projects, work areas, events, news, funding calls, key documents (roadmaps and requirements for software and infrastructure), publications, partner organisations and people. Returns the best matches with a link. Use get_details for the full record of a match. The content is in English: translate keywords to English.',
     inputSchema: {
       type: 'object',
       properties: {

@@ -348,6 +348,37 @@ export function fundingLd(c: CollectionEntry<'funding'>) {
   });
 }
 
+/** Labels for reference documents (collection `documents`, page /documents/). */
+export const documentKinds = {
+  strategy: { label: 'Strategy', text: 'Where CLARIAH is heading and what it builds together.' },
+  requirements: { label: 'Requirements', text: 'What CLARIAH expects from software, services and the infrastructure that runs them.' },
+} as const;
+export const documentStatus = {
+  coming: { label: 'Coming', schema: 'Incomplete' },
+  current: { label: 'Current', schema: 'Published' },
+  superseded: { label: 'Earlier document', schema: 'Obsolete' },
+} as const;
+
+export function documentLd(doc: CollectionEntry<'documents'>) {
+  const d = doc.data;
+  return clean({
+    '@type': 'DigitalDocument',
+    '@id': pid(`documents/#${doc.id}`),
+    name: d.title,
+    description: d.summary,
+    genre: documentKinds[d.kind].label,
+    audience: d.audience ? { '@type': 'Audience', audienceType: d.audience } : undefined,
+    version: d.version,
+    datePublished: ymd(d.date),
+    creativeWorkStatus: documentStatus[d.status].schema,
+    abstract: d.note,
+    url: d.url ? abs(d.url) : abs(`documents/#${doc.id}`),
+    sameAs: d.doi ? `https://doi.org/${d.doi}` : undefined,
+    encoding: d.pdf ? { '@type': 'MediaObject', contentUrl: abs(d.pdf), encodingFormat: 'application/pdf' } : undefined,
+    publisher: { '@id': CLARIAH_ID },
+  });
+}
+
 export type Publication = {
   id?: string; // file name in src/content/publications
   title: string; authors: string; year?: number | null; doi?: string; url?: string; venue?: string; type?: string;

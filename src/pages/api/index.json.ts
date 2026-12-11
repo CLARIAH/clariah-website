@@ -11,7 +11,7 @@ export const GET: APIRoute = async () => {
   const body = {
     name: `${site.name} data`,
     description:
-      'Structured data about CLARIAH-NL as schema.org JSON-LD: organisations, people, projects, work areas (themes), core facilities, labs, events, news, stories, funding calls and publications.',
+      'Structured data about CLARIAH-NL as schema.org JSON-LD: organisations, people, projects, work areas (themes), core facilities, labs, events, news, stories, funding calls, key documents (roadmaps, requirements) and publications.',
     version,
     generated: new Date().toISOString(),
     license: 'CC BY 4.0',

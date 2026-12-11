@@ -77,6 +77,12 @@ export const GET: APIRoute = async () => {
   );
   L.push('', `How CLARIAH can help with proposals: ${abs('funding/#support')}`, '');
 
+  L.push('## Key documents', '');
+  d.documents.forEach((x) =>
+    L.push(`- **${x.data.title}** (${x.data.status === 'coming' ? 'coming' : x.data.status === 'superseded' ? 'earlier document' : 'current'}${x.data.audience ? `; for ${x.data.audience.toLowerCase()}` : ''}${x.data.version ? `; version ${x.data.version}` : ''}). ${x.data.summary}${x.data.note ? ` ${x.data.note}` : ''} ${abs(x.data.url ?? `documents/#${x.id}`)}`)
+  );
+  L.push('');
+
   L.push('## News', '');
   d.news.forEach((n) => L.push(`- ${formatDate(n.data.date)}: **${n.data.title}**. ${n.data.description ?? ''} ${abs(`news/${n.id}/`)}`));
 

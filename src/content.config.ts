@@ -261,6 +261,26 @@ const funding = defineCollection({
   }),
 });
 
+// Reference documents (roadmaps, requirements): page /documents/. The files themselves stay where they are
+// maintained (Zenodo, GitHub); an entry only describes and links them.
+const documents = defineCollection({
+  loader: md('documents'),
+  schema: fields({
+    title: z.string(),
+    kind: z.enum(['strategy', 'requirements']),
+    audience: z.string().optional(),
+    summary: z.string(),
+    version: z.string().optional(),
+    date: z.coerce.date().optional(),
+    status: z.enum(['coming', 'current', 'superseded']).default('current'),
+    note: z.string().optional(),
+    url: z.string().optional(), // where to read it online; root-relative for a page on this site
+    pdf: z.string().optional(),
+    doi: z.string().optional(),
+    order: z.number().default(99),
+  }),
+});
+
 // One file per publication, written by scripts/harvest_publications.py and checked in Pages CMS.
 // See docs/publications/README.md. Only `verified` and `unchecked` are shown.
 const ymdString = z.preprocess((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v), z.string());
@@ -287,4 +307,4 @@ const publications = defineCollection({
   }),
 });
 
-export const collections = { organisations, people, themes, facilities, labs, projects, news, events, stories, fellows, funding, publications };
+export const collections = { organisations, people, themes, facilities, labs, projects, news, events, stories, fellows, funding, documents, publications };

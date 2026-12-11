@@ -32,7 +32,7 @@ De informatie staat op twee plekken. In Pages CMS zie je ze als twee aparte omge
 | | **Website** (`clariah-website`) | **Register** (`clariah-registry`) |
 |---|---|---|
 | Wat | wat vaak verandert | vaste gegevens over CLARIAH |
-| Inhoud | nieuws, verhalen, events, funding calls, publicaties, fellows | mensen, organisaties en partners, projecten, werkgebieden, core facilities, labs |
+| Inhoud | nieuws, verhalen, events, funding calls, key documents, publicaties, fellows | mensen, organisaties en partners, projecten, werkgebieden, core facilities, labs |
 | Wanneer zichtbaar | binnen een paar minuten na opslaan | na **Publish website** (een paar minuten), anders uiterlijk de volgende ochtend |
 
 Waarom twee kasten? De gegevens in het register worden ook door andere systemen gebruikt dan de website, zoals de
@@ -157,6 +157,18 @@ Omgeving: **clariah-website** → **Funding calls** → **Add an entry**.
   gemeenschap.
 - **CLARIAH can help**: aangevinkt betekent dat onderzoekers bij ons terechtkunnen voor ondersteuning bij hun
   aanvraag.
+
+### Key documents
+
+Omgeving: **clariah-website** → **Key documents**. Hier staan de documenten die vastleggen waar CLARIAH heen gaat en
+wat het verwacht van software, diensten en infrastructuur: de roadmaps en de requirements (pagina */documents/*).
+Rapporten en deliverables horen hier niet; die gaan naar de CLARIAH-community op Zenodo.
+
+- Het document zelf blijft waar het wordt bijgehouden (GitHub, Zenodo); de website beschrijft het en linkt ernaar.
+  Vul **Read online** en/of **PDF** in. Voor een vaste versie heeft een PDF op Zenodo met een **DOI** de voorkeur.
+- **Section**: Strategy of Requirements. **For whom**: voor wie het document bedoeld is.
+- **Status**: *Coming* (nog niet af), *Current*, of *Earlier document* als een nieuwer document het opvolgt. Zet in
+  **Note** welk document dat is.
 
 ## 6. Publicaties controleren
 
@@ -353,6 +365,7 @@ handleiding bij de versie van de website hoort: de nieuwste staat altijd online 
 | News | clariah-website → News |
 | Events (eigen en van partners) | clariah-website → Events |
 | Funding calls | clariah-website → Funding calls |
+| Key documents (roadmaps, requirements) | clariah-website → Key documents |
 | Fellows | clariah-website → Fellows |
 | Organisation (besturen, team) | clariah-registry → People |
 | Partners | clariah-registry → Organisations (vinkje "CLARIAH-NL partner") |
