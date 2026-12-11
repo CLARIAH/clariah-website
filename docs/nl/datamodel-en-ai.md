@@ -5,10 +5,9 @@ subtitle: "Waarom we het zo hebben ingericht, en hoe het aansluit op AI-assisten
 
 ## Samenvatting
 
-De nieuwe CLARIAH-website is niet in de eerste plaats een verzameling webpagina's. Het is een **gestructureerde,
-openbare beschrijving van CLARIAH**: faciliteiten, projecten, organisaties, mensen, events, nieuws, calls en
-publicaties, met de verbanden daartussen. De webpagina's zijn één van de dingen die we daaruit genereren. Uit
-dezelfde bron komen ook:
+De nieuwe CLARIAH-website is een **gestructureerde, openbare beschrijving van CLARIAH**: faciliteiten, projecten,
+organisaties, mensen, events, nieuws, calls en publicaties, met de verbanden daartussen. De webpagina's genereren we
+uit de beschikbare beschrijvingen. Uit dezelfde bron komen ook:
 
 - gestructureerde data voor zoekmachines;
 - een open API;
