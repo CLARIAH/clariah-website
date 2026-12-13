@@ -33,7 +33,8 @@ See `docs/data-model.md` for all fields and how the content is published as stru
 This repository was developed with the help of generative AI: Anthropic's Claude (through Claude Code) for writing,
 reviewing and deploying code, for structuring the available information according to the data model, and for turning
 it into web pages and ready-to-use documentation; Google's Gemini for code review. Both were used under the
-institutional licence of the Netherlands Institute for Sound & Vision. The ideas, requirements and content come from
+enterprise licences of the Netherlands Institute for Sound & Vision; under these licences, the information entered is
+not used to train the models. The ideas, requirements and content come from
 CLARIAH-NL. Commits made with AI assistance carry a
 `Co-Authored-By: Claude` line. Changes are checked by the build (which validates all content against its schema), the
 registry validation, the MCP tests and an automated accessibility check (`npm run a11y`, WCAG 2.2 AA); the published content is reviewed by the CLARIAH-NL team. CLARIAH-NL is
