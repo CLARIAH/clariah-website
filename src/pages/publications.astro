@@ -216,6 +216,7 @@ const whereLabel: Record<string, string> = {
     if (facEl && params.get('facility')) facEl.value = params.get('facility');
     if (params.get('checked')) chkEl.checked = true;
 
+    function safeHttpUrl(u) { return typeof u === 'string' && /^https?:\/\//i.test(u) ? u : ''; }
     function normDoi(d) { return (d || '').toLowerCase().replace(/^https?:\/\/doi\.org\//, '').replace(/^doi:/, '').trim(); }
     function year(s) { var m = String(s || '').match(/\b(19|20)\d{2}\b/); return m ? m[0] : ''; }
     function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -248,18 +249,27 @@ const whereLabel: Record<string, string> = {
         .then(function (b) { acc = acc.concat(b); return b.length === 100 ? fetchGroup(id, start + 100, acc) : acc; });
     }
     function loadZotero() {
+      var rawLists;
       try {
         var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-        if (c && Date.now() - c.ts < TTL && c.v === 4) return Promise.resolve(c.items);
+        if (c && Date.now() - c.ts < TTL && c.v === 5) rawLists = Promise.resolve(c.lists);
       } catch (e) {}
-      return Promise.all(GROUPS.map(function (g) {
-        return fetchGroup(g.id, 0, []).then(function (items) {
-          return items.map(function (it) { return fromZotero(it, g); }).filter(function (p) { return !ZSKIP[p.doi]; });
+      if (!rawLists) {
+        rawLists = Promise.all(GROUPS.map(function (g) { return fetchGroup(g.id, 0, []); }))
+          .then(function (lists) {
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), v: 5, lists: lists })); } catch (e) {}
+            return lists;
+          });
+      }
+      return rawLists.then(function (lists) {
+        var out = [];
+        lists.forEach(function (items, i) {
+          var g = GROUPS[i];
+          items.map(function (it) { return fromZotero(it, g); })
+            .filter(function (p) { return !ZSKIP[p.doi]; })
+            .forEach(function (p) { out.push(p); });
         });
-      })).then(function (lists) {
-        var items = [].concat.apply([], lists);
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), v: 4, items: items })); } catch (e) {}
-        return items;
+        return out;
       });
     }
     // Harvested entries first: they carry status, category and provenance. Zotero adds what is missing.
@@ -354,12 +364,19 @@ const whereLabel: Record<string, string> = {
           '</span><span class="bar enabled" style="height:' + Math.max(n - a ? 2 : 0, h(n - a)) + 'px"></span><span class="bar about" style="height:' + Math.max(a ? 2 : 0, h(a)) + 'px"></span><span class="y">' + y + '</span></button>';
       }).join('');
       function entry(p) {
-        var href = p.doi ? 'https://doi.org/' + p.doi : p.url;
+        var href = safeHttpUrl(p.doi ? 'https://doi.org/' + p.doi : p.url);
+        var titleHtml = href
+          ? '<a class="t" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + '</a>'
+          : '<span class="t">' + esc(p.title) + '</span>';
         var inYear = citeYear && p.cites && p.cites.by_year[citeYear] ? ' (' + p.cites.by_year[citeYear] + '× in ' + citeYear + ')' : '';
         var cited = p.cites && p.cites.cited_by ? '<a class="cites" href="https://openalex.org/works?filter=cites:' + esc(p.cites.openalex) +
           '" target="_blank" rel="noopener noreferrer" title="Works citing this publication, in OpenAlex">Cited ' + p.cites.cited_by + '×' + inYear + '</a>' : '';
-        var facs = p.facilities.map(function (f) { return '<a class="fac" href="' + esc(FACURL[f] || '#') + '">' + esc(FAC[f] || f) + '</a>'; }).join('');
-        return '<li><a class="t" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + '</a>' +
+        var facs = p.facilities.map(function (f) {
+          return FACURL[f]
+            ? '<a class="fac" href="' + esc(FACURL[f]) + '">' + esc(FAC[f] || f) + '</a>'
+            : '<span class="fac">' + esc(FAC[f] || f) + '</span>';
+        }).join('');
+        return '<li>' + titleHtml +
           '<div class="m">' + esc(p.authors) + (p.year ? ' · ' + esc(p.year) : '') + (p.venue ? ' · <em>' + esc(p.venue) + '</em>' : '') + '</div>' +
           '<div class="tags">' + badge(p) + (p.type && p.type !== 'article' && OUT[p.type] ? '<span class="otype">' + esc(OUT[p.type].label) + '</span>' : '') + cited + '<span class="cat ' + esc(p.category) + '">' + esc(CATS[p.category] || '') + '</span>' + facs + viaText(p.found) + '</div></li>';
       }

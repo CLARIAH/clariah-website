@@ -2,6 +2,7 @@
 import type { APIRoute } from 'astro';
 import { data, resolve, orgLabel, themeProjects, personName } from '../lib/data';
 import { abs } from '../lib/jsonld';
+import { storyPerspective } from '../lib/jsonld';
 import { site } from '../data/site';
 import { formatDate, formatRange, isUpcoming } from '../lib/base';
 import { getProfile } from '../lib/profiles';
@@ -64,6 +65,21 @@ export const GET: APIRoute = async () => {
       if (prof['clariah:workflows']?.length) L.push(`Research workflows: ${prof['clariah:workflows'].map((w) => w.name).join('; ')}`);
       if (prof['clariah:mcpServer']?.length) L.push(`MCP servers: ${prof['clariah:mcpServer'].map((m) => `${m.name} (${m.transport})`).join('; ')}`);
       L.push('');
+    }
+  }
+
+  if (d.labs.length) {
+    L.push('## Labs and local support', '');
+    for (const l of d.labs) {
+      const facs = resolve(d.maps.facilities, l.data.facilities).map((f) => f.data.name).join(', ');
+      L.push(`### ${l.data.name}${l.data.short ? ` (${l.data.short})` : ''}`, '', `City: ${l.data.city} · Host: ${org(l.data.hosts)} · URL: ${l.data.url}${facs ? ` · Facilities: ${facs}` : ''}`, '', l.data.summary, '');
+    }
+  }
+
+  if (d.stories.length) {
+    L.push('## Stories', '');
+    for (const s of d.stories) {
+      L.push(`### ${s.data.title}`, '', `${storyPerspective[s.data.perspective]} · ${s.data.person}${s.data.person_role ? ` (${s.data.person_role})` : ''} · ${abs(`stories/${s.id}/`)}`, '', s.data.description, '', strip(s.body), '');
     }
   }
 

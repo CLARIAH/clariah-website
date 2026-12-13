@@ -1,6 +1,6 @@
 ---
 title: 'Persons in Context: Potential and pitfalls for the CLARIAH infrastructure'
-authors: Van Herck, Sytze, Ivo Zandhuis, Richard Zijdeman, Rick J. Mourits
+authors: Sytze Van Herck, Ivo Zandhuis, Richard Zijdeman, Rick J. Mourits
 year: 2025
 url: http://hdl.handle.net/1854/LU-01KJF1TWD2AGJ6N5AFKVPDWYKV
 venue: Ghent University Academic Bibliography (Ghent University)

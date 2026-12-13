@@ -1,6 +1,6 @@
 ---
 title: CLARIN at Universities
-authors: Fišer, Darja, Steven Krauwer
+authors: Darja Fišer, Steven Krauwer
 year: 2019
 doi: 10.5281/zenodo.17964778
 url: https://doi.org/10.5281/zenodo.17964778

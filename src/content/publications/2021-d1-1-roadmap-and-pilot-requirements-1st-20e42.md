@@ -1,6 +1,6 @@
 ---
 title: D1.1 Roadmap and pilot requirements 1st version
-authors: Christophe Guillotel-Nothmann, Thomas Bottini, Valentina Anita Carriero, Carvalho, Jason, Philippe Cathé, Fiorela Ciroku et al.
+authors: Christophe Guillotel-Nothmann, Thomas Bottini, Valentina Anita Carriero, Jason Carvalho, Philippe Cathé, Fiorela Ciroku et al.
 year: 2021
 doi: 10.5281/zenodo.7124252
 url: https://zenodo.org/record/7124253

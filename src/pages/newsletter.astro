@@ -66,7 +66,7 @@ import { url } from '../lib/base';
     <h2 id="archive">Previous editions</h2>
     <ul class="archive">
       {newsletters.map((n) => (
-        <li><a href={n.href.startsWith('/') ? url(n.href) : n.href} target="_blank" rel="noopener noreferrer">{n.title}</a>{n.href.endsWith('.pdf') && <span class="pdf">PDF</span>}</li>
+        <li><a href={url(n.href)} target="_blank" rel="noopener noreferrer">{n.title}</a>{n.href.endsWith('.pdf') && <span class="pdf">PDF</span>}</li>
       ))}
     </ul>
   </section>
@@ -83,7 +83,7 @@ import { url } from '../lib/base';
   input, select {
     font: inherit; font-size: 1rem; padding: 0.6rem 0.75rem; border: 1px solid #c4c9dd; border-radius: 8px; background: #fff;
   }
-  input:focus, select:focus { border-color: var(--blue); outline: 2px solid var(--blue-soft); }
+  input:focus, select:focus { border-color: var(--blue); }
   .trap { position: absolute; left: -9999px; }
   button { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
   .small-print { font-size: 0.85rem; color: var(--muted); margin: 0.5rem 0 0; }

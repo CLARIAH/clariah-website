@@ -1,6 +1,6 @@
 ---
 title: Putting together the wartime propaganda puzzle
-authors: Wigham, Mari, Ordelman, Roeland, Klein, Rana
+authors: Mari Wigham, Roeland Ordelman, Rana Klein
 year: 2024
 doi: 10.5281/zenodo.11444743
 url: https://doi.org/10.5281/zenodo.11444743

@@ -57,7 +57,7 @@ const mailto = `mailto:${site.contactEmail}?subject=${encodeURIComponent('Suppor
       {current.map((c) => {
         const d = c.data;
         const left = d.deadline ? daysLeft(d.deadline) : undefined;
-        const href = d.url.startsWith('/') ? url(d.url) : d.url;
+        const href = url(d.url);
         return (
           <li class="call" data-kind={d.kind}>
             <div class="when">
@@ -65,7 +65,7 @@ const mailto = `mailto:${site.contactEmail}?subject=${encodeURIComponent('Suppor
                 <>
                   <span class="lbl">Deadline</span>
                   <time datetime={d.deadline.toISOString().slice(0, 10)}>{formatDate(d.deadline)}</time>
-                  {left !== undefined && left <= 45 && <span class="soon">{left <= 0 ? 'today' : left + ' days left'}</span>}
+                  {left !== undefined && left <= 45 && <span class="soon">{left <= 0 ? 'today' : left + (left === 1 ? ' day left' : ' days left')}</span>}
                 </>
               ) : (
                 <><span class="lbl">Expected</span><span>{d.expected ?? 'To be announced'}</span></>

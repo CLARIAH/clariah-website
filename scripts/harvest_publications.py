@@ -38,7 +38,7 @@ Optional API keys (environment): OPENALEX_API_KEY, SEMANTIC_SCHOLAR_API_KEY, COR
 and Semantic Scholar are used within their free daily limits (full-text searches in OpenAlex are expensive) and CORE
 is skipped. A search that fails changes nothing: existing files stay as they are.
 """
-import argparse, hashlib, json, os, re, subprocess, sys, time, urllib.parse
+import argparse, hashlib, json, os, re, subprocess, sys, time, unicodedata, urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -92,13 +92,75 @@ def norm_doi(d):
 
 
 def title_key(t):
-    return re.sub(r'[^a-z0-9]', '', (t or '').lower())
+    folded = unicodedata.normalize('NFKD', t or '').encode('ascii', 'ignore').decode('ascii')
+    return re.sub(r'[^a-z0-9]', '', folded.lower())
+
+
+_PARTICLES = {'van', 'van der', 'van den', "van 't", 'van de', 'de', 'den', 'der', 'ter', 'ten', 'te', 'op', 'op den',
+              "'t", 'von', 'von der', 'zu', 'la', 'le', 'du', 'des', 'di', 'da', 'dos'}
+
+
+def _is_letter_or_punct(s):
+    return all(unicodedata.category(c).startswith('L') or c in "-'’" for c in s)
+
+
+def _is_family_part(s):
+    if not s or s.endswith('.') or any(c.isdigit() or c in '():' for c in s):
+        return False
+    words = s.split()
+    if len(words) == 1:
+        return unicodedata.category(words[0][0]) == 'Lu' and _is_letter_or_punct(words[0])
+    return (' '.join(words[:-1]).lower() in _PARTICLES
+            and unicodedata.category(words[-1][0]) == 'Lu' and _is_letter_or_punct(words[-1]))
+
+
+def _is_given_part(s):
+    if not s or any(c.isdigit() or c in '():' for c in s):
+        return False
+    words = s.split()
+    if re.fullmatch(r'(?:[A-Z]\.)+', words[0]):
+        return len(words) == 1 or ' '.join(words[1:]).lower() in _PARTICLES
+    return len(words) == 1 and unicodedata.category(words[0][0]) == 'Lu' and _is_letter_or_punct(words[0])
+
+
+def person_name(n):
+    """Flip 'Last, First' -> 'First Last' and strip OpenAIRE id_orcid tags."""
+    n = re.sub(r'\s*;?\s*\bid_orcid\s+\S+', '', n or '').strip()
+    if ',' in n:
+        last, _, first = n.partition(',')
+        return f'{first.strip()} {last.strip()}'.strip()
+    return n
+
+
+def normalise_authors(authors):
+    """Format list or string authors as 'First Last, ...' (at most 6 + 'et al.')."""
+    if isinstance(authors, list):
+        names = [person_name(a) for a in authors]
+        names = [n for n in names if n]
+        return ', '.join(names[:6]) + (' et al.' if len(names) > 6 else '')
+    a = (authors or '').strip()
+    if not a:
+        return ''
+    m_etal = re.search(r'\s+et al\.?$', a)
+    etal = ' et al.' if m_etal else ''
+    core = a[:m_etal.start()] if m_etal else a
+    if '; ' in core and not re.search(r';\s*id_orcid\b', core):
+        return ', '.join(n for n in (person_name(x) for x in core.split('; ')) if n) + etal
+    parts = [re.sub(r'\s*;?\s*\bid_orcid\s+\S+', '', x).strip() for x in core.split(', ') if x.strip()]
+    out, i = [], 0
+    while i < len(parts):
+        if i + 1 < len(parts) and _is_family_part(parts[i]) and _is_given_part(parts[i + 1]):
+            out.append(f'{parts[i + 1]} {parts[i]}')
+            i += 2
+        else:
+            out.append(parts[i])
+            i += 1
+    return ', '.join(out) + etal
 
 
 def record(title, authors, year, doi='', url='', venue='', type_='', openalex='', source='', nl=None):
     doi = norm_doi(doi)
-    if isinstance(authors, list):
-        authors = ', '.join(authors[:6]) + (' et al.' if len(authors) > 6 else '')
+    authors = normalise_authors(authors)
     try:
         year = int(str(year)[:4]) if year else None
     except ValueError:
@@ -538,23 +600,28 @@ def main():
     citations, citations_ok = lookup_citations(files)
     zotero_cites, zotero_ok = lookup_zotero_citations()
 
-    found, by_title = {}, {}
+    found, by_title, by_oa = {}, {}, {}
 
     def add(r):
         if not r['title']:
             return None
         tk = 't:' + title_key(r['title'])
-        k = r['doi'] or (r['openalex'].lower() if r['openalex'] else tk)
-        k = k if k in found else by_title.get(tk, k)
+        oa = r['openalex'].lower() if r['openalex'] else ''
+        k = r['doi'] or oa or tk
+        k = k if k in found else (by_oa.get(oa) if oa in by_oa else by_title.get(tk, k))
         p = found.get(k)
         if p is None:
             p = found[k] = {**r, 'found_by': [], 'auto': False, 'categories': [], 'lists': {}, 'linked': set(),
                             'checks': []}
             by_title[tk] = k
+            if oa:
+                by_oa[oa] = k
         else:  # fill gaps; OpenAlex metadata is the most complete
             for f in META:
                 if not p.get(f) and r.get(f):
                     p[f] = r[f]
+            if oa and oa not in by_oa:
+                by_oa[oa] = k
             if r['source'] == 'OpenAlex' and p['source'] != 'OpenAlex':
                 p.update({f: r[f] for f in ('title', 'url', 'venue', 'source') if r.get(f)})
         if r['source'] == 'Zenodo':  # Zenodo publishes the record: its resource type is the precise one
@@ -715,9 +782,10 @@ def main():
             updated += 1
 
     # Decisions made in Pages CMS: record date and checker once.
-    for path, fm in files.items():
+    for path, fm in list(files.items()):
         if fm.get('status') != fm.get('harvest_status') and fm.get('status') in ('verified', 'rejected') and not fm.get('checked'):
             fm = dict(fm, checked=TODAY, checked_by=fm.get('checked_by') or 'CLARIAH')
+            files[path] = fm
             if write_pub(path, fm):
                 updated += 1
 

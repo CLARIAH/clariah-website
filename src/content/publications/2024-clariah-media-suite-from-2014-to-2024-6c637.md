@@ -1,6 +1,6 @@
 ---
 title: 'CLARIAH Media Suite: from 2014 to 2024  in a series of short stories'
-authors: Ordelman, Roeland, Noordegraaf, Julia, Van Gorp, Jasmijn
+authors: Roeland Ordelman, Julia Noordegraaf, Jasmijn Van Gorp
 year: 2024
 doi: 10.5281/zenodo.12517693
 url: https://doi.org/10.5281/zenodo.12517693

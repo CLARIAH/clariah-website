@@ -165,12 +165,15 @@ const wfClass = (s?: string) => (s === 'Fully supported' ? 'ok' : s === 'Partial
         {facCited > 0 && <> Together they have been cited <strong>{facCited}</strong> times (OpenAlex).</>}
       </p>
       <ul class="pubs">
-        {facPubs.slice(0, 8).map((p) => (
-          <li>
-            <a href={p.doi ? `https://doi.org/${p.doi}` : p.url}>{p.title}</a>
-            <span class="muted"> · {p.year}{p.category && <> · {publicationCategories[p.category]}</>}{p.status === 'unchecked' && <> · not yet checked</>}{p.citations && p.citations.cited_by > 0 && <> · cited {p.citations.cited_by}×</>}</span>
-          </li>
-        ))}
+        {facPubs.slice(0, 8).map((p) => {
+          const href = p.doi ? `https://doi.org/${p.doi}` : p.url;
+          return (
+            <li>
+              {href ? <a href={href}>{p.title}</a> : <span>{p.title}</span>}
+              <span class="muted"> · {p.year}{p.category && <> · {publicationCategories[p.category]}</>}{p.status === 'unchecked' && <> · not yet checked</>}{p.citations && p.citations.cited_by > 0 && <> · cited {p.citations.cited_by}×</>}</span>
+            </li>
+          );
+        })}
       </ul>
       <p><a href={url(`publications/?facility=${item.id}`)}>All {facPubs.length} publications for {f.name} →</a></p>
     </section>
@@ -188,7 +191,7 @@ const wfClass = (s?: string) => (s === 'Fully supported' ? 'ok' : s === 'Partial
         {health?.failing && <p class="notice">The facility profile could not be retrieved recently; this is the copy from {formatDate(new Date(profile._harvest!.harvested!))}.</p>}
       </>
     ) : health && !health.usable ? (
-      <p>This description is maintained by CLARIAH-NL. The facility's own profile has not been reachable since {formatDate(new Date(health.failingSince!))}, so it is no longer shown.</p>
+      <p>This description is maintained by CLARIAH-NL. The facility's own profile has been {health.status === 'invalid' ? 'invalid' : 'unreachable'} since {formatDate(new Date(health.failingSince!))}, so it is no longer shown.</p>
     ) : (
       <p>This description is maintained by CLARIAH-NL. The facility does not yet publish a CLARIAH Facility Profile.</p>
     )}

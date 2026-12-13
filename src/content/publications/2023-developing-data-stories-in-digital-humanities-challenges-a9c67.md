@@ -1,6 +1,6 @@
 ---
 title: 'Developing Data Stories in Digital Humanities: Challenges and Protocol'
-authors: Sanders, Willemien, Ordelman, Roeland, Wigham, Mari, Klein, Rana, van Gorp, Jasmijn, Noordegraaf, J.J. et al.
+authors: Willemien Sanders, Roeland Ordelman, Mari Wigham, Rana Klein, Jasmijn van Gorp, J.J. Noordegraaf et al.
 year: 2023
 url: https://dspace.library.uu.nl/handle/1874/434575
 type: publication

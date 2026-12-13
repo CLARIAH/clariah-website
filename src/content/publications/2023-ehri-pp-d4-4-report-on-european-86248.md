@@ -1,6 +1,6 @@
 ---
 title: EHRI-PP_D4.4_Report on European outreach and negotiation with funders
-authors: Michal Frankl, Lidia Zessin-Jurek, Reto Speck, Frank Uiterwaal, Tobias Blanke, Ulrich, Anna et al.
+authors: Michal Frankl, Lidia Zessin-Jurek, Reto Speck, Frank Uiterwaal, Tobias Blanke, Anna Ulrich et al.
 year: 2023
 url: https://hal.science/hal-04968044
 venue: HAL

@@ -1,6 +1,6 @@
 ---
 title: DiSSCo Prepare Milestone report MS8.6 - Identifying Indicators for Alignment
-authors: Lisa French, Eva Alonso, Ana Casino, François Dusoulier, Heli Fitzgerald, Groom, Quentin et al.
+authors: Lisa French, Eva Alonso, Ana Casino, François Dusoulier, Heli Fitzgerald, Quentin Groom et al.
 year: 2021
 doi: 10.34960/vb5a-1a41
 url: https://repository.naturalis.nl/pub/801632

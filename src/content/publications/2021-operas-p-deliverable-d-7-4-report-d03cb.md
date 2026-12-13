@@ -1,6 +1,6 @@
 ---
 title: 'OPERAS-P Deliverable D 7.4: Report of Activities on Communication, Outreach and Networking'
-authors: Judith Schulte, Kelly Achenbach, Marina Angelaki, Lorena Caliman, Ernst, Elisabeth, Mateusz Franczak et al.
+authors: Judith Schulte, Kelly Achenbach, Marina Angelaki, Lorena Caliman, Elisabeth Ernst, Mateusz Franczak et al.
 year: 2021
 doi: 10.5281/zenodo.5040519
 url: https://doi.org/10.5281/zenodo.5040519

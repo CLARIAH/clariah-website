@@ -60,7 +60,7 @@ jobs:
       # warnings in the job summary.
       - name: Harvest facility profiles
         run: |
-          pip install --quiet jsonschema
+          pip install --quiet jsonschema pyyaml
           python3 scripts/harvest_profiles.py --state .harvest-state/state.json
 
       # PDF and Word versions of the Dutch documents in docs/nl/ (manual, publications, data model), published

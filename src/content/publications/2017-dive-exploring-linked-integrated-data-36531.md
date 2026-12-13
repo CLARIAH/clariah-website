@@ -1,6 +1,6 @@
 ---
 title: DIVE+:Exploring Linked Integrated Data
-authors: Victor de Boer, Oana Inel, Lora M. Aroyo, Chiel van den Akker, Legene, Susane, Martinez, Carlos et al.
+authors: Victor de Boer, Oana Inel, Lora M. Aroyo, Chiel van den Akker, Susane Legene, Carlos Martinez et al.
 year: 2017
 url: https://research.rug.nl/en/publications/772c5bdc-4b29-4972-98cb-d2f9e9c630d9
 venue: University of Groningen research database (University of Groningen / Centre for Information Technology)

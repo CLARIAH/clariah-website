@@ -9,6 +9,14 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.12.2 (13 December 2026)
+
+- Code review fixes:
+  - Profile harvester (`scripts/harvest_profiles.py`): parse registry YAML front matter with PyYAML (`yaml.safe_load`) instead of regexes so multi-line lists and scalars work reliably; install `pyyaml` in the deploy workflow.
+  - Publications: avoid rendering empty `<a href="">` links when a publication has neither a DOI nor a URL; validate `http(s)://` URLs from Zotero; read `ZCITES`/`ZSKIP` fresh against cached raw Zotero items; normalise `"Last, First"` author strings in `scripts/harvest_publications.py` and existing records; guard `publicationLd()` against trailing `et al.` and missing `checked_by`; index `by_openalex` and fold diacritics in `title_key()`.
+  - Fix broken `#sshoc-nl` link on `/fellows/` (now points to `/projects/sshoc-nl/`), relative URL handling in `funding.astro`, `newsletter.astro` and `jsonld.ts`, `1 day` singularisation, `.ics` backslash/newline escaping, mobile menu `Escape`/outside-click closing and exact `aria-current="page"` in `Header.astro`, focus outline contrast on `/newsletter/`, `.orcid` alignment on `/about/organisation/`, invalid profile wording on `/facilities/<id>/`, and include `labs` and `stories` in `llms-full.txt`.
+  - MCP server (`mcp/`): add `labs` and `stories` collections, fix word-boundary project filtering and over-aggressive short stemming, deduplicate concurrent cache refreshes, validate/clamp tool arguments, cap Node HTTP request body size, return `-32600` for empty JSON-RPC batches, and add offline unit tests (`npm run test:unit`).
+
 ## v0.12.1 (11 December 2026)
 
 - Key documents moved under About: `/about/documents/` (menu About → Key documents, after Strategic agenda). The

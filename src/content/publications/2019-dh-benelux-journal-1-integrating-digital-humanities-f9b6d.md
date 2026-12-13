@@ -1,6 +1,6 @@
 ---
 title: DH Benelux Journal 1. Integrating Digital Humanities.
-authors: Birkholz, Julie, Wout Dillen, Marijn Koolen, van Erp, Marieke, Gerben Zaagsma
+authors: Julie Birkholz, Wout Dillen, Marijn Koolen, Marieke van Erp, Gerben Zaagsma
 year: 2019
 doi: 10.17613/hjyqf-0aj88
 url: https://scholarlypublications.universiteitleiden.nl/handle/1887/138264

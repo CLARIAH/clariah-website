@@ -10,7 +10,7 @@ const SITE = (import.meta.env.SITE ?? 'https://clariah.nl').replace(/\/$/, '');
 const BASE = (import.meta.env.BASE_URL ?? '/').replace(/\/?$/, '/');
 
 /** Absolute URL for an internal path, e.g. abs('projects/sshoc-nl/'). Where the page lives now. */
-export const abs = (path = '') => (/^https?:/.test(path) ? path : SITE + BASE + path.replace(/^\//, ''));
+export const abs = (path = '') => (/^(https?:|mailto:|#)/.test(path) ? path : SITE + BASE + path.replace(/^\//, ''));
 
 /**
  * Stable identifier base for @id. Independent of where the site is hosted (GitHub Pages now,
@@ -428,7 +428,9 @@ export function publicationLd(p: Publication) {
     // DOI, else the URL, else a stable id on the publications page (some outputs have neither).
     '@id': p.doi ? `https://doi.org/${p.doi}` : p.url ?? (p.id ? `${ID_BASE}publications/#${p.id}` : undefined),
     name: p.title,
-    author: p.authors ? p.authors.split(', ').map((name) => ({ '@type': 'Person', name })) : undefined,
+    author: p.authors
+      ? p.authors.replace(/\s+et al\.?$/, '').split(', ').filter(Boolean).map((name) => ({ '@type': 'Person', name }))
+      : undefined,
     datePublished: p.year ? String(p.year) : undefined,
     identifier: p.doi ? `doi:${p.doi}` : undefined,
     sameAs: p.openalex || undefined,
@@ -441,7 +443,7 @@ export function publicationLd(p: Publication) {
           '@type': 'Review',
           reviewAspect: 'Relevance to CLARIAH',
           reviewBody: 'Checked: this publication is about or enabled by the CLARIAH infrastructure.',
-          author: { '@type': 'Organization', name: p.checked_by === 'CLARIAH' ? 'CLARIAH-NL' : p.checked_by },
+          author: p.checked_by ? { '@type': 'Organization', name: p.checked_by === 'CLARIAH' ? 'CLARIAH-NL' : p.checked_by } : undefined,
           datePublished: p.checked || undefined,
         }
       : undefined,

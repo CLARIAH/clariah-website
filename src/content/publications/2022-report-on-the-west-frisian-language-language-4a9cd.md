@@ -1,6 +1,6 @@
 ---
 title: Report on the West Frisian Language (Language Technology Support of Europe’s Languages in 2020/2021 - European Language Equality project)
-authors: Robinson-Jones, Charlie, Scarse, Ydwine
+authors: Charlie Robinson-Jones, Ydwine Scarse
 year: 2022
 url: https://pure.knaw.nl/portal/en/publications/229e5070-125d-4b64-958f-129ddc6bdd71
 type: publication

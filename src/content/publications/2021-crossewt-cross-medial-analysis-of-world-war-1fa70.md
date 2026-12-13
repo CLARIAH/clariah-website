@@ -1,6 +1,6 @@
 ---
 title: 'CrossEWT: Cross-Medial Analysis of World War II Eyewitness Testimonies'
-authors: Hogervorst, Susan
+authors: Susan Hogervorst
 year: 2021
 doi: 10.18146/tmg.810
 url: https://doi.org/10.18146/tmg.810

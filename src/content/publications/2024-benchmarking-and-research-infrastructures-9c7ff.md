@@ -1,6 +1,6 @@
 ---
 title: Benchmarking and Research Infrastructures
-authors: Balan, D., Truong, K.P., Heuvel, H. van den, Ordelman, R.
+authors: D. Balan, K.P. Truong, H. van den Heuvel, R. Ordelman
 year: 2024
 url: https://research.utwente.nl/en/publications/f0a9e342-ddf6-45c0-80b7-ed5795b78fda
 type: publication

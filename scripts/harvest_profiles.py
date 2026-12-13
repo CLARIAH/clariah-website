@@ -26,10 +26,11 @@ import argparse
 import os
 from datetime import datetime, timezone
 import json
-import re
 import subprocess
 import sys
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 FAC_DIR = ROOT / 'registry' / 'data' / 'facilities'  # CLARIAH registry (symlink or CI checkout)
@@ -66,15 +67,16 @@ KIND = {
 
 def frontmatter(path):
     text = path.read_text()
-    fm = text.split('\n---', 1)[0]
-    def get(key):
-        m = re.search(rf'^{key}:\s*(.+)$', fm, re.M)
-        return m.group(1).strip().strip('"') if m else None
-    def get_list(key):
-        v = get(key)
-        return [x.strip().strip('"') for x in v.strip('[]').split(',') if x.strip()] if v else []
-    return {'profile': get('profile'), 'url': get('url'), 'kind': get('kind'),
-            'access': get('access'), 'activities': get_list('activities')}
+    # Registry files start with '---' and may omit the closing '---' when there is no body.
+    fm_text = text[4:].split('\n---', 1)[0] if text.startswith('---\n') else text.split('\n---', 1)[0]
+    fm = yaml.safe_load(fm_text) or {}
+    return {
+        'profile': fm.get('profile'),
+        'url': fm.get('url'),
+        'kind': fm.get('kind'),
+        'access': fm.get('access'),
+        'activities': fm.get('activities') or [],
+    }
 
 
 def fetch(url):

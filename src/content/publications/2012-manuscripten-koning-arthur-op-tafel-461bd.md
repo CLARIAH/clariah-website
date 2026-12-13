@@ -1,6 +1,6 @@
 ---
 title: Manuscripten koning Arthur op tafel
-authors: Boot, P.
+authors: P. Boot
 year: 2012
 url: https://pure.knaw.nl/portal/en/publications/8afa806e-370b-46d8-bef2-211e53e5f6cc
 venue: KNAW Research Portal (The Royal Netherlands Academy of Arts and Sciences)

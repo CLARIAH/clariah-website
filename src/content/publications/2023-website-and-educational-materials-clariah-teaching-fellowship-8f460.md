@@ -1,6 +1,6 @@
 ---
 title: Website and educational materials, CLARIAH Teaching Fellowship project "Making Multimodal Storytelling Experiences with Cultural Heritage Materials in the International Classroom"
-authors: Hagedoorn, Berber
+authors: Berber Hagedoorn
 year: 2023
 status: verified
 category: enabled

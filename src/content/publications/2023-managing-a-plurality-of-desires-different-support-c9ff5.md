@@ -1,6 +1,6 @@
 ---
 title: 'Managing a “plurality of desires”: different support strategies for scholars and journalists in the building of a Data Stories infrastructure'
-authors: Sanders, Willemien, Wigham, Mari, Klein, Rana, Ordelman, Roeland, van Gorp, Jasmijn, Noordegraaf, Julia et al.
+authors: Willemien Sanders, Mari Wigham, Rana Klein, Roeland Ordelman, Jasmijn van Gorp, Julia Noordegraaf et al.
 year: 2023
 url: https://dspace.library.uu.nl/handle/1874/451668
 type: other

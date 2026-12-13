@@ -179,9 +179,8 @@ Read-only MCP server (no dependencies) that answers questions about CLARIAH from
 `list_news`, `list_projects`, `list_funding_calls`, `list_people`, `list_publications`); `search` also covers
 `documents`. Transports: stdio
 (`src/stdio.js`), Streamable HTTP (`src/http.js`, via `src/node-server.js` or Cloudflare `src/worker.js`).
-`cd mcp && npm test` runs the smoke test (needs Homebrew Node). Test host: Cloudflare Workers
+`cd mcp && npm test` runs the smoke test (needs Homebrew Node and network), `npm run test:unit` runs offline unit tests. Test host: Cloudflare Workers
 (`cd mcp && npx wrangler deploy`, https://clariah-mcp.clariah-mcp.workers.dev/mcp); production is planned on SURF
 Managed Kubernetes (MKS). The address is `site.mcpUrl` in `src/data/site.ts` (shown on `/ai/` and in `llms.txt`). Editing goes through Pages CMS (its own MCP),
 never through this server. When JSON-LD fields change in `src/lib/jsonld.ts`, check `mcp/src/server.js` (normalise,
-filters) and run the smoke test. Known gap: the server's collection list does not yet include `labs` and `stories`
-(they are in `/api/` and `llms.txt`); add them when fine-tuning for production.
+filters) and run the tests.

@@ -1,6 +1,6 @@
 ---
 title: 'Exploring New Dimensions of Archives: Finding Audiovisually Similar Programmes with the Help of Neural Networks'
-authors: Veldhoen, Sara, Klein, Rana, Wigham, Mari
+authors: Sara Veldhoen, Rana Klein, Mari Wigham
 year: 2024
 doi: 10.25969/mediarep/24075
 url: https://doi.org/10.25969/mediarep/24075

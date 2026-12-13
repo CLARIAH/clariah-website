@@ -11,6 +11,7 @@
   "scripts": {
     "start": "node src/node-server.js",
     "stdio": "node src/stdio.js",
-    "test": "node test/smoke.mjs"
+    "test": "node test/smoke.mjs",
+    "test:unit": "node test/unit.mjs"
   }
 }

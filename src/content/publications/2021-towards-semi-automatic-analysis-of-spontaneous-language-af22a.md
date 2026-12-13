@@ -1,6 +1,6 @@
 ---
 title: Towards Semi-Automatic Analysis of Spontaneous Language for Dutch
-authors: Odijk, Jan
+authors: Jan Odijk
 year: 2021
 doi: 10.3384/ecp18018
 url: https://doi.org/10.3384/ecp18018

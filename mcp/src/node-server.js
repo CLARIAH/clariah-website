@@ -7,9 +7,21 @@ import { createFetchHandler } from './http.js';
 const handler = createFetchHandler({ site: process.env.CLARIAH_SITE });
 const port = Number(process.env.PORT ?? 8787);
 
+const MAX_BODY_BYTES = 64 * 1024;
+
 createServer(async (req, res) => {
   const chunks = [];
-  for await (const c of req) chunks.push(c);
+  let size = 0;
+  for await (const c of req) {
+    size += c.length;
+    if (size > MAX_BODY_BYTES) {
+      res.writeHead(413, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Payload too large' }));
+      req.destroy();
+      return;
+    }
+    chunks.push(c);
+  }
   const request = new Request(`http://${req.headers.host ?? 'localhost'}${req.url}`, {
     method: req.method,
     headers: req.headers,

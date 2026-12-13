@@ -1,6 +1,6 @@
 ---
 title: 'Towards ’Stakeholder Readiness’ in the CLARIAH Media Suite: Future-Proofing an Audio-Visual Research Infrastructure'
-authors: Ordelman, Roeland, van Gorp, Jasmijn, Sanders, Willemien, Wigham, Mari, Klein, Rana, Blom, Jaap et al.
+authors: Roeland Ordelman, Jasmijn van Gorp, Willemien Sanders, Mari Wigham, Rana Klein, Jaap Blom et al.
 year: 2023
 url: https://dspace.library.uu.nl/handle/1874/451666
 type: other

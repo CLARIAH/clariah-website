@@ -13,14 +13,14 @@ const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05
 const DEFAULT_SITE = 'https://clariah.github.io/clariah-website';
 const CACHE_MS = 15 * 60 * 1000;
 
-const COLLECTIONS = ['organisations', 'people', 'projects', 'themes', 'facilities', 'events', 'news', 'funding', 'documents', 'publications'];
+const COLLECTIONS = ['organisations', 'people', 'projects', 'themes', 'facilities', 'labs', 'events', 'news', 'stories', 'funding', 'documents', 'publications'];
 const TADIRAH = ['capturing', 'creating', 'enriching', 'analyzing', 'interpreting', 'storing', 'disseminating'];
 const ACCESS_LABEL = { open: 'Open to everyone', login: 'Free, after logging in', restricted: 'Access on request' };
 
 const INSTRUCTIONS = `This server answers questions about CLARIAH-NL, the Dutch national digital research infrastructure for the
-arts and humanities: what it offers (core facilities such as the Media Suite), its projects (SSHOC-NL, the Macroscope,
-PDI-SSH projects), events, news, funding calls, key documents (roadmaps, requirements), publications, partners and
-organisation.
+arts and humanities: what it offers (core facilities such as the Media Suite, and local digital humanities labs), its
+projects (SSHOC-NL, the Macroscope, PDI-SSH projects), events, news, community stories, funding calls, key documents
+(roadmaps, requirements), publications, partners and organisation.
 Start with about_clariah for an overview, use search for anything specific, and get_details for the full record.
 The content is in English; translate search keywords to English and answer in the user's language.
 Always give the user the url of the page you used. All data is public and comes from the CLARIAH website.
@@ -32,6 +32,7 @@ export function createDataSource(site = DEFAULT_SITE, fetchImpl = globalThis.fet
   site = (site || DEFAULT_SITE).replace(/\/$/, '');
   if (typeof fetchImpl !== 'function') throw new Error('This runtime has no fetch(); use Node.js 18 or newer.');
   let cache = null;
+  let loading = null;
 
   async function getJson(path) {
     const r = await fetchImpl(`${site}/${path}`, { headers: { Accept: 'application/json' } });
@@ -41,20 +42,28 @@ export function createDataSource(site = DEFAULT_SITE, fetchImpl = globalThis.fet
 
   async function load() {
     if (cache && Date.now() - cache.at < CACHE_MS) return cache;
-    const [graphs, llms] = await Promise.all([
-      Promise.all(COLLECTIONS.map((c) => getJson(`api/${c}.json`).then((d) => d['@graph'] ?? d))),
-      fetchImpl(`${site}/llms.txt`).then((r) => (r.ok ? r.text() : '')),
-    ]);
-    const records = [];
-    COLLECTIONS.forEach((c, i) => graphs[i].forEach((raw) => records.push(normalise(c, raw))));
-    cache = { at: Date.now(), records, llms, byId: new Map(records.map((r) => [r.id, r])) };
-    return cache;
+    if (loading) return loading;
+    loading = (async () => {
+      try {
+        const [graphs, llms] = await Promise.all([
+          Promise.all(COLLECTIONS.map((c) => getJson(`api/${c}.json`).then((d) => d['@graph'] ?? d))),
+          fetchImpl(`${site}/llms.txt`).then((r) => (r.ok ? r.text() : '')),
+        ]);
+        const records = [];
+        COLLECTIONS.forEach((c, i) => graphs[i].forEach((raw) => records.push(normalise(c, raw))));
+        cache = { at: Date.now(), records, llms, byId: new Map(records.map((r) => [r.id, r])) };
+        return cache;
+      } finally {
+        loading = null;
+      }
+    })();
+    return loading;
   }
 
   return { site, load };
 }
 
-const fold = (s = '') => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const fold = (s = '') => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const names = (x) => (Array.isArray(x) ? x : x ? [x] : []).map((k) => (typeof k === 'string' ? k : k.name ?? k.roleName)).filter(Boolean);
 const refs = (x) => (Array.isArray(x) ? x : x ? [x] : []).map((k) => (typeof k === 'string' ? k : k['@id'])).filter(Boolean);
 
@@ -67,14 +76,21 @@ function normalise(collection, raw) {
     title: raw.name ?? raw.headline ?? '',
     alt: raw.alternateName ?? '',
     description: raw.description ?? '',
-    url: raw.url ?? raw.subjectOf?.url ?? raw['@id'],
+    url: raw.url ?? raw.subjectOf?.url ?? raw.mainEntityOfPage ?? raw['@id'],
     date: raw.startDate ?? raw.datePublished ?? raw.applicationDeadline ?? '',
     raw,
   };
   r.haystack = {
     title: fold([r.title, r.alt].join(' ')),
-    tags: fold([...names(raw.keywords), raw.jobTitle, raw.audience?.audienceType, raw.category, raw.genre, ...names(raw.memberOf)].join(' ')),
-    body: fold([r.description, text, ...(raw.featureList ?? []), raw.conditionsOfAccess, raw.abstract, ...names(raw.author), ...names(raw.affiliation)].join(' ')),
+    tags: fold([
+      ...names(raw.keywords), raw.jobTitle, raw.audience?.audienceType, raw.category, raw.genre,
+      raw.additionalType, raw.location?.address?.addressLocality, ...names(raw.memberOf), ...names(raw.about),
+      ...names(raw.makesOffer),
+    ].join(' ')),
+    body: fold([
+      r.description, text, ...(raw.featureList ?? []), ...(raw.knowsAbout ?? []),
+      raw.conditionsOfAccess, raw.abstract, ...names(raw.author), ...names(raw.affiliation),
+    ].join(' ')),
   };
   r.text = text;
   return r;
@@ -85,11 +101,18 @@ const STOP = new Set([
   'was', 'do', 'does', 'did', 'about', 'there', 'any', 'some', 'clariah', 'nl', 'me', 'my', 'we', 'our', 'you', 'your',
   'een', 'het', 'de', 'van', 'en', 'voor', 'met', 'wat', 'wie', 'waar', 'wanneer', 'hoe', 'is', 'zijn', 'er', 'ik', 'mijn',
 ]);
-// Light stemming so "archives" also finds "archive" and "archival": keep a prefix of longer words.
-const stem = (t) => (t.length > 5 ? t.replace(/(ations?|ings?|ies|es|s|al)$/, '') : t);
-const tokens = (q) => [...new Set(fold(q).split(/[^a-z0-9]+/).filter((t) => t.length > 1 && !STOP.has(t)).map(stem))];
+// Light stemming so "archives" also finds "archive" and "archival", keeping stems at least 3 chars.
+const stem = (t) => {
+  if (t.length <= 5) return t;
+  const s = t.replace(/(ations?|ings?|ies|es|s|al)$/, '');
+  return s.length >= 3 ? s : t;
+};
+const tokens = (q) => [...new Set(fold(q).split(/[^a-z0-9]+/).filter((t) => t.length > 1 && !STOP.has(t)).map(stem).filter((t) => t.length > 1))];
 // What CLARIAH offers ranks above announcements about it.
-const WEIGHT = { facilities: 1.6, projects: 1.4, themes: 1.3, funding: 1.1, documents: 1.2, events: 1, news: 1, organisations: 1, people: 1, publications: 0.8 };
+const WEIGHT = {
+  facilities: 1.6, labs: 1.4, projects: 1.4, themes: 1.3, documents: 1.2,
+  funding: 1.1, stories: 1.1, events: 1, news: 1, organisations: 1, people: 1, publications: 0.8,
+};
 
 function score(rec, toks) {
   let s = 0, matched = 0;
@@ -122,9 +145,14 @@ const facilityAccess = (r) =>
   /RESTRICTED|NON_PUBLIC/.test(r.raw.usageInfo ?? '') ? 'restricted'
     : /log/i.test(r.raw.conditionsOfAccess ?? '') ? 'login'
       : r.raw.usageInfo ? 'open' : undefined;
-const aboutProject = (r, project) =>
-  !project || refs(r.raw.about).some((id) => id.includes(`/projects/${project}/`)) ||
-  fold(r.title + ' ' + r.text).includes(fold(project));
+const clampLimit = (v, def, max) => Math.max(1, Math.min(Math.trunc(Number(v)) || def, max));
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const aboutProject = (r, project) => {
+  if (!project) return true;
+  if (refs(r.raw.about).some((id) => id.includes(`/projects/${project}/`))) return true;
+  const re = new RegExp(`(^|[^a-z0-9])${escapeRe(fold(project))}([^a-z0-9]|$)`);
+  return re.test(fold(r.title + ' ' + r.text));
+};
 
 // ───────────────────────────── output ─────────────────────────────
 
@@ -158,7 +186,7 @@ export const TOOLS = [
   {
     name: 'search',
     title: 'Search CLARIAH',
-    description: 'Keyword search across everything CLARIAH-NL publishes: core facilities, projects, work areas, events, news, funding calls, key documents (roadmaps and requirements for software and infrastructure), publications, partner organisations and people. Returns the best matches with a link. Use get_details for the full record of a match. The content is in English: translate keywords to English.',
+    description: 'Keyword search across everything CLARIAH-NL publishes: core facilities, local labs, projects, work areas, events, news, stories, funding calls, key documents (roadmaps and requirements for software and infrastructure), publications, partner organisations and people. Returns the best matches with a link. Use get_details for the full record of a match. The content is in English: translate keywords to English.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -179,7 +207,7 @@ export const TOOLS = [
         .map((r) => ({ r, s: score(r, toks) }))
         .filter((x) => x.s > 0)
         .sort((a, b) => b.s - a.s || String(b.r.date).localeCompare(String(a.r.date)))
-        .slice(0, Math.min(limit, 25));
+        .slice(0, clampLimit(limit, 8, 25));
       if (!hits.length) return result(`Nothing found for "${query}". Try other or fewer keywords, or about_clariah.`, { results: [] });
       const text = hits.map(({ r }) => `- [${r.collection}] **${r.title}**${r.date ? ` (${String(r.date).slice(0, 10)})` : ''}\n  ${snippet(r, toks)}\n  ${r.url}\n  id: ${r.id}`).join('\n');
       return result(`${hits.length} result(s) for "${query}":\n\n${text}`, { results: hits.map(({ r }) => ({ ...brief(r), snippet: snippet(r, toks) })) });
@@ -197,12 +225,13 @@ export const TOOLS = [
     },
     annotations: ro,
     async run({ id }, ds) {
+      const key = typeof id === 'string' ? id.trim().replace(/\/$/, '') : '';
+      if (!key) return { ...result('Please provide a valid id, URL or short name.', { found: false }), isError: true };
       const { records, byId } = await ds.load();
-      const key = id.trim().replace(/\/$/, '');
       const slug = key.split(/[/#]/).pop();
       const rid = (x) => String(x.id ?? '').replace(/\/$/, '');
       const r = byId.get(id) ?? records.find((x) => rid(x) === key || String(x.url).replace(/\/$/, '') === key)
-        ?? records.find((x) => rid(x).endsWith(`/${slug}`) || rid(x).endsWith(`#${slug}`));
+        ?? (slug ? records.find((x) => rid(x).endsWith(`/${slug}`) || rid(x).endsWith(`#${slug}`)) : undefined);
       if (!r) return { ...result(`No item found for "${id}". Use search to find the right id.`, { found: false }), isError: true };
       return result(`${r.title} (${r.collection})\n${r.url}\n\n${JSON.stringify(r.raw, null, 1)}`, { found: true, item: r.raw });
     },
@@ -259,7 +288,7 @@ export const TOOLS = [
         .filter((r) => include_internal || !isInternal(r))
         .filter((r) => aboutProject(r, project));
       list.sort((a, b) => (when === 'upcoming' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)));
-      list = list.slice(0, limit);
+      list = list.slice(0, clampLimit(limit, 10, 50));
       if (!list.length) return result(`No ${when === 'all' ? '' : when + ' '}events found${project ? ` for ${project}` : ''}.`, { results: [] });
       const text = list.map((r) => line(r, [r.raw.startDate, r.raw.location?.name, r.raw.audience?.audienceType].filter(Boolean).join(' · '))).join('\n');
       return result(text, { results: list.map((r) => ({ ...brief(r), location: r.raw.location?.name, audience: r.raw.audience?.audienceType, registration: r.raw.offers?.url })) });
@@ -281,7 +310,7 @@ export const TOOLS = [
     async run({ project, limit = 5 }, ds) {
       const { records } = await ds.load();
       const list = records.filter((r) => r.collection === 'news' && aboutProject(r, project))
-        .sort((a, b) => b.date.localeCompare(a.date)).slice(0, limit);
+        .sort((a, b) => b.date.localeCompare(a.date)).slice(0, clampLimit(limit, 5, 30));
       if (!list.length) return result('No news found.', { results: [] });
       return result(list.map((r) => line(r, r.date)).join('\n'), { results: list.map(brief) });
     },
@@ -376,7 +405,7 @@ export const TOOLS = [
       const list = records.filter((r) => r.collection === 'publications')
         .filter((r) => !year || String(r.date).startsWith(String(year)))
         .filter((r) => !toks.length || score(r, toks) > 0)
-        .sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, limit);
+        .sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, clampLimit(limit, 10, 50));
       if (!list.length) return result('No publications found.', { results: [] });
       const text = list.map((r) => `- ${names(r.raw.author).slice(0, 3).join(', ')}${names(r.raw.author).length > 3 ? ' et al.' : ''} (${String(r.date).slice(0, 4)}). **${r.title}**. ${names(r.raw.isPartOf).join('')} ${r.url}`).join('\n');
       return result(`${text}\n\nAll publications: ${ds.site}/publications/`, { results: list.map((r) => ({ ...brief(r), authors: names(r.raw.author) })) });

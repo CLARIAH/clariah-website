@@ -1,6 +1,6 @@
 ---
 title: D3.7 Technical report on information extraction from heterogeneous data using TDM
-authors: Maria Eskevich, Daniela Ceccon, Maria Gavriilidou, Dahnke, Michael, Nanette Rißler-Pipka, Dušan Variš et al.
+authors: Maria Eskevich, Daniela Ceccon, Maria Gavriilidou, Michael Dahnke, Nanette Rißler-Pipka, Dušan Variš et al.
 year: 2022
 doi: 10.5281/zenodo.6564284
 url: https://zenodo.org/record/6564285

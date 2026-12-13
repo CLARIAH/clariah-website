@@ -1,6 +1,6 @@
 ---
 title: 'The Maritime Mindset: A Conceptual and Practical Exploration of Mapping Port Cities'
-authors: Hilde Sennema, Vincent Baptist, Tianchen Dai, Gan, Yingying, Yvonne van Mil, Thomas van den Brink et al.
+authors: Hilde Sennema, Vincent Baptist, Tianchen Dai, Yingying Gan, Yvonne van Mil, Thomas van den Brink et al.
 year: 2021
 doi: 10.6092/issn.2612-0496/14141
 url: https://cpcl.unibo.it/article/view/14141

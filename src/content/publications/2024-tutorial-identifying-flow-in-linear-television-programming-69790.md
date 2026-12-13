@@ -1,6 +1,6 @@
 ---
 title: 'Tutorial: Identifying ''flow'' in linear television programming with digitised newspapers and the Media Suite'
-authors: van der Deure, Mary-Joy, van Gorp, Jasmijn
+authors: Mary-Joy van der Deure, Jasmijn van Gorp
 year: 2024
 doi: 10.5281/zenodo.13962475
 url: https://zenodo.org/records/13962475

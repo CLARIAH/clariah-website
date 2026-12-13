@@ -3,6 +3,11 @@ import { nav } from '../data/site';
 import { url } from '../lib/base';
 
 const path = Astro.url.pathname;
+const normPath = path.replace(/\/?$/, '/');
+const isExact = (href?: string) => {
+  if (!href || href.includes('#')) return false;
+  return normPath === url(href);
+};
 const isActive = (href?: string) => {
   if (!href) return false;
   const full = url(href.split('#')[0]);
@@ -36,7 +41,7 @@ const groupActive = (g: (typeof nav)[number]) =>
                 <ul class="dropdown" id={`menu-${i}`}>
                   {g.items.map((it) => (
                     <li>
-                      <a href={url(it.href)} aria-current={isActive(it.href) && !it.href.includes('#') ? 'page' : undefined}>
+                      <a href={url(it.href)} aria-current={isExact(it.href) ? 'page' : undefined}>
                         <span class="dd-label">{it.label}</span>
                         {it.description && <span class="dd-desc">{it.description}</span>}
                       </a>
@@ -45,7 +50,7 @@ const groupActive = (g: (typeof nav)[number]) =>
                 </ul>
               </>
             ) : (
-              <a class="nav-link" href={url(g.href)} aria-current={isActive(g.href) ? 'page' : undefined}>{g.label}</a>
+              <a class="nav-link" href={url(g.href)} aria-current={isExact(g.href) ? 'page' : undefined}>{g.label}</a>
             )}
           </li>
         ))}
@@ -57,6 +62,10 @@ const groupActive = (g: (typeof nav)[number]) =>
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
   const navEl = document.getElementById('site-nav');
+  const closeMobile = () => {
+    toggle?.setAttribute('aria-expanded', 'false');
+    navEl?.classList.remove('open');
+  };
   toggle?.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') === 'true';
     toggle.setAttribute('aria-expanded', String(!open));
@@ -75,10 +84,15 @@ const groupActive = (g: (typeof nav)[number]) =>
     });
   });
   document.addEventListener('click', (e) => {
-    if (!(e.target as HTMLElement).closest('.nav-item')) closeAll();
+    const target = e.target as Element | null;
+    if (!target?.closest?.('.nav-item')) closeAll();
+    if (!target?.closest?.('.site-header')) closeMobile();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeAll();
+    if (e.key === 'Escape') {
+      closeAll();
+      closeMobile();
+    }
   });
 </script>
 

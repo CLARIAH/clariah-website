@@ -1,6 +1,6 @@
 ---
 title: Burgers in beeld. Televisie, opiniepeilingen en het denken over democratie in naoorlogs Nederland
-authors: Ploeg, S.J.
+authors: S.J. Ploeg
 year: 2025
 url: https://hdl.handle.net/2066/325066
 venue: Radboud Repository (Radboud University)

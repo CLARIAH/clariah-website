@@ -33,6 +33,7 @@ export function createFetchHandler({ site } = {}) {
     let body;
     try { body = await request.json(); } catch { return json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400); }
     const batch = Array.isArray(body);
+    if (batch && !body.length) return json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid Request' } }, 400);
     const responses = (await Promise.all((batch ? body : [body]).map((m) => handleMessage(m, ds)))).filter(Boolean);
     if (!responses.length) return new Response(null, { status: 202, headers: CORS }); // notifications only
     return json(batch ? responses : responses[0]);
