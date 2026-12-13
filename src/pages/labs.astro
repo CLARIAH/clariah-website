@@ -47,7 +47,7 @@ for (const side of [true, false]) {
 
   <div class="layout">
     <figure class="map">
-      <svg viewBox={NL_VIEWBOX} role="img" aria-labelledby="map-title">
+      <svg viewBox={NL_VIEWBOX} role="group" aria-labelledby="map-title">
         <title id="map-title">Map of the Netherlands with the cities where the labs are</title>
         <path d={NL_PATH} class="land" />
         {cities.map((c) => (

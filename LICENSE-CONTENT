@@ -1,0 +1,9 @@
+Content licence
+
+The texts and data of the CLARIAH-NL website (src/content/, src/data/ and docs/) are licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+Attribution: "CLARIAH-NL" with a link to the source.
+
+Not covered: logos of partner and other organisations, and photos and images (public/images/), which belong to
+their owners; publication metadata harvested from other sources keeps the terms of those sources.
+The code is licensed under the MIT License: see LICENSE.

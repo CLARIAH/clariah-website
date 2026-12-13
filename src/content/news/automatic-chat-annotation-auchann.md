@@ -11,15 +11,9 @@ AuChAnn is a python library that can read a Dutch transcript and interpretation 
 
 In order to find accurate parses of non-standard utterances, transcriptions need to be annotated in accordance with CHAT guidelines. However, CHAT annotating is intricate and time-consuming. Instead, researchers and clinicians mostly annotate by adding ‘correct versions’ of child utterances. The present project seeks to generate complete and correct CHAT annotations on the basis of transcribed actual utterance-‘correct version’ pairs. The initial approach will be based on alignment of these two representations through weighted edit distance calculation.
 
-[](https://player.vimeo.com/video/744602785)
+[Watch Frank Wijnen's fellowship presentation on Vimeo](https://vimeo.com/744602785)
 
-Play
-
-![Vimeo](https://f.vimeocdn.com/p/images/crawler_logo.png)
-
-Frank Wijnen Fellowship Presentation
-
-If successful, this project will make a large amount of new data available for research into language acquisition and language disorders, and will provide astepping stone to modeling adults’ interpretations of grammatically deviantutterances. An additional benefit is that it will facilitate the implementation of SASTA in clinical practice.
+If successful, this project will make a large amount of new data available for research into language acquisition and language disorders, and will provide a stepping stone to modeling adults’ interpretations of grammatically deviant utterances. An additional benefit is that it will facilitate the implementation of SASTA in clinical practice.
 
 This project is expected to contribute to increasing the user-friendliness of the treebank-based approach to grammatical analysis of child language. It will help reduce the time transcribers need to spend on creating parsable transcripts. As a consequence, a large amount of new data can be made available for research into language acquisition and language disorders. The project will also provide a stepping stone to modeling adults’ interpretations of grammatically deviant utterances.
 

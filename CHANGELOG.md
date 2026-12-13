@@ -9,6 +9,16 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.14.0 (13 December 2026)
+
+- **Accessibility:** every page checked with axe-core against WCAG 2.2 AA, at desktop and mobile width
+  (`npm run a11y`, `scripts/check-a11y.mjs`); now zero violations. Fixes: contrast of small accent-coloured text
+  (sidebar dates, labels; new colour `--accent-text`), spacing of the CLARIN centre links, the labs map as a group of
+  links, and a leftover empty video link in the AuChAnn news item. *About this website* has an accessibility section.
+- **Licences:** code under MIT (`LICENSE`), texts and data under CC BY 4.0 (`LICENSE-CONTENT`), except logos, photos and
+  images; the same in the CLARIAH registry.
+- *About this website*: more precise wording of how AI was used; the introduction line removed.
+
 ## v0.13.0 (13 December 2026)
 
 - **About this website** (`/about/website/`, linked in the footer): how the website is made and how generative AI

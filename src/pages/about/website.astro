@@ -10,25 +10,24 @@ import { site } from '../../data/site';
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('about/')}>About</a></nav>
   <div class="prose">
     <h1>About this website</h1>
-    <p class="lead">
-      How this website is made, how artificial intelligence was used in building it, and who is responsible for
-      what it says.
-    </p>
-
     <h2>How it is made</h2>
     <p>
       Information about CLARIAH's organisations, people, projects and core facilities comes from CLARIAH's own
       records, the <a href={`${site.github}/clariah-registry`}>CLARIAH registry</a>. News, events, calls and
       publications are added by the CLARIAH-NL coordination team. The website is built from these sources every
       night and after each change. The same information is also available as open data and to AI assistants: see
-      <a href={url('ai/')}>In your AI assistant</a>. The source code is open on <a href={repo}>GitHub</a>.
+      <a href={url('ai/')}>In your AI assistant</a>. The source code is open on <a href={repo}>GitHub</a> under the MIT License; texts and data may be reused under
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, except logos and photos, which belong to their
+      owners.
     </p>
 
     <h2>Use of AI</h2>
     <p>
-      This website was built with the help of generative AI: Anthropic's Claude (through Claude Code) for
-      programming, data modelling and drafting texts, and Google's Gemini for code review. Both were used under the
-      institutional licence of the Netherlands Institute for Sound &amp; Vision.
+      This website was built with the help of generative AI: Anthropic's Claude (through Claude Code) for writing,
+      reviewing and deploying code, for structuring the available information according to the data model, and for
+      turning it into web pages and ready-to-use documentation; Google's Gemini for code review. Both were used under
+      the institutional licence of the Netherlands Institute for Sound &amp; Vision. The ideas, requirements and
+      content come from CLARIAH-NL.
     </p>
     <p>
       People at CLARIAH-NL decided what was built and published, reviewed the pages and remain responsible for their
@@ -38,6 +37,13 @@ import { site } from '../../data/site';
     <p>
       We follow the transparency principle of the
       <a href="https://www.universiteitenvannederland.nl/en/research-integrity">Netherlands Code of Conduct for Research Integrity</a>.
+    </p>
+
+    <h2>Accessibility</h2>
+    <p>
+      We aim to meet the Web Content Accessibility Guidelines (WCAG 2.2, level AA). Every page is checked with
+      automated tests (axe-core), at desktop and mobile width. Automated tests do not find every problem: if something
+      does not work for you, please let us know at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
     </p>
 
     <h2>Privacy and versions</h2>

@@ -8,6 +8,7 @@
   --blue-dark: #1a3fd6;
   --blue-soft: #e8edff;
   --accent: #e1275e;
+  --accent-text: #c41c4e; /* accent for small text: 5.4:1 on the light background (WCAG AA) */
   --teal: #12b5a0;
   --bg: #ffffff;
   --surface: #f5f7ff;

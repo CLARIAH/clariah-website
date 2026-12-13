@@ -3,7 +3,8 @@
 New website for CLARIAH-NL (replacing the WordPress site at clariah.nl), built with **Astro 5** and hosted on **GitHub Pages** at https://clariah.github.io/clariah-website/.
 Language: **English** (a Dutch version may follow later).
 
-GitHub repo: `CLARIAH/clariah-website`
+GitHub repo: `CLARIAH/clariah-website`. Licences: code MIT (`LICENSE`), texts and data CC BY 4.0 (`LICENSE-CONTENT`),
+except logos, photos and images.
 
 ## Preview
 
@@ -22,7 +23,10 @@ npm run build      # output in dist/
 BASE_PATH=/clariah-website SITE_URL=https://clariah.github.io npx astro build
 ```
 
-No tests; a clean build is the check.
+No unit tests for the site; a clean build is the check. Accessibility: after a build with the base path,
+`npm run a11y` runs axe-core (WCAG 2.0–2.2 A/AA) on every page at 1280 and 390 px in headless Chrome
+(`scripts/check-a11y.mjs`; `CHROME=` for another browser); keep it at zero violations. Small accent-coloured text uses
+`--accent-text`, not `--accent` (contrast).
 
 ## Deployment
 
