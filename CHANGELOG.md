@@ -9,6 +9,13 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.13.0 (13 December 2026)
+
+- **About this website** (`/about/website/`, linked in the footer): how the website is made and how generative AI
+  (Claude, Gemini) was used, with human responsibility for the content, in line with the transparency principle of
+  the Netherlands Code of Conduct for Research Integrity. Same disclosure as a *Use of AI* section in the README of
+  this repository and of the CLARIAH registry.
+
 ## v0.12.2 (13 December 2026)
 
 - Code review fixes:

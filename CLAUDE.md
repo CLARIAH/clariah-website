@@ -88,7 +88,9 @@ The sidebar (upcoming CLARIAH events, partner events, latest news, newsletter/Li
 - `/projects/` (programmes, PDI-SSH projects, work areas) and `/projects/<id>/`
 - `/fellows/`, `/funding/` (calls + how CLARIAH can help, support request via pre-filled e-mail)
 - `/facilities/` (core facilities), `/labs/` (labs near you, map from `src/data/nl-map.ts`), `/publications/`, `/stories/`
-- About (right): `/about/`, `/about/organisation/`, `/about/strategy/` (values, principles, Roadmap themes), `/about/documents/` (Key documents: roadmaps, requirements, link to Zenodo), `/about/partners/`
+- About (right): `/about/`, `/about/organisation/`, `/about/strategy/` (values, principles, Roadmap themes), `/about/documents/` (Key documents: roadmaps, requirements, link to Zenodo), `/about/partners/`,
+  `/about/website/` (About this website: how it is made, **use of AI** (Claude, Gemini; keep in step with the README
+  section *Use of AI*), footer link)
 - `/privacy/` (site has no cookies/tracking; font is self-hosted via @fontsource; third-party requests only for the
   Zotero API on /publications/, for a story video after the reader clicks play, and the visitor count)
 - Visitor statistics: GoatCounter (`site.goatcounter` in `src/data/site.ts`; dashboard https://clariah.goatcounter.com),

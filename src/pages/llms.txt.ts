@@ -17,6 +17,7 @@ export const GET: APIRoute = async () => {
     ['Organisation', 'about/organisation/', 'boards, European coordination, coordination team, contact'],
     ['Strategic agenda', 'about/strategy/', 'values, principles and themes of the Roadmap 2027–2032'],
     ['Partners', 'about/partners/', 'partner organisations and networks'],
+    ['About this website', 'about/website/', 'how the website is made, use of AI (Claude, Gemini) and who is responsible for the content'],
     ['Core facilities', 'facilities/', 'services such as the Media Suite, SANE and Delpher, and what researchers can do with them'],
     ['Labs and local support', 'labs/', 'digital humanities labs and centres at universities and institutes where researchers find support close by'],
     ['Projects', 'projects/', 'CLARIAH in SSHOC-NL, in the Macroscope and in PDI-SSH projects; work areas'],

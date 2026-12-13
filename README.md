@@ -27,3 +27,13 @@ npm run dev
 ```
 
 See `docs/data-model.md` for all fields and how the content is published as structured data (`/api/`, `/llms.txt`).
+
+## Use of AI
+
+This repository was developed with the help of generative AI: Anthropic's Claude (through Claude Code) for code, the
+data model, documentation and draft texts, and Google's Gemini for code review, both used under the institutional
+licence of the Netherlands Institute for Sound & Vision. Commits made with AI assistance carry a
+`Co-Authored-By: Claude` line. Changes are checked by the build (which validates all content against its schema), the
+registry validation and the MCP tests; the published content is reviewed by the CLARIAH-NL team. CLARIAH-NL is
+responsible for the code and the published information, in line with the transparency principle of the
+[Netherlands Code of Conduct for Research Integrity](https://www.universiteitenvannederland.nl/en/research-integrity). On the website: *About this website* (`/about/website/`).

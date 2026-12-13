@@ -1,0 +1,50 @@
+---
+// About this website: how it is made, use of AI (transparency, Netherlands Code of Conduct for Research Integrity),
+// links to privacy and version history. Keep the AI paragraph in step with the "Use of AI" section of README.md.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/base';
+import { repo, changelogUrl, version } from '../../lib/version';
+import { site } from '../../data/site';
+---
+<BaseLayout title="About this website" description="How the CLARIAH-NL website is made, how AI was used, and who is responsible for its content." sidebar={false}>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('about/')}>About</a></nav>
+  <div class="prose">
+    <h1>About this website</h1>
+    <p class="lead">
+      How this website is made, how artificial intelligence was used in building it, and who is responsible for
+      what it says.
+    </p>
+
+    <h2>How it is made</h2>
+    <p>
+      Information about CLARIAH's organisations, people, projects and core facilities comes from CLARIAH's own
+      records, the <a href={`${site.github}/clariah-registry`}>CLARIAH registry</a>. News, events, calls and
+      publications are added by the CLARIAH-NL coordination team. The website is built from these sources every
+      night and after each change. The same information is also available as open data and to AI assistants: see
+      <a href={url('ai/')}>In your AI assistant</a>. The source code is open on <a href={repo}>GitHub</a>.
+    </p>
+
+    <h2>Use of AI</h2>
+    <p>
+      This website was built with the help of generative AI: Anthropic's Claude (through Claude Code) for
+      programming, data modelling and drafting texts, and Google's Gemini for code review. Both were used under the
+      institutional licence of the Netherlands Institute for Sound &amp; Vision.
+    </p>
+    <p>
+      People at CLARIAH-NL decided what was built and published, reviewed the pages and remain responsible for their
+      content. The website publishes only information meant to be public. Publications collected automatically are
+      marked "Not yet checked" until a person has reviewed them.
+    </p>
+    <p>
+      We follow the transparency principle of the
+      <a href="https://www.universiteitenvannederland.nl/en/research-integrity">Netherlands Code of Conduct for Research Integrity</a>.
+    </p>
+
+    <h2>Privacy and versions</h2>
+    <p>
+      This website does not use cookies and does not track you: see <a href={url('privacy/')}>Privacy</a>. This is
+      version {version}; what changed in each version is listed in the <a href={changelogUrl}>changelog</a>.
+      Questions or corrections are welcome at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+    </p>
+  </div>
+</BaseLayout>

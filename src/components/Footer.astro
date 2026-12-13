@@ -46,7 +46,7 @@ const built = buildDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'sh
       <span> · {built}</span>
       {commit && <> · <a href={commitUrl} title="The exact source code of this build">{commit}</a></>}
     </span>
-    <a href={url('privacy/')}>Privacy</a>
+    <span class="legal"><a href={url('about/website/')}>About this website</a> · <a href={url('privacy/')}>Privacy</a></span>
   </div>
 </footer>
 
