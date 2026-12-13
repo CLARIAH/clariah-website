@@ -102,6 +102,13 @@ The sidebar (upcoming CLARIAH events, partner events, latest news, newsletter/Li
   (`public/scripts/goatcounter.v5.js`); `BaseLayout.astro` also counts clicks to other sites (`click: host/path`) and
   downloads (`download: /path`) as events. Keep `/privacy/` in step when this changes.
 
+Old clariah.nl addresses and short links: `src/data/redirects.ts`. `redirects` (old WordPress paths) and `shortLinks`
+(stable addresses for flyers: `/summer-school/`, `/edu/`) become redirect pages via `src/pages/[...old].astro` (meta
+refresh, canonical to the target; GitHub Pages has no server redirects). Old `?page_id=` / `?p=` links are forwarded
+by a script on the home page (`wpIds`), and unknown old paths by prefix on the 404 page (`prefixes`). Paths that exist
+unchanged (`/about/`, `/news/`, `/events/<slug>/`, `/privacy/`, `/projects/`) need no entry. When a page moves, add
+its old path here.
+
 INEO is not part of the new site: its two sources (CLARIAH Tool Store, NDE Dataset Register) are under "Finding data and tools" (`/facilities/#discovery`), and `/ineo/` (the old clariah.nl/ineo/ address) forwards there. Do not link to ineo.tools.
 
 ## Version

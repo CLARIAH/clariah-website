@@ -1,0 +1,21 @@
+---
+// Redirect pages for old clariah.nl addresses and short links (table: src/data/redirects.ts). GitHub Pages cannot
+// send server redirects, so each page forwards with a meta refresh and points its canonical link at the new page.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/base';
+import { redirects, shortLinks } from '../data/redirects';
+
+export function getStaticPaths() {
+  return Object.entries({ ...redirects, ...shortLinks }).map(([from, to]) => ({
+    params: { old: from.replace(/\/$/, '') },
+    props: { to },
+  }));
+}
+const { to } = Astro.props;
+const target = url(to);
+---
+<BaseLayout title="This page has moved" sidebar={false} noindex canonical={target}>
+  <meta slot="head" http-equiv="refresh" content={`0; url=${target}`} />
+  <h1>This page has moved</h1>
+  <p class="lead">You are being forwarded to the new address: <a href={target}>{target}</a>.</p>
+</BaseLayout>

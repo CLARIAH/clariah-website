@@ -19,11 +19,13 @@ interface Props {
   wide?: boolean;
   /** Keep this page out of search engines (e.g. the editors' manual), also on clariah.nl. */
   noindex?: boolean;
+  /** Canonical URL when it is another page (redirect pages); a path from url() or an absolute URL. */
+  canonical?: string;
 }
-const { title, description = site.description, image, sidebar = true, wide = false, noindex = false } = Astro.props;
+const { title, description = site.description, image, sidebar = true, wide = false, noindex = false, canonical: canonicalTo } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
 const ogImage = new URL(url(image ?? 'images/brand/clariah-social.jpg'), Astro.site ?? Astro.url).href;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const canonical = Astro.site ? new URL(canonicalTo ?? Astro.url.pathname, Astro.site).href : undefined;
 // Anywhere other than clariah.nl this is a preview: keep it out of search engines and say so.
 const preview = !Astro.site?.hostname.endsWith('clariah.nl');
 // Visitor statistics only on the real site, so visits to the preview do not end up in the numbers.

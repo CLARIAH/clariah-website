@@ -9,6 +9,13 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+## v0.15.0 (13 December 2026)
+
+- **Old addresses keep working:** every address of the old clariah.nl (from its sitemap) forwards to the matching new
+  page, including old `?page_id=` and `?p=` links and old category, tag and location pages. Table:
+  `src/data/redirects.ts`.
+- **Short links** for flyers and slides: `/summer-school/` (also `/summerschool/`) and `/edu/` (also `/education/`).
+
 ## v0.14.0 (13 December 2026)
 
 - **Accessibility:** every page checked with axe-core against WCAG 2.2 AA, at desktop and mobile width

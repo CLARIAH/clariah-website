@@ -1,8 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { url } from '../lib/base';
+import { redirects, shortLinks, prefixes } from '../data/redirects';
+const map = { ...redirects, ...shortLinks };
 ---
 <BaseLayout title="Page not found" sidebar={false}>
+  <script is:inline slot="head" define:vars={{ map, prefixes, base: url('') }}>
+    // Old clariah.nl addresses that have no page of their own (table: src/data/redirects.ts).
+    let p = location.pathname.startsWith(base) ? location.pathname.slice(base.length) : location.pathname.replace(/^\//, '');
+    if (!p.endsWith('/')) p += '/';
+    const to = map[p] ?? prefixes.find(([from]) => p.startsWith(from))?.[1];
+    if (to !== undefined) location.replace(base + to);
+  </script>
   <h1>Page not found</h1>
   <p class="lead">This page does not exist (anymore). The CLARIAH-NL website was recently redesigned, so some old addresses have changed.</p>
   <div class="btn-row">

@@ -49,9 +49,16 @@ const audiences = [
   { icon: icons.heritage, title: 'Heritage institutions', text: 'that want their collections to be used, enriched and cited in research.' },
   { icon: icons.partners, title: 'Infrastructure partners', text: 'who develop and host data and services for the humanities.' },
 ];
+import { wpIds } from '../data/redirects';
 ---
 
 <BaseLayout wide>
+  <script is:inline slot="head" define:vars={{ ids: wpIds, base: url('') }}>
+    // Old WordPress links such as clariah.nl/?page_id=151 (table: src/data/redirects.ts).
+    const q = new URLSearchParams(location.search);
+    const id = q.get('page_id') ?? q.get('p');
+    if (id && ids[id] !== undefined) location.replace(base + ids[id]);
+  </script>
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-text">

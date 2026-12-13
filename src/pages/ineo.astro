@@ -6,7 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { url } from '../lib/base';
 const target = url('facilities/#discovery');
 ---
-<BaseLayout title="Ineo" description="Ineo has been retired; find data and tools through the catalogues listed on the core facilities page." sidebar={false} noindex>
+<BaseLayout title="Ineo" description="Ineo has been retired; find data and tools through the catalogues listed on the core facilities page." sidebar={false} noindex canonical={target}>
   <meta slot="head" http-equiv="refresh" content={`0; url=${target}`} />
   <h1>Ineo has moved</h1>
   <p class="lead">

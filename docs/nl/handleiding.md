@@ -342,6 +342,13 @@ belangrijk:
   documenten worden gedownload. Er wordt alleen geteld op clariah.nl, niet op de preview; zonder cookies en zonder
   persoonsgegevens.
 
+### Vaste korte adressen
+
+Voor flyers, dia's en mails zijn er korte adressen die altijd naar de juiste pagina leiden, ook als die later
+verhuist: **clariah.nl/summer-school/** (Summer School) en **clariah.nl/edu/** (onderwijs). Oude adressen van de
+vorige website, zoals clariah.nl/organisation/ of clariah.nl/?page_id=151, sturen automatisch door naar de nieuwe
+pagina. Een nieuw kort adres of een verhuisde pagina regelt de beheerder (`src/data/redirects.ts`).
+
 ## 10. Als er iets misgaat
 
 Onderaan elke pagina van de website staat het versienummer, bijvoorbeeld *Website v0.6.0*. Deze handleiding draagt
