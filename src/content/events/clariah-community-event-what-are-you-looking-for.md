@@ -119,7 +119,7 @@ programme:
   - name: Mirjam Raaphorst
     affiliation: KB, National Library of the Netherlands
   - name: Mari Wigham
-    affiliation: Netherlands Institute for Sound and Vision
+    affiliation: Huygens Instituut
   text: 'The demo sessions feature lightning talks and demonstrations of data, tools and practices currently being developed
     across the Digital Humanities. They highlight ongoing work and invite discussion of emerging requirements, challenges
     and opportunities.
