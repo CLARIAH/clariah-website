@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "source": "OpenAlex",
  "ok": true,
  "items": {
@@ -119,14 +119,14 @@
   },
   "2020-clariah-enabling-interoperability-between-humanities-disciplines-with-20d25": {
    "openalex": "W3100156530",
-   "cited_by": 22,
+   "cited_by": 23,
    "by_year": {
     "2021": 4,
     "2022": 3,
     "2023": 1,
     "2024": 7,
     "2025": 3,
-    "2026": 4
+    "2026": 5
    }
   },
   "2020-e-data-research-1501-a0b97": {
@@ -299,9 +299,9 @@
   },
   "2023-the-paradox-of-borders-tracing-the-clip-e42f1": {
    "openalex": "W4390399948",
-   "cited_by": 1,
+   "cited_by": 2,
    "by_year": {
-    "2026": 1
+    "2026": 2
    }
   },
   "2024-a-conversational-robot-for-children-s-access-9e66e": {
@@ -328,9 +328,9 @@
   },
   "2024-exploring-new-dimensions-of-archives-finding-audiovisually-c3806": {
    "openalex": "W4407013089",
-   "cited_by": 1,
+   "cited_by": 2,
    "by_year": {
-    "2026": 1
+    "2026": 2
    }
   },
   "2024-oral-history-stories-at-the-museum-around-3bf5e": {
@@ -537,7 +537,7 @@
   },
   "10.1093/llc/fqy048": {
    "openalex": "W2901924367",
-   "cited_by": 83,
+   "cited_by": 84,
    "by_year": {
     "2019": 4,
     "2020": 7,
@@ -546,7 +546,7 @@
     "2023": 18,
     "2024": 13,
     "2025": 5,
-    "2026": 7
+    "2026": 8
    }
   },
   "10.1093/llc/fqz045": {
@@ -685,9 +685,9 @@
   },
   "10.18146/view.303": {
    "openalex": "W4390399948",
-   "cited_by": 1,
+   "cited_by": 2,
    "by_year": {
-    "2026": 1
+    "2026": 2
    }
   },
   "10.18146/view.306": {
