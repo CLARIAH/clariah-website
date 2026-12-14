@@ -5,7 +5,7 @@ time: "09:00–17:30"
 location: "Cursus- en vergadercentrum Domstad Koningsbergerstraat 9, Utrecht, 3531 AJ"
 organiser: clariah
 categories: ["CLARIAH Event"]
-description: "On Wednesday, December 3rd, CLARIAHNL will organise its first Community Connect in Utrecht. CLARIAHNL is a network of humanities faculties, research and heritage institutes, enhancing humanities…"
+description: "On Wednesday, December 3rd, CLARIAH-NL will organise its first Community Connect in Utrecht. CLARIAH-NL is a network of humanities faculties, research and heritage institutes, enhancing humanities…"
 image: "/images/events/Clariah-Connect-2025-.png"
 image_alt: "CLARIAH Community Connect 2025"
 ---

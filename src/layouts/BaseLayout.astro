@@ -13,7 +13,7 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
-  /** Show the events/news sidebar next to the content (default true). */
+  /** Show the events/news sidebar next to the content (default false; the home page has its own). */
   sidebar?: boolean;
   /** Full-width page without the standard content container (e.g. home). */
   wide?: boolean;
@@ -22,7 +22,7 @@ interface Props {
   /** Canonical URL when it is another page (redirect pages); a path from url() or an absolute URL. */
   canonical?: string;
 }
-const { title, description = site.description, image, sidebar = true, wide = false, noindex = false, canonical: canonicalTo } = Astro.props;
+const { title, description = site.description, image, sidebar = false, wide = false, noindex = false, canonical: canonicalTo } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
 const ogImage = new URL(url(image ?? 'images/brand/clariah-social.jpg'), Astro.site ?? Astro.url).href;
 const canonical = Astro.site ? new URL(canonicalTo ?? Astro.url.pathname, Astro.site).href : undefined;

@@ -1,7 +1,7 @@
 ---
 title: "Reflections from CLARIAH-NL Community Connect 2025"
 date: 2025-12-11
-description: "On 3 December 2025, researchers, data specialists, heritage professionals, infrastructure providers, and policymakers gathered in Utrecht for CLARIAHNL’s Community Connect 2025. This year’s programme…"
+description: "On 3 December 2025, researchers, data specialists, heritage professionals, infrastructure providers, and policymakers gathered in Utrecht for CLARIAH-NL’s Community Connect 2025. This year’s programme…"
 image: "/images/news/Adobe-Express-file-scaled.jpg"
 image_alt: ""
 ---

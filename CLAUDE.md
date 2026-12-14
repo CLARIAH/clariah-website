@@ -65,7 +65,7 @@ project labels via `projects: [...]` and then appear automatically on the projec
 | What | Where | Notes |
 |---|---|---|
 | News | `src/content/news/*.md` | `title`, `date`, `description`, `image`, `image_alt`, `author` — see `_template.md` |
-| Events | `src/content/events/*.md` | `date`, `end_date`, `time`, `location`, `organiser` (`clariah`/`partner`), `registration_url`, `image`, `photos` (after the event, with consent) — see `_template.md` |
+| Events | `src/content/events/*.md` | `date`, `end_date`, `time`, `location`, `organiser` (`clariah`/`partner`), `registration_url`, `image`, `photos` (after the event, with consent), `programme` (schedule, `Programme.astro`) — see `_template.md` |
 | Organisations | `registry/data/organisations/*.md` (front matter only) | partners (`partner: true`), funders, networks; ROR ids; referenced everywhere by file name |
 | Projects | `registry/data/projects/*.md` | programmes (SSHOC-NL, Macroscope, PDI-SSH) and projects (`parent`); framing "CLARIAH in …", indicative only |
 | Work areas | `registry/data/themes/*.md` | cross-project topics derived from the SSH-RI tasks |
@@ -82,12 +82,14 @@ project labels via `projects: [...]` and then appear automatically on the projec
 
 Images: news photos in `public/images/news/`, event images in `public/images/events/`. Keep images ≤ 1600 px wide (`sips -Z 1600 file.jpg`).
 
-The sidebar (upcoming CLARIAH events, partner events, latest news, newsletter/LinkedIn) appears on every page except where `sidebar={false}` is passed to `BaseLayout`.
+The sidebar (upcoming CLARIAH events, partner events, latest news, newsletter/LinkedIn) appears only on the home page
+(feedback Dec 2026); `BaseLayout` has `sidebar` default false. *Stay informed* (newsletter, LinkedIn) is in the footer.
 
 ## Site structure
 
 - `/` home — hero text from the 2026 brief, what CLARIAH offers, who it is for, latest news
-- Data, Tools & Learn: `/resources/` (incl. Documents → Key documents and Zenodo), `/learn/`, `/learn/summer-school/`
+- Data & Tools: `/resources/` (incl. Documents → Key documents and Zenodo); Learn: `/learn/` (Education & training,
+  `#materials`, `#workshops`), `/learn/summer-school/` (shows the next edition's dates, registration and programme)
 - News & Events: `/news/`, `/events/`, `/newsletter/` (subscribe form posts to clariah.email-provider.eu)
 - `/projects/` (programmes, PDI-SSH projects, work areas) and `/projects/<id>/`
 - `/fellows/`, `/funding/` (calls + how CLARIAH can help, support request via pre-filled e-mail)
@@ -170,7 +172,7 @@ schema.org `Review`, facility = `mentions`), `/api/publication-sources.json`.
 
 Generated at build time from the same collections (`src/lib/jsonld.ts`, `src/lib/api.ts`):
 `/api/index.json` and `/api/<collection>.json` (schema.org JSON-LD), `/llms.txt`, `/llms-full.txt`, and JSON-LD in every page head.
-Menu: Data, Tools & Learn · Projects · Publications · News & Events · Fellows & Funding · About (hamburger below 1150px).
+Menu: Data & Tools · Learn · Projects · Publications · News & Events · Fellowships & Funding · About (hamburger below 1150px).
 
 ## CLARIAH Facility Profiles (pilot)
 

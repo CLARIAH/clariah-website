@@ -259,6 +259,19 @@ export function eventLd(e: CollectionEntry<'events'>) {
     keywords: d.categories,
     audience: { '@type': 'Audience', audienceType: [{ public: 'Open to all', invitation: 'By invitation', internal: 'Internal' }[d.audience], d.audience_note].filter(Boolean).join(': ') },
     subjectOf: pageText(abs(`events/${e.id}/`), e.body),
+    subEvent: d.programme.filter((p) => p.kind !== 'break').map((p) => {
+      const [start, end] = (p.time.match(/\d{1,2}:\d{2}/g) ?? []).map((t) => `${ymd(d.date)}T${t.padStart(5, '0')}`);
+      return clean({
+        '@type': 'Event',
+        name: p.label ? `${p.label}: ${p.title}` : p.title,
+        description: p.text?.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'),
+        startDate: start,
+        endDate: end,
+        location: p.location ? { '@type': 'Place', name: p.location } : undefined,
+        performer: p.speakers.map((s) => ({ '@type': 'Person', name: s.name, affiliation: s.affiliation ? { '@type': 'Organization', name: s.affiliation } : undefined })),
+        about: p.speakers.filter((s) => s.talk).map((s) => s.talk),
+      });
+    }),
   });
 }
 

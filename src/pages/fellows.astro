@@ -10,7 +10,7 @@ const fellows = (await getCollection('fellows')).sort(
 const withContent = await Promise.all(fellows.map(async (f) => ({ f, Content: (await render(f)).Content })));
 const years = [...new Set(fellows.map((f) => f.data.year))];
 ---
-<BaseLayout title="Fellows" description="CLARIAH Fellowships give researchers and lecturers at Dutch institutions time and funding to work with CLARIAH data, tools and services.">
+<BaseLayout title="Fellowships" description="CLARIAH Fellowships give researchers and lecturers at Dutch institutions time and funding to work with CLARIAH data, tools and services.">
   <h1>CLARIAH Fellowships</h1>
   <p class="lead">
     CLARIAH Fellowships give researchers and lecturers at Dutch institutions the time and funding to work with

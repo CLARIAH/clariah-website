@@ -150,7 +150,35 @@ content:
           - { name: image, label: Photo, type: image, required: true, options: { media: events-photos } }
           - { name: alt, label: Photo description, type: string, description: What is in the photo (for screen readers) }
           - { name: caption, label: Caption, type: string }
-      - { name: body, label: Description and programme, type: rich-text, options: { media: events } }
+      - name: programme
+        label: Programme
+        type: object
+        list: true
+        description: 'Optional. One entry per programme item. Items with the same time in a row are shown as parallel sessions. Fill in Section to start a new part of the day.'
+        fields:
+          - { name: section, label: Section (starts a new part), type: string, description: 'e.g. Afternoon: open programme' }
+          - { name: section_note, label: Section note, type: string, description: 'e.g. Open to all; registration is free' }
+          - { name: time, label: Time, type: string, required: true, description: 'e.g. 13:30–14:15, or All day' }
+          - name: kind
+            label: Kind
+            type: select
+            default: plenary
+            options: { values: [{ value: plenary, label: Plenary }, { value: parallel, label: Parallel session }, { value: demo, label: Demo session }, { value: break, label: Break / registration / lunch }, { value: other, label: Other }] }
+          - { name: label, label: Label, type: string, description: 'Optional, replaces the kind, e.g. Keynote or Demo session 1' }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: location, label: Room, type: string }
+          - { name: moderator, label: Moderator, type: string, description: 'e.g. Jane Doe (CLARIAH-NL)' }
+          - name: speakers
+            label: Speakers
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Name, type: string, required: true }
+              - { name: affiliation, label: Affiliation, type: string }
+              - { name: talk, label: Title of the talk, type: string }
+          - { name: text, label: Abstract, type: text, description: 'Links as [text](https://…); a blank line starts a new paragraph' }
+          - { name: outline, label: Outline, type: string, list: true, description: 'Optional, one line per step' }
+      - { name: body, label: Description, type: rich-text, options: { media: events } }
 
   # ───────────────────────────── Key documents ─────────────────────────────
   - name: documents

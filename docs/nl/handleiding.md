@@ -43,7 +43,7 @@ CLARIAH-connector voor AI-assistenten. Zo hoeven we ze maar op één plek bij te
 - **Events** verschuiven vanzelf van "Upcoming" naar "Past" zodra de datum voorbij is.
 - **Funding calls** verdwijnen vanzelf van de website na de deadline.
 - **Nieuws en events met een projectlabel** verschijnen vanzelf ook op de pagina van dat project.
-- De **sidebar** (rechts op bijna elke pagina) toont vanzelf de eerstvolgende events en het laatste nieuws.
+- De **sidebar** (rechts op de homepage) toont vanzelf de eerstvolgende events en het laatste nieuws.
 - Elke nacht wordt de hele website opnieuw opgebouwd. Daarbij gaan ook wijzigingen in het register online, als je
   ze nog niet zelf hebt gepubliceerd.
 - **Links naar andere websites** openen vanzelf in een nieuw venster.
@@ -134,7 +134,17 @@ Omgeving: **clariah-website** → **Events** → **Add an entry**.
 | **Image** en **Image description** | Optioneel, zie hoofdstuk 8. |
 | **Registration link** | Er verschijnt dan een knop "Register". |
 | **Event website** | Optioneel. |
-| **Description and programme** | Uitleg en programma. |
+| **Programme** | Optioneel: het programma, als tijdschema. Zie hieronder. |
+| **Description** | Uitleg over het event. |
+
+**Een programma invullen.** Voeg per onderdeel een regel toe onder **Programme**: **Time** (bijvoorbeeld
+`13:30–14:15`, of `All day`), **Kind** (plenary, parallel session, demo session, break, other) en **Title**.
+Optioneel: **Label** (vervangt de soort, bijvoorbeeld "Keynote" of "Demo session 1"), **Room**, **Moderator**,
+**Speakers** (naam, organisatie, titel van de bijdrage), **Abstract** en **Outline**. Onderdelen met dezelfde tijd
+direct na elkaar verschijnen naast elkaar als parallelle sessies. Vul **Section** in om een nieuw dagdeel te beginnen,
+zoals "Afternoon: open programme", met eventueel een **Section note** ("Open to all; registration is free").
+Bezoekers klikken een sessie open voor abstract, sprekers en opzet. Bij de Summer School verschijnt het programma
+van de komende editie ook op de Summer School-pagina.
 
 Na de datum verschuift het event vanzelf naar "Past events". Je hoeft het niet te verwijderen: oude events blijven
 bewaard als archief.

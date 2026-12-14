@@ -1,0 +1,121 @@
+---
+// Event programme as a schedule (events field `programme`). Consecutive items with the same time are parallel
+// sessions; `section` starts a new part of the day. Details (abstract, speakers, outline) open on click.
+import type { CollectionEntry } from 'astro:content';
+type Item = CollectionEntry<'events'>['data']['programme'][number];
+interface Props { items: Item[] }
+const { items } = Astro.props;
+
+const kindLabel = { plenary: 'Plenary', parallel: 'Parallel session', demo: 'Demo session', break: '', other: '' } as const;
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// Plain text with [links](https://…) and blank-line paragraphs.
+const rich = (s: string) =>
+  s.trim().split(/\n\s*\n/).map((p) =>
+    `<p>${esc(p).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>').replace(/\n/g, '<br>')}</p>`
+  ).join('');
+
+type Slot = { time: string; items: Item[] };
+type Part = { title?: string; note?: string; slots: Slot[] };
+const parts: Part[] = [];
+for (const it of items) {
+  if (it.section || !parts.length) parts.push({ title: it.section, note: it.section_note, slots: [] });
+  const part = parts[parts.length - 1];
+  const last = part.slots[part.slots.length - 1];
+  if (last && last.time === it.time) last.items.push(it);
+  else part.slots.push({ time: it.time, items: [it] });
+}
+const hasDetails = (it: Item) => Boolean(it.text || it.speakers.length || it.outline.length || it.moderator);
+const names = (it: Item) => it.speakers.map((s) => s.name).join(', ');
+---
+<section class="programme" aria-labelledby="programme-title">
+  <h2 id="programme-title">Programme</h2>
+  {parts.map((part) => (
+    <div class="part">
+      {part.title && <h3>{part.title}</h3>}
+      {part.note && <p class="part-note">{part.note}</p>}
+      <ol class="slots">
+        {part.slots.map((slot) => (
+          <li class:list={['slot', { parallel: slot.items.length > 1 }]}>
+            <span class="time">{slot.time}</span>
+            <div class="sessions">
+              {slot.items.map((it) => {
+                const tag = it.label ?? kindLabel[it.kind];
+                const head = (
+                  <>
+                    {tag && <span class:list={['kind', it.kind]}>{tag}</span>}
+                    <span class="title">{it.title}</span>
+                    {(names(it) || it.location) && <span class="who">{[names(it), it.location].filter(Boolean).join(' · ')}</span>}
+                  </>
+                );
+                return hasDetails(it) ? (
+                  <details class:list={['session', it.kind]}>
+                    <summary>{head}</summary>
+                    <div class="details">
+                      {it.moderator && <p><strong>Moderator:</strong> {it.moderator}</p>}
+                      {it.text && <Fragment set:html={rich(it.text)} />}
+                      {it.speakers.length > 0 && (
+                        <>
+                          <h4>{it.speakers.length > 1 ? 'Speakers' : 'Speaker'}</h4>
+                          <ul>
+                            {it.speakers.map((s) => (
+                              <li><strong>{s.name}</strong>{s.affiliation && <> ({s.affiliation})</>}{s.talk && <><br /><em>{s.talk}</em></>}</li>
+                            ))}
+                          </ul>
+                        </>
+                      )}
+                      {it.outline.length > 0 && (
+                        <>
+                          <h4>Outline</h4>
+                          <ul>{it.outline.map((o) => <li>{o}</li>)}</ul>
+                        </>
+                      )}
+                    </div>
+                  </details>
+                ) : (
+                  <div class:list={['session', 'plain', it.kind]}>{head}</div>
+                );
+              })}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+</section>
+
+<style>
+  .programme { margin: 2.5rem 0; }
+  .part { margin-top: 1.5rem; }
+  .part h3 { margin: 0 0 0.2rem; font-size: 1.25rem; }
+  .part-note { margin: 0 0 0.75rem; color: var(--muted); font-style: italic; }
+  .slots { list-style: none; margin: 0; padding: 0; }
+  .slot { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 0.75rem 0; border-top: 1px solid var(--border); }
+  .time { font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
+  .sessions { display: grid; gap: 0.6rem; }
+  .slot.parallel .sessions { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .session { display: block; }
+  .session.plain { padding: 0.1rem 0; }
+  .session.break .title { color: var(--muted); font-weight: 500; }
+  details.session { border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+  details.session summary { cursor: pointer; padding: 0.75rem 0.9rem; list-style: none; display: flex; flex-direction: column; gap: 0.2rem; }
+  details.session summary::-webkit-details-marker { display: none; }
+  details.session summary::after { content: 'Show details ▾'; font-size: 0.82rem; color: var(--blue-dark); font-weight: 600; margin-top: 0.2rem; }
+  details.session[open] summary::after { content: 'Hide details ▴'; }
+  details.session summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: var(--radius); }
+  .kind { align-self: flex-start; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.15em 0.55em; border-radius: 4px; background: #e8edff; color: #1c3bb8; }
+  .kind.parallel { background: #e6f7f4; color: #0b6b5e; }
+  .kind.demo { background: #fff4d6; color: #6e4d00; }
+  .kind.other { background: #eef0f3; color: #4a5260; }
+  .plain .kind { margin-right: 0.5rem; }
+  .title { font-weight: 700; color: var(--navy); }
+  .who { font-size: 0.88rem; color: var(--muted); }
+  .plain .who { display: block; }
+  .details { padding: 0 0.9rem 0.9rem; font-size: 0.95rem; }
+  .details p { margin: 0 0 0.6rem; }
+  .details h4 { margin: 0.8rem 0 0.3rem; font-size: 0.9rem; }
+  .details ul { margin: 0; padding-left: 1.2rem; }
+  .details li { margin-bottom: 0.3rem; }
+  @media (max-width: 600px) {
+    .slot { grid-template-columns: 1fr; gap: 0.35rem; }
+  }
+</style>

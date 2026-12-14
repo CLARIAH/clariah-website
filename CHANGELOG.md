@@ -9,6 +9,26 @@ or a change in how editors work; a **patch** (0.6.**1**) for fixes and small imp
 CMS (news, events, publications, …) does not change the version; the commit shown next to the version identifies
 the exact build.
 
+
+## v0.16.0 (14 December 2026)
+
+Feedback from the coordination team:
+
+- **Menu:** *Learn* is a menu of its own (Education & training, Summer School, Teaching materials, Workshops);
+  *Data, Tools & Learn* becomes *Data & Tools*; *All projects* becomes *Overview*; *Fellows & Funding* becomes
+  *Fellowships & Funding*.
+- **Event programmes:** new field *Programme* (Pages CMS) for a schedule with parts of the day, parallel sessions,
+  speakers, abstracts and outlines; shown as a schedule with sessions that open on click, and as `subEvent` in JSON-LD.
+  The programme of the Community Event (3 December 2026) is converted.
+- **Summer School:** the page shows the next edition itself (title, dates, location, registration or when it opens,
+  programme), so no extra step to the event page; the event page links back.
+- **Education & training:** new introduction (training for researchers too), *Fellowships* instead of *Teaching
+  Fellowships*, and a *Workshops* paragraph instead of *For lecturers*.
+- **Calmer pages:** the sidebar with events and news only on the home page; *Stay informed* in the footer
+  ("newsletter and LinkedIn"); *Get involved* removed from the home page; roles on the Organisation page no longer in
+  link colour.
+- Restored hyphens lost in the move from the old site ("CLARIAH-NL").
+
 ## v0.15.0 (13 December 2026)
 
 - **Old addresses keep working:** every address of the old clariah.nl (from its sitemap) forwards to the matching new

@@ -204,6 +204,21 @@ const events = defineCollection({
     website: z.string().url().optional(),
     // Photos after the event (optional). Only photos of people who agreed to be photographed for publication.
     photos: z.array(fields({ image: z.string(), alt: z.string().default(''), caption: z.string().optional() })).default([]),
+    // Programme (optional), shown as a schedule. Items with the same time in a row are parallel sessions; `section`
+    // starts a new part of the day. → schema:subEvent.
+    programme: z.array(fields({
+      section: z.string().optional(),      // e.g. "Afternoon: open programme"
+      section_note: z.string().optional(), // e.g. "Open to all; registration is free"
+      time: z.string(),                    // "13:30–14:15" or "All day"
+      kind: z.enum(['plenary', 'parallel', 'demo', 'break', 'other']).default('plenary'),
+      label: z.string().optional(),        // overrides the kind label, e.g. "Keynote", "Demo session 1"
+      title: z.string(),
+      location: z.string().optional(),     // room
+      moderator: z.string().optional(),
+      speakers: z.array(fields({ name: z.string(), affiliation: z.string().optional(), talk: z.string().optional() })).default([]),
+      text: z.string().optional(),         // abstract; [links](https://…) and blank lines allowed
+      outline: z.array(z.string()).default([]),
+    })).default([]),
   }),
 });
 

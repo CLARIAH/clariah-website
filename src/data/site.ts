@@ -25,21 +25,28 @@ export type NavGroup = { label: string; href?: string; items?: NavItem[]; align?
 
 export const nav: NavGroup[] = [
   {
-    label: 'Data, Tools & Learn',
+    label: 'Data & Tools',
     items: [
       { label: 'Overview', href: 'resources/', description: 'What CLARIAH offers and where to find it' },
       { label: 'Core facilities', href: 'facilities/', description: 'Media Suite, SANE, Delpher and more' },
       { label: 'Labs near you', href: 'labs/', description: 'Digital humanities labs and centres for local support' },
-      { label: 'Education', href: 'learn/', description: 'Teaching with CLARIAH' },
-      { label: 'Summer School', href: 'learn/summer-school/' },
       { label: 'Documents', href: 'resources/#documents', description: 'Reports on Zenodo and key documents' },
       { label: 'In your AI assistant', href: 'ai/', description: 'Ask Claude, ChatGPT, Lumo… about CLARIAH' },
     ],
   },
   {
+    label: 'Learn',
+    items: [
+      { label: 'Education & training', href: 'learn/', description: 'Teaching and training with CLARIAH' },
+      { label: 'Summer School', href: 'learn/summer-school/', description: 'A yearly hands-on programme in Amsterdam' },
+      { label: 'Teaching materials', href: 'learn/#materials', description: 'Tutorials and resources on Zenodo' },
+      { label: 'Workshops', href: 'learn/#workshops', description: 'Off-the-shelf workshops for your course' },
+    ],
+  },
+  {
     label: 'Projects',
     items: [
-      { label: 'All projects', href: 'projects/', description: 'Programmes, projects and work areas' },
+      { label: 'Overview', href: 'projects/', description: 'Programmes, projects and work areas' },
       { label: 'CLARIAH in SSHOC-NL', href: 'projects/sshoc-nl/' },
       { label: 'CLARIAH in the Macroscope', href: 'projects/macroscope/' },
       { label: 'PDI-SSH projects', href: 'projects/pdi-ssh/' },
@@ -56,7 +63,7 @@ export const nav: NavGroup[] = [
     ],
   },
   {
-    label: 'Fellows & Funding',
+    label: 'Fellowships & Funding',
     items: [
       { label: 'Fellowships', href: 'fellows/', description: 'Time and funding to work with CLARIAH' },
       { label: 'Funding opportunities', href: 'funding/', description: 'Open and upcoming calls' },

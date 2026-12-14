@@ -156,6 +156,10 @@ Existing fields, plus `projects: ref[] → projects` (shown as labels; filterabl
 ### events (`events/*.md`) → `Event`
 
 Existing fields, plus `projects: ref[] → projects`, and `organiser_org: ref → organisations` for partner events.
+`programme`: list of `{section?, section_note?, time, kind (plenary · parallel · demo · break · other), label?, title,
+location?, moderator?, speakers: {name, affiliation?, talk?}[], text?, outline: string[]}` → `subEvent` (`Event` with
+`startDate`/`endDate` from the time, `performer` = speakers; breaks are left out). Shown as a schedule
+(`src/components/Programme.astro`); consecutive items with the same time are parallel sessions.
 
 ### fellows (`fellows/*.md`) → `Person` + `ResearchProject`
 

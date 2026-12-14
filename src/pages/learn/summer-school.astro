@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { formatRange, isUpcoming, url } from '../../lib/base';
+import Programme from '../../components/Programme.astro';
 
 const editions = (await getCollection('events'))
   .filter((e) => e.data.categories.includes('Summer School'))
@@ -10,7 +11,7 @@ const next = [...editions].reverse().find((e) => isUpcoming(e.data.date, e.data.
 const previous = editions.filter((e) => e !== next);
 ---
 <BaseLayout title="Summer School" description="The CLARIAH Digital Heritage and Humanities Summer School: a yearly hands-on programme at the IISG in Amsterdam.">
-  <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('learn/')}>Education</a></nav>
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href={url('learn/')}>Education &amp; training</a></nav>
   <h1>CLARIAH Summer School</h1>
   <p class="lead">
     The CLARIAH Digital Heritage and Humanities Summer School is a yearly, hands-on programme for advanced MA
@@ -21,11 +22,16 @@ const previous = editions.filter((e) => e !== next);
   {next && (
     <div class="callout next">
       <p class="label">Next edition</p>
-      <h2>{formatRange(next.data.date, next.data.end_date)}, {next.data.location?.split(' ')[0] ?? 'Amsterdam'}</h2>
-      <p>Registration opens in early {next.data.date.getUTCFullYear()}. Participation is free of charge.</p>
-      <a class="btn btn-primary" href={url(`events/${next.id}/`)}>{next.data.title}</a>
+      <h2>{next.data.title}</h2>
+      <p class="when">
+        {formatRange(next.data.date, next.data.end_date)}{next.data.time && <>, {next.data.time}</>}{next.data.location && <> · {next.data.location}</>}
+      </p>
+      {next.data.registration_url
+        ? <a class="btn btn-primary" href={next.data.registration_url}>Register</a>
+        : <p>Registration opens in early {next.data.date.getUTCFullYear()}. Participation is free of charge.</p>}
     </div>
   )}
+  {next && next.data.programme.length > 0 && <Programme items={next.data.programme} />}
 
   <div class="prose">
     <h2>What to expect</h2>
@@ -48,7 +54,6 @@ const previous = editions.filter((e) => e !== next);
       <li><strong>Costs:</strong> free of charge</li>
       <li><strong>Location:</strong> International Institute of Social History (IISG), Cruquiusweg 31, Amsterdam</li>
     </ul>
-    <p><em>Details can change from year to year. The page of the current edition always takes precedence.</em></p>
 
     <h2>Previous editions</h2>
     <ul>
@@ -67,4 +72,5 @@ const previous = editions.filter((e) => e !== next);
 <style>
   .next .label { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; font-weight: 700; color: var(--accent-text); margin: 0; }
   .next h2 { margin: 0.25rem 0 0.5rem; }
+  .next .when { font-weight: 600; color: var(--navy); margin: 0 0 0.9rem; }
 </style>

@@ -5,6 +5,7 @@ import { audienceLabel, formatRange, isUpcoming, url } from '../../lib/base';
 import ProjectTags from '../../components/ProjectTags.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import { eventLd } from '../../lib/jsonld';
+import Programme from '../../components/Programme.astro';
 
 export async function getStaticPaths() {
   const events = await getCollection('events');
@@ -57,7 +58,11 @@ const icsHref = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
     {d.image && (
       <figure class="hero-img"><img src={url(d.image)} alt={d.image_alt ?? ''} /></figure>
     )}
+    {d.categories.includes('Summer School') && (
+      <p class="notice">Part of the CLARIAH Summer School: see the <a href={url('learn/summer-school/')}>Summer School page</a> for what to expect, practical information and previous editions.</p>
+    )}
     <div class="prose"><Content /></div>
+    {d.programme.length > 0 && <Programme items={d.programme} />}
     {d.photos.length > 0 && (
       <section class="photos" aria-labelledby="photos">
         <h2 id="photos">Photos</h2>
