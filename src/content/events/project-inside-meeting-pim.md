@@ -10,5 +10,9 @@ online: false
 organiser: clariah
 audience: internal
 projects:
-  - SSHOC-NL Macroscope
+  - SSHOC-NL
+  - Macroscope
+  - PDI-SSH
+description: More to come soon
 ---
+More to come soon
