@@ -359,8 +359,11 @@ def run_zenodo(community):
         total = data['hits']['total']
         for x in hits:
             m = x.get('metadata') or {}
+            # Cite all versions: the concept DOI always resolves to the latest version.
+            concept = x.get('conceptrecid')
             r = record(m.get('title'), [zenodo_name(c.get('name')) for c in m.get('creators') or []],
-                       m.get('publication_date'), x.get('doi'),
+                       m.get('publication_date'), x.get('conceptdoi') or x.get('doi'),
+                       f'https://zenodo.org/records/{concept}' if concept else
                        (x.get('links') or {}).get('self_html') or (x.get('links') or {}).get('html'), 'Zenodo',
                        zenodo_type(m.get('resource_type')), '', 'Zenodo')
             r['_created'] = (x.get('created') or '')[:10]

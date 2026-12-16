@@ -57,7 +57,8 @@ CLARIAH outputs, such as literature a group collected, are left out with `exclud
 
 Records from the Zenodo community count as **verified** (`checked_by`: the community name; `found_by:
 zenodo:<community>`): a curator accepted them. Zenodo's resource type is taken over when the existing type is empty
-or generic (`other`, `article`, `publication`), since Zenodo publishes the record.
+or generic (`other`, `article`, `publication`), since Zenodo publishes the record. New Zenodo records get the
+**concept DOI** ("cite all versions", always resolves to the latest version), not the DOI of one version.
 
 ### Types of output
 

@@ -175,7 +175,8 @@ wat het verwacht van software, diensten en infrastructuur: de roadmaps en de req
 Rapporten en deliverables horen hier niet; die gaan naar de CLARIAH-community op Zenodo.
 
 - Het document zelf blijft waar het wordt bijgehouden (GitHub, Zenodo); de website beschrijft het en linkt ernaar.
-  Vul **Read online** en/of **PDF** in. Voor een vaste versie heeft een PDF op Zenodo met een **DOI** de voorkeur.
+  Vul **Read online** en/of **PDF** in. Staat het document op Zenodo, vul dan bij **DOI** de DOI van *Cite all
+  versions* in (de concept-DOI): die wijst altijd naar de nieuwste versie.
 - **Section**: Strategy of Requirements. **For whom**: voor wie het document bedoeld is.
 - **Status**: *Coming* (nog niet af), *Current*, of *Earlier document* als een nieuwer document het opvolgt. Zet in
   **Note** welk document dat is.

@@ -213,7 +213,7 @@ content:
       - { name: note, label: Note, type: string, description: 'Optional, e.g. which document succeeds it' }
       - { name: url, label: Read online (link), type: string, description: 'Where the document is maintained, e.g. GitHub; or a page on this site such as /about/strategy/' }
       - { name: pdf, label: PDF (link), type: string, description: Link to the PDF; preferably a fixed version on Zenodo }
-      - { name: doi, label: DOI, type: string, description: 'e.g. 10.5281/zenodo.1234567' }
+      - { name: doi, label: DOI, type: string, description: 'The Zenodo "cite all versions" DOI, which always points to the latest version, e.g. 10.5281/zenodo.1234567' }
       - { name: order, label: Order, type: number, default: 99 }
 
   # ───────────────────────────── Funding calls ─────────────────────────────

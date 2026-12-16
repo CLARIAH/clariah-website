@@ -9,6 +9,6 @@ status: current           # coming | current | superseded
 note: ""                  # optional, e.g. "Covered 2022–2023; the Roadmap 2027–2032 will succeed it."
 url: ""                   # optional: where to read it online (canonical page)
 pdf: ""                   # optional: link to the PDF
-doi: ""                   # optional: DOI of a fixed version, e.g. 10.5281/zenodo.1234567
+doi: ""                   # optional: Zenodo "cite all versions" (concept) DOI, e.g. 10.5281/zenodo.1234567
 order: 99
 ---
