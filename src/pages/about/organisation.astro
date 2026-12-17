@@ -6,6 +6,13 @@ import JsonLd from '../../components/JsonLd.astro';
 import { personLd } from '../../lib/jsonld';
 import { personName, plainName } from '../../lib/data';
 
+const orgs = await getCollection('organisations');
+const infra = (id: string) => orgs.find((o) => o.id === id)!.data;
+const european = [
+  { org: infra('clarin'), label: 'Language resources and technology', national: { name: 'CLARIN-NL', url: 'https://www.clarin.nl/', host: 'clarin.nl' } },
+  { org: infra('dariah'), label: 'Arts and humanities', national: undefined },
+];
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(people.map(async (p) => ({ p, Content: (await render(p)).Content })));
 const groups = [
@@ -55,6 +62,20 @@ const former = rendered.filter(({ p }) => p.data.group === 'former');
     <section id={g.id}>
       <h2>{g.title}</h2>
       <p>{g.text}</p>
+      {g.id === 'european-coordination' && (
+        <ul class="infras">
+          {european.map(({ org, label, national }) => (
+            <li class="infra">
+              <a class="infra-logo" href={org.url}><img src={url(org.logo!)} alt={org.name} width="160" height="56" /></a>
+              <div>
+                <p class="infra-label">{label}</p>
+                <p>European: <a href={org.url}>{host(org.url!)}</a></p>
+                {national && <p>In the Netherlands: <a href={national.url}>{national.name}</a> ({national.host})</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
       <ul class="people">
         {rendered.filter(({ p }) => p.data.group === g.id).map(({ p, Content }) => (
           <li class="person" id={p.id}>
@@ -134,5 +155,11 @@ const former = rendered.filter(({ p }) => p.data.group === 'former');
   .bio :global(p) { margin: 0 0 0.5rem; font-size: 0.93rem; line-height: 1.5; }
   .orcid { font-size: 0.88rem; }
   .centres-link { margin-top: 1.5rem; }
+  .infras { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .infra { display: flex; gap: 1.25rem; align-items: center; padding: 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+  .infra-logo { flex-shrink: 0; display: block; }
+  .infra-logo img { display: block; width: 140px; height: 56px; object-fit: contain; object-position: left center; }
+  .infra p { margin: 0; font-size: 0.93rem; line-height: 1.5; }
+  .infra .infra-label { font-weight: 600; color: var(--muted); margin-bottom: 0.2rem; }
   .former { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 </style>
