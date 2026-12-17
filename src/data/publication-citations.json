@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "source": "OpenAlex",
  "ok": true,
  "items": {
@@ -182,10 +182,10 @@
   },
   "2021-towards-semi-automatic-analysis-of-spontaneous-language-af22a": {
    "openalex": "W3175738001",
-   "cited_by": 2,
+   "cited_by": 3,
    "by_year": {
     "2025": 1,
-    "2026": 1
+    "2026": 2
    }
   },
   "2022-a-formalization-of-one-of-the-main-fa888": {
@@ -342,11 +342,11 @@
   },
   "2024-visuality-peaks-function-lasts-an-empirical-investigation-b43e3": {
    "openalex": "W4401888461",
-   "cited_by": 15,
+   "cited_by": 16,
    "by_year": {
     "2024": 1,
     "2025": 5,
-    "2026": 9
+    "2026": 10
    }
   },
   "2025-caring-for-others-who-look-just-like-f9fb7": {
@@ -405,6 +405,11 @@
     "2026": 1
    }
   },
+  "2026-clariah-capabilities-reference-42369": {
+   "openalex": "W7252539382",
+   "cited_by": 0,
+   "by_year": {}
+  },
   "2026-clariah-media-suite-workshop-zoeken-en-in-8aa06": {
    "openalex": "W7130722169",
    "cited_by": 0,
@@ -452,8 +457,10 @@
   },
   "2026-randvoorwaarden-voor-een-gezonde-onderzoeksinfrastructuur-voor-de-4f771": {
    "openalex": "W7239836661",
-   "cited_by": 0,
-   "by_year": {}
+   "cited_by": 1,
+   "by_year": {
+    "2026": 1
+   }
   },
   "2026-recapturing-temporal-context-in-the-digital-archive-02966": {
    "openalex": "W7130830148",
