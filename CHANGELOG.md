@@ -10,6 +10,15 @@ CMS (news, events, publications, …) does not change the version; the commit sh
 the exact build.
 
 
+## v0.16.1 (17 December 2026)
+
+- **Organisation:** European Coordination shows the CLARIN and DARIAH logos, with links to clarin.eu, dariah.eu and
+  CLARIN-NL (clarin.nl). The logos are in the registry (organisation field *Logo*).
+- **Zenodo:** new records from the CLARIAH community get the "cite all versions" (concept) DOI, which always resolves
+  to the latest version; the same rule applies to the DOI field of Key documents. The Capabilities Reference is
+  published (Key documents: current).
+- **News:** the Early Career Board call now has the full text and the application form from the old site.
+
 ## v0.16.0 (14 December 2026)
 
 Feedback from the coordination team:
