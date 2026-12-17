@@ -1,7 +1,13 @@
 ---
-title: "CLARIAH-NL Early Career Board"
+title: CLARIAH-NL Early Career Board
 date: 2026-11-23
-description: "Are you an early-career researcher in the arts and humanities who works with digital tools, methods or data? Apply for the CLARIAH-NL Early Career Board and represent the interests of early-career researchers in our national network."
+description: >-
+  Are you an early-career researcher in the arts and humanities who works with
+  digital tools, methods or data? Apply for the CLARIAH-NL Early Career Board
+  and represent the interests of early-career researchers in our national
+  network.
+image: /images/news/opencall-earlycareerboard.png
+image_alt: "Early Career Board "
 ---
 ![](/images/news/Schermafbeelding-2026-11-23-132705.png)
 
