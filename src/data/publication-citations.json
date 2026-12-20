@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "source": "OpenAlex",
  "ok": true,
  "items": {
@@ -76,9 +76,10 @@
   },
   "2018-researching-wikidata-s-added-value-in-accommodating-d79b5": {
    "openalex": "W2887127088",
-   "cited_by": 1,
+   "cited_by": 2,
    "by_year": {
-    "2022": 1
+    "2022": 1,
+    "2026": 1
    }
   },
   "2018-tales-of-a-tool-encounter-exploring-video-2da8d": {
@@ -119,13 +120,13 @@
   },
   "2020-clariah-enabling-interoperability-between-humanities-disciplines-with-20d25": {
    "openalex": "W3100156530",
-   "cited_by": 23,
+   "cited_by": 25,
    "by_year": {
     "2021": 4,
     "2022": 3,
     "2023": 1,
-    "2024": 7,
-    "2025": 3,
+    "2024": 8,
+    "2025": 4,
     "2026": 5
    }
   },
@@ -197,10 +198,10 @@
   },
   "2022-a-survey-of-computational-methods-for-iconic-5fb02": {
    "openalex": "W4210759003",
-   "cited_by": 34,
+   "cited_by": 35,
    "by_year": {
     "2022": 3,
-    "2023": 5,
+    "2023": 6,
     "2024": 7,
     "2025": 6,
     "2026": 13
@@ -208,11 +209,11 @@
   },
   "2022-clarin-the-infrastructure-for-language-resources-ba015": {
    "openalex": "W4304204647",
-   "cited_by": 30,
+   "cited_by": 34,
    "by_year": {
     "2016": 1,
-    "2023": 3,
-    "2024": 11,
+    "2023": 4,
+    "2024": 14,
     "2025": 5,
     "2026": 10
    }
@@ -284,11 +285,11 @@
   },
   "2023-computational-approaches-to-digitised-historical-newspapers-dagstuhl-8e6a3": {
    "openalex": "W4319289946",
-   "cited_by": 14,
+   "cited_by": 18,
    "by_year": {
     "2023": 3,
-    "2024": 2,
-    "2025": 2,
+    "2024": 4,
+    "2025": 4,
     "2026": 7
    }
   },
@@ -342,11 +343,11 @@
   },
   "2024-visuality-peaks-function-lasts-an-empirical-investigation-b43e3": {
    "openalex": "W4401888461",
-   "cited_by": 16,
+   "cited_by": 17,
    "by_year": {
     "2024": 1,
     "2025": 5,
-    "2026": 10
+    "2026": 11
    }
   },
   "2025-caring-for-others-who-look-just-like-f9fb7": {
@@ -505,7 +506,7 @@
   },
   "10.1016/j.websem.2015.06.003": {
    "openalex": "W1629525391",
-   "cited_by": 40,
+   "cited_by": 41,
    "by_year": {
     "2015": 2,
     "2016": 3,
@@ -517,15 +518,15 @@
     "2022": 1,
     "2023": 2,
     "2024": 3,
-    "2026": 2
+    "2026": 3
    }
   },
   "10.1080/17411548.2021.1930974": {
    "openalex": "W3183140427",
-   "cited_by": 12,
+   "cited_by": 13,
    "by_year": {
     "2022": 2,
-    "2023": 6,
+    "2023": 7,
     "2024": 1,
     "2025": 2,
     "2026": 1
@@ -533,10 +534,10 @@
   },
   "10.1093/llc/fqac003": {
    "openalex": "W4210759003",
-   "cited_by": 34,
+   "cited_by": 35,
    "by_year": {
     "2022": 3,
-    "2023": 5,
+    "2023": 6,
     "2024": 7,
     "2025": 6,
     "2026": 13
@@ -544,13 +545,13 @@
   },
   "10.1093/llc/fqy048": {
    "openalex": "W2901924367",
-   "cited_by": 84,
+   "cited_by": 86,
    "by_year": {
     "2019": 4,
     "2020": 7,
     "2021": 12,
-    "2022": 17,
-    "2023": 18,
+    "2022": 18,
+    "2023": 19,
     "2024": 13,
     "2025": 5,
     "2026": 8
@@ -576,15 +577,15 @@
   },
   "10.1145/3295750.3298918": {
    "openalex": "W2911865879",
-   "cited_by": 19,
+   "cited_by": 22,
    "by_year": {
     "2019": 1,
     "2020": 3,
     "2021": 3,
-    "2022": 3,
+    "2022": 5,
     "2023": 2,
     "2024": 2,
-    "2025": 3,
+    "2025": 4,
     "2026": 2
    }
   },
@@ -652,14 +653,14 @@
   },
   "10.18146/tmg.435": {
    "openalex": "W2984025519",
-   "cited_by": 25,
+   "cited_by": 26,
    "by_year": {
     "2020": 2,
     "2022": 2,
     "2023": 4,
     "2024": 4,
     "2025": 3,
-    "2026": 10
+    "2026": 11
    }
   },
   "10.18146/tmg.809": {
