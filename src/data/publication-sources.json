@@ -1,5 +1,5 @@
 {
- "harvested": "2026-12-21",
+ "harvested": "2026-12-22",
  "complete_through": null,
  "lists": [
   {
@@ -85,7 +85,7 @@
    "api": "https://zenodo.org/api/communities/clariah/records",
    "ok": true,
    "records": 75,
-   "last_success": "2026-12-21"
+   "last_success": "2026-12-22"
   }
  ],
  "searches": [
@@ -102,7 +102,7 @@
    "ok": true,
    "matches": 257,
    "kept": 45,
-   "last_success": "2026-12-21"
+   "last_success": "2026-12-22"
   },
   {
    "id": "grant-clariah-plus",
@@ -117,7 +117,7 @@
    "ok": true,
    "matches": 21,
    "kept": 12,
-   "last_success": "2026-12-21"
+   "last_success": "2026-12-22"
   },
   {
    "id": "grant-clariah-plus-text",
@@ -132,7 +132,7 @@
    "ok": true,
    "matches": 18,
    "kept": 9,
-   "last_success": "2026-12-21"
+   "last_success": "2026-12-22"
   },
   {
    "id": "grant-clariah-plus-openaire",
@@ -162,7 +162,7 @@
    "ok": true,
    "matches": 50,
    "kept": 44,
-   "last_success": "2026-12-21"
+   "last_success": "2026-12-22"
   },
   {
    "id": "grant-sshoc-nl-text",
@@ -177,7 +177,7 @@
    "ok": true,
    "matches": 5,
    "kept": 3,
-   "last_success": "2026-12-21"
+   "last_success": "2026-12-22"
   },
   {
    "id": "grant-sshoc-nl-openaire",
@@ -207,7 +207,7 @@
    "ok": true,
    "matches": 4,
    "kept": 4,
-   "last_success": "2026-12-21"
+   "last_success": "2026-12-22"
   },
   {
    "id": "grant-macroscope-text",
@@ -222,7 +222,7 @@
    "ok": true,
    "matches": 1,
    "kept": 1,
-   "last_success": "2026-12-21"
+   "last_success": "2026-12-22"
   },
   {
    "id": "clariah-fulltext",
@@ -235,9 +235,9 @@
    "show": "review",
    "api": "https://api.openalex.org/works?filter=fulltext.search%3ACLARIAH",
    "ok": true,
-   "matches": 2259,
-   "kept": 303,
-   "last_success": "2026-12-21"
+   "matches": 2262,
+   "kept": 306,
+   "last_success": "2026-12-22"
   },
   {
    "id": "clariah-semanticscholar",
@@ -280,9 +280,9 @@
    "show": "review",
    "api": "https://api.openalex.org/works?filter=fulltext.search%3ANederlab",
    "ok": true,
-   "matches": 112,
+   "matches": 113,
    "kept": 77,
-   "last_success": "2026-12-21"
+   "last_success": "2026-12-22"
   }
  ]
 }
