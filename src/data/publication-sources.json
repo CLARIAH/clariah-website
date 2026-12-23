@@ -1,5 +1,5 @@
 {
- "harvested": "2026-12-22",
+ "harvested": "2026-12-23",
  "complete_through": null,
  "lists": [
   {
@@ -85,7 +85,7 @@
    "api": "https://zenodo.org/api/communities/clariah/records",
    "ok": true,
    "records": 75,
-   "last_success": "2026-12-22"
+   "last_success": "2026-12-23"
   }
  ],
  "searches": [
@@ -102,7 +102,7 @@
    "ok": true,
    "matches": 257,
    "kept": 45,
-   "last_success": "2026-12-22"
+   "last_success": "2026-12-23"
   },
   {
    "id": "grant-clariah-plus",
@@ -117,7 +117,7 @@
    "ok": true,
    "matches": 21,
    "kept": 12,
-   "last_success": "2026-12-22"
+   "last_success": "2026-12-23"
   },
   {
    "id": "grant-clariah-plus-text",
@@ -132,7 +132,7 @@
    "ok": true,
    "matches": 18,
    "kept": 9,
-   "last_success": "2026-12-22"
+   "last_success": "2026-12-23"
   },
   {
    "id": "grant-clariah-plus-openaire",
@@ -162,7 +162,7 @@
    "ok": true,
    "matches": 50,
    "kept": 44,
-   "last_success": "2026-12-22"
+   "last_success": "2026-12-23"
   },
   {
    "id": "grant-sshoc-nl-text",
@@ -177,7 +177,7 @@
    "ok": true,
    "matches": 5,
    "kept": 3,
-   "last_success": "2026-12-22"
+   "last_success": "2026-12-23"
   },
   {
    "id": "grant-sshoc-nl-openaire",
@@ -207,7 +207,7 @@
    "ok": true,
    "matches": 4,
    "kept": 4,
-   "last_success": "2026-12-22"
+   "last_success": "2026-12-23"
   },
   {
    "id": "grant-macroscope-text",
@@ -222,7 +222,7 @@
    "ok": true,
    "matches": 1,
    "kept": 1,
-   "last_success": "2026-12-22"
+   "last_success": "2026-12-23"
   },
   {
    "id": "clariah-fulltext",
@@ -234,7 +234,7 @@
    "facility": null,
    "show": "review",
    "api": "https://api.openalex.org/works?filter=fulltext.search%3ACLARIAH",
-   "ok": true,
+   "ok": false,
    "matches": 2262,
    "kept": 306,
    "last_success": "2026-12-22"
@@ -249,10 +249,10 @@
    "facility": null,
    "show": "review",
    "api": "https://api.semanticscholar.org/graph/v1/paper/search?query=CLARIAH&fields=title%2Cyear%2CexternalIds%2Cauthors%2Cvenue%2Curl%2Cabstract&limit=100",
-   "ok": false,
+   "ok": true,
    "matches": 98,
    "kept": 17,
-   "last_success": "2026-12-17"
+   "last_success": "2026-12-23"
   },
   {
    "id": "clariah-core",
@@ -282,7 +282,7 @@
    "ok": true,
    "matches": 113,
    "kept": 77,
-   "last_success": "2026-12-22"
+   "last_success": "2026-12-23"
   }
  ]
 }
