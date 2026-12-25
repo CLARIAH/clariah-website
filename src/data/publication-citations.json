@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "source": "OpenAlex",
  "ok": true,
  "items": {
@@ -343,11 +343,11 @@
   },
   "2024-visuality-peaks-function-lasts-an-empirical-investigation-b43e3": {
    "openalex": "W4401888461",
-   "cited_by": 17,
+   "cited_by": 18,
    "by_year": {
     "2024": 1,
     "2025": 5,
-    "2026": 11
+    "2026": 12
    }
   },
   "2025-caring-for-others-who-look-just-like-f9fb7": {
@@ -360,9 +360,9 @@
   },
   "2025-dh-benelux-journal-volume-7-breaking-silos-ed214": {
    "openalex": "W7108515895",
-   "cited_by": 1,
+   "cited_by": 2,
    "by_year": {
-    "2026": 1
+    "2026": 2
    }
   },
   "2025-fair-photos-transforming-a-collection-of-two-da738": {
