@@ -7,7 +7,7 @@ url: https://zenodo.org/records/25304397
 venue: Zenodo
 type: report
 openalex: https://openalex.org/W7252539382
-status: verified
+status: unchecked
 category: about
 checked: '2026-12-16'
 checked_by: CLARIAH on Zenodo
@@ -16,5 +16,5 @@ found_by:
 - clariah-title-abstract
 - clariah-fulltext
 first_found: '2026-12-16'
-harvest_status: verified
+harvest_status: unchecked
 ---

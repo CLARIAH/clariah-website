@@ -11,6 +11,7 @@ status: candidate
 category: enabled
 found_by:
 - grant-sshoc-nl-text
+- grant-sshoc-nl
 first_found: '2026-12-26'
 harvest_status: candidate
 ---
