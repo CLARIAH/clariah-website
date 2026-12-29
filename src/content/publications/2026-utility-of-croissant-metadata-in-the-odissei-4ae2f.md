@@ -7,7 +7,7 @@ url: https://pure.knaw.nl/portal/en/publications/9b10e7b7-e709-480b-8af4-b73d31f
 venue: KNAW Research Portal (The Royal Netherlands Academy of Arts and Sciences)
 type: book
 openalex: https://openalex.org/W7118551394
-status: unchecked
+status: verified
 category: about
 checked: '2026-01-05'
 checked_by: CLARIAH on Zenodo
@@ -17,5 +17,5 @@ found_by:
 - clariah-fulltext
 - zenodo:clariah
 first_found: '2026-12-06'
-harvest_status: unchecked
+harvest_status: verified
 ---

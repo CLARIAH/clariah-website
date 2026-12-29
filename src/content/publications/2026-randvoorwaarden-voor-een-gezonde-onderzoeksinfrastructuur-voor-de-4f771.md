@@ -7,7 +7,7 @@ url: https://doi.org/10.5281/zenodo.24535651
 venue: Zenodo (CERN European Organization for Nuclear Research)
 type: report
 openalex: https://openalex.org/W7239836661
-status: unchecked
+status: verified
 category: about
 checked: '2026-11-25'
 checked_by: CLARIAH on Zenodo
@@ -17,5 +17,5 @@ found_by:
 - nederlab-fulltext
 - zenodo:clariah
 first_found: '2026-12-06'
-harvest_status: unchecked
+harvest_status: verified
 ---

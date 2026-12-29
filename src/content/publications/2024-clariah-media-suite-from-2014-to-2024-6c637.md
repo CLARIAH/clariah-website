@@ -11,7 +11,7 @@ category: about
 facilities:
 - media-suite
 checked: '2026-04-25'
-checked_by: CLARIAH Media Suite (Netherlands Institute for Sound & Vision)
+checked_by: CLARIAH Media Suite (Netherlands Institute for Sound & Vision), CLARIAH on Zenodo
 found_by:
 - list:media-suite
 - zenodo:clariah
