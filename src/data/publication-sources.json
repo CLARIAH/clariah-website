@@ -1,5 +1,5 @@
 {
- "harvested": "2026-12-29",
+ "harvested": "2026-12-30",
  "complete_through": null,
  "lists": [
   {
@@ -85,7 +85,7 @@
    "api": "https://zenodo.org/api/communities/clariah/records",
    "ok": true,
    "records": 75,
-   "last_success": "2026-12-29"
+   "last_success": "2026-12-30"
   }
  ],
  "searches": [
@@ -99,7 +99,7 @@
    "facility": null,
    "show": "auto",
    "api": "https://api.openalex.org/works?filter=title_and_abstract.search%3ACLARIAH",
-   "ok": true,
+   "ok": false,
    "matches": 258,
    "kept": 45,
    "last_success": "2026-12-29"
@@ -114,7 +114,7 @@
    "facility": null,
    "show": "auto",
    "api": "https://api.openalex.org/works?filter=awards.funder_award_id%3A184.034.023",
-   "ok": true,
+   "ok": false,
    "matches": 21,
    "kept": 12,
    "last_success": "2026-12-29"
@@ -129,7 +129,7 @@
    "facility": null,
    "show": "auto",
    "api": "https://api.openalex.org/works?filter=fulltext.search%3A%22184.034.023%22",
-   "ok": true,
+   "ok": false,
    "matches": 17,
    "kept": 8,
    "last_success": "2026-12-29"
@@ -159,7 +159,7 @@
    "facility": null,
    "show": "review",
    "api": "https://api.openalex.org/works?filter=awards.funder_award_id%3A184.036.020",
-   "ok": true,
+   "ok": false,
    "matches": 52,
    "kept": 46,
    "last_success": "2026-12-29"
@@ -174,7 +174,7 @@
    "facility": null,
    "show": "review",
    "api": "https://api.openalex.org/works?filter=fulltext.search%3A%22184.036.020%22",
-   "ok": true,
+   "ok": false,
    "matches": 6,
    "kept": 4,
    "last_success": "2026-12-29"
@@ -204,7 +204,7 @@
    "facility": null,
    "show": "auto",
    "api": "https://api.openalex.org/works?filter=awards.funder_award_id%3A184.037.001",
-   "ok": true,
+   "ok": false,
    "matches": 4,
    "kept": 4,
    "last_success": "2026-12-29"
@@ -219,7 +219,7 @@
    "facility": null,
    "show": "auto",
    "api": "https://api.openalex.org/works?filter=fulltext.search%3A%22184.037.001%22",
-   "ok": true,
+   "ok": false,
    "matches": 1,
    "kept": 1,
    "last_success": "2026-12-29"
@@ -234,7 +234,7 @@
    "facility": null,
    "show": "review",
    "api": "https://api.openalex.org/works?filter=fulltext.search%3ACLARIAH",
-   "ok": true,
+   "ok": false,
    "matches": 2268,
    "kept": 302,
    "last_success": "2026-12-29"
@@ -279,7 +279,7 @@
    "facility": "nederlab",
    "show": "review",
    "api": "https://api.openalex.org/works?filter=fulltext.search%3ANederlab",
-   "ok": true,
+   "ok": false,
    "matches": 116,
    "kept": 79,
    "last_success": "2026-12-29"
