@@ -6,10 +6,12 @@ url: https://research.rug.nl/en/publications/a091b277-43f3-45bf-8da5-bc65650a575
 venue: University of Groningen research database (University of Groningen / Centre for Information Technology)
 type: book-chapter
 openalex: https://openalex.org/W3210788306
-status: candidate
+status: unchecked
 category: enabled
 found_by:
 - nederlab-fulltext
+- clariah-title-abstract
+- clariah-fulltext
 first_found: '2026-12-06'
-harvest_status: candidate
+harvest_status: unchecked
 ---
