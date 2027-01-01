@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "source": "OpenAlex",
  "ok": true,
  "items": {
@@ -7,6 +7,13 @@
    "openalex": "W1588685028",
    "cited_by": 0,
    "by_year": {}
+  },
+  "2012-toegangspoort-tot-digitaal-onderzoeksparadijs-40092": {
+   "openalex": "W1484923112",
+   "cited_by": 1,
+   "by_year": {
+    "2016": 1
+   }
   },
   "2013-looking-for-what-you-are-looking-for-13ac5": {
    "openalex": "W2152753925",
@@ -112,6 +119,11 @@
   },
   "2019-facilitating-reusable-third-party-annotations-in-the-ccd6a": {
    "openalex": "W2945382668",
+   "cited_by": 0,
+   "by_year": {}
+  },
+  "2019-nardis-narrativizing-disruption-how-exploratory-search-can-0fbf8": {
+   "openalex": "W3210788306",
    "cited_by": 0,
    "by_year": {}
   },
@@ -222,13 +234,13 @@
   },
   "2022-dutch-speaking-to-dutch-broadcasts-from-the-33d1e": {
    "openalex": "W4229033852",
-   "cited_by": 8,
+   "cited_by": 9,
    "by_year": {
     "2022": 1,
     "2023": 1,
     "2024": 2,
     "2025": 2,
-    "2026": 2
+    "2026": 3
    }
   },
   "2022-pos-tagging-lemmatization-and-dependency-parsing-of-5c504": {
@@ -345,11 +357,11 @@
   },
   "2024-visuality-peaks-function-lasts-an-empirical-investigation-b43e3": {
    "openalex": "W4401888461",
-   "cited_by": 18,
+   "cited_by": 19,
    "by_year": {
     "2024": 1,
     "2025": 5,
-    "2026": 12
+    "2026": 13
    }
   },
   "2025-caring-for-others-who-look-just-like-f9fb7": {
@@ -655,14 +667,14 @@
   },
   "10.18146/tmg.435": {
    "openalex": "W2984025519",
-   "cited_by": 26,
+   "cited_by": 27,
    "by_year": {
     "2020": 2,
     "2022": 2,
     "2023": 4,
     "2024": 4,
     "2025": 3,
-    "2026": 11
+    "2026": 12
    }
   },
   "10.18146/tmg.809": {
