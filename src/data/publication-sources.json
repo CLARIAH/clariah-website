@@ -1,5 +1,5 @@
 {
- "harvested": "2027-01-01",
+ "harvested": "2027-01-02",
  "complete_through": null,
  "lists": [
   {
@@ -85,7 +85,7 @@
    "api": "https://zenodo.org/api/communities/clariah/records",
    "ok": true,
    "records": 75,
-   "last_success": "2027-01-01"
+   "last_success": "2027-01-02"
   }
  ],
  "searches": [
@@ -102,7 +102,7 @@
    "ok": true,
    "matches": 260,
    "kept": 47,
-   "last_success": "2027-01-01"
+   "last_success": "2027-01-02"
   },
   {
    "id": "grant-clariah-plus",
@@ -117,7 +117,7 @@
    "ok": true,
    "matches": 21,
    "kept": 12,
-   "last_success": "2027-01-01"
+   "last_success": "2027-01-02"
   },
   {
    "id": "grant-clariah-plus-text",
@@ -132,7 +132,7 @@
    "ok": true,
    "matches": 17,
    "kept": 8,
-   "last_success": "2027-01-01"
+   "last_success": "2027-01-02"
   },
   {
    "id": "grant-clariah-plus-openaire",
@@ -162,7 +162,7 @@
    "ok": true,
    "matches": 52,
    "kept": 46,
-   "last_success": "2027-01-01"
+   "last_success": "2027-01-02"
   },
   {
    "id": "grant-sshoc-nl-text",
@@ -177,7 +177,7 @@
    "ok": true,
    "matches": 7,
    "kept": 5,
-   "last_success": "2027-01-01"
+   "last_success": "2027-01-02"
   },
   {
    "id": "grant-sshoc-nl-openaire",
@@ -207,7 +207,7 @@
    "ok": true,
    "matches": 4,
    "kept": 4,
-   "last_success": "2027-01-01"
+   "last_success": "2027-01-02"
   },
   {
    "id": "grant-macroscope-text",
@@ -222,7 +222,7 @@
    "ok": true,
    "matches": 1,
    "kept": 1,
-   "last_success": "2027-01-01"
+   "last_success": "2027-01-02"
   },
   {
    "id": "clariah-fulltext",
@@ -237,7 +237,7 @@
    "ok": true,
    "matches": 2289,
    "kept": 311,
-   "last_success": "2027-01-01"
+   "last_success": "2027-01-02"
   },
   {
    "id": "clariah-semanticscholar",
@@ -252,7 +252,7 @@
    "ok": true,
    "matches": 100,
    "kept": 17,
-   "last_success": "2027-01-01"
+   "last_success": "2027-01-02"
   },
   {
    "id": "clariah-core",
@@ -282,7 +282,7 @@
    "ok": true,
    "matches": 122,
    "kept": 85,
-   "last_success": "2027-01-01"
+   "last_success": "2027-01-02"
   }
  ]
 }
